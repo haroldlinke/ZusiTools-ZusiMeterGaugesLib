@@ -1,0 +1,60 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:common="clr-namespace:ZusiMeterGaugesLib.Common"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                    xmlns:m="clr-namespace:ZusiMeterGaugesLib.Managers">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style TargetType="{x:Type g:VehicleInternGauge}">
+        <Setter Property="m:GaugeThemeManager.DefaultTheme" Value="Digital"/>
+        <Setter Property="Height" Value="350"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="HasDigitalDisplay" Value="True"/>
+        <Setter Property="NumDecimals" Value="1"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type g:VehicleInternGauge}">
+                    <Border BorderBrush="Black" CornerRadius="6" BorderThickness="3" UseLayoutRounding="True" SnapsToDevicePixels="True">
+                        <Border x:Name="brd1" BorderBrush="{DynamicResource {x:Static common:GaugeColors.MiddleBorderBrushKey}}" BorderThickness="1" CornerRadius="3">
+                            <Border BorderBrush="{DynamicResource {x:Static common:GaugeColors.InnerBorderBrushKey}}" BorderThickness="1" CornerRadius="2.5" 
+                                    Background="{TemplateBinding Background}" Padding="0,0,0,3">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock DockPanel.Dock="Top" VerticalAlignment="Top" Foreground="{TemplateBinding Foreground}" Typography.Capitals="SmallCaps" Margin="3,0,3,0"
+                                                   Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
+                                    <ListView Grid.Row="1" ItemsSource="{Binding Values, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                                              HorizontalContentAlignment="Stretch" BorderThickness="0" Background="{TemplateBinding Background}" Margin="0,1"
+                                              Foreground="{TemplateBinding Foreground}" Focusable="False" FocusVisualStyle="{x:Null}">
+                                        <ListView.ItemTemplate>
+                                            <DataTemplate>
+                                                <DockPanel>
+                                                    <TextBlock Text="{Binding Caption}" VerticalAlignment="Center"/>
+                                                    <!-- Wert -->
+                                                    <TextBlock HorizontalAlignment="Right" FontFamily="{DynamicResource QuartzFontFamilyKey}" FontSize="24" Margin="0,0,0,-1">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding Converter="{StaticResource DigitalGaugeValueConverter}">
+                                                                <Binding Path="Value"/>
+                                                                <Binding Path="NumDecimals" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type g:VehicleInternGauge}}"/>
+                                                                <Binding Path="DialScale" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type g:VehicleInternGauge}}"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </DockPanel>
+                                            </DataTemplate>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
+                                </Grid>
+                            </Border>
+                        </Border>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,33 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                    xmlns:m="clr-namespace:ZusiMeterGaugesLib.Managers">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.Gauge.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style BasedOn="{StaticResource {x:Type g:Gauge}}" TargetType="g:FlowmeterGaugeA">
+        <Setter Property="GaugeName" Value="Luftstrom"/>
+        <Setter Property="DialScale" Value="0.01"/>
+        <Setter Property="Maximum" Value="1"/>
+        <Setter Property="TickFrequency" Value="0.1"/>
+        <Setter Property="SmallTickFrequency" Value="0.02"/>
+        <Setter Property="NumDecimals" Value="2"/>
+        <Setter Property="Unit" Value="Percent"/>
+        <Setter Property="m:GaugeThemeManager.DefaultTheme" Value="Flowmeter"/>
+    </Style>
+
+    <Style BasedOn="{StaticResource {x:Type g:Gauge}}" TargetType="g:FlowmeterGaugeB">
+        <Setter Property="GaugeName" Value="Luftstrom"/>
+        <Setter Property="DialScale" Value="0.01"/>
+        <Setter Property="Maximum" Value="1"/>
+        <Setter Property="Minimum" Value="-1"/>
+        <Setter Property="TickFrequency" Value="0.1"/>
+        <Setter Property="SmallTickFrequency" Value="0.02"/>
+        <Setter Property="LabelingFrequency" Value="2"/>
+        <Setter Property="NumDecimals" Value="2"/>
+        <Setter Property="Unit" Value="Percent"/>
+        <Setter Property="m:GaugeThemeManager.DefaultTheme" Value="Flowmeter"/>
+    </Style>
+</ResourceDictionary>

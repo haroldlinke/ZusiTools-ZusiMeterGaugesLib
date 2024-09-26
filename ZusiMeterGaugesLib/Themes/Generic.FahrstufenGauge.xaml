@@ -1,0 +1,23 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                    xmlns:m="clr-namespace:ZusiMeterGaugesLib.Managers">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.Gauge.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style BasedOn="{StaticResource {x:Type g:Gauge}}" TargetType="g:FahrstufenGauge">
+        <Setter Property="FtdID" Value="Fahrstufe"/>
+        <Setter Property="GaugeName" Value="Fahrstufe"/>
+        <Setter Property="HasOverflowLED" Value="False"/>
+        <Setter Property="HasDigitalDisplay" Value="True"/>
+        <Setter Property="DialStartAngle" Value="-180"/>
+        <Setter Property="DialEndAngle" Value="156"/>
+        <Setter Property="Maximum" Value="28"/>
+        <Setter Property="TickFrequency" Value="1"/>
+        <Setter Property="LabelingFrequency" Value="2"/>
+        <Setter Property="NeedleColor" Value="Maroon"/>
+        <Setter Property="m:GaugeThemeManager.DefaultTheme" Value="BlackOnWhite"/>
+    </Style>
+</ResourceDictionary>

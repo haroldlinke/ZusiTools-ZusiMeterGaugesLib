@@ -1,0 +1,38 @@
+﻿<local:DigitalGaugeControlBase x:Class="ZusiMeterGaugesLib.CompoundGauges.DigitalStreckenKm"
+                               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+                               xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                               xmlns:local="clr-namespace:ZusiMeterGaugesLib.CompoundGauges"
+                               xmlns:common="clr-namespace:ZusiMeterGaugesLib.Common"
+                               xmlns:dg="clr-namespace:ZusiMeterGaugesLib.DigitalGauges"
+                               mc:Ignorable="d" 
+                               x:Name="gauge"
+                               HasSteuerwagenButton="False"
+                               Height="50" Width="200">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.PushButton.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.DigitalGauge.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="25"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <dg:DigitalGauge x:Name="device" Grid.RowSpan="2" Grid.Column="1" GaugeName="Strecken-Km" 
+                         Style="{DynamicResource {x:Static common:Styles.DigitalGaugeStyleKey}}"
+                         IsSteuerwagen="{Binding IsSteuerwagen, ElementName=gauge}"
+                         NumDecimals="1" FtdID="KilometrierungZugSpitze"/>
+    </Grid>
+</local:DigitalGaugeControlBase>

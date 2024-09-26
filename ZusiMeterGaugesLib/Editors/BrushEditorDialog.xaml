@@ -1,0 +1,96 @@
+﻿<Window x:Class="ZusiMeterGaugesLib.Editors.BrushEditorDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:common="clr-namespace:ZusiMeterGaugesLib.Common"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ZusiMeterGaugesLib.Editors"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit" 
+        xmlns:sck="clr-namespace:Sovoma.ControlsKit;assembly=Sovoma.ControlsKit"
+        xmlns:ctrls="clr-namespace:ZusiMeterGaugesLib.Controls"
+        xmlns:b="clr-namespace:Sovoma.ControlsKit.Behaviors;assembly=Sovoma.ControlsKit"
+        x:Name="window"
+        mc:Ignorable="d"
+        b:DialogBehavior.IsDialog="True"
+        Title="Hintergrund einstellen" Width="400" UseLayoutRounding="True" SnapsToDevicePixels="True" SizeToContent="Height" WindowStartupLocation="CenterOwner" 
+        Background="{DynamicResource {x:Static common:GaugeColors.TileBrushKey}}">
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/Sovoma.ControlsKit;component/Themes/DialogButtonStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    
+    <Border Padding="6">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" SharedSizeGroup="A"/>
+                <ColumnDefinition Width="0.8*" SharedSizeGroup="B"/>
+                <ColumnDefinition Width="0.2*" SharedSizeGroup="C"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <!-- section texture -->
+            <RadioButton x:Name="rbtnTexture" Content="Textur verwenden" HorizontalAlignment="Left" VerticalAlignment="Top" GroupName="rbgMode" Grid.ColumnSpan="2" IsChecked="{Binding UseTexture, ElementName=window}"
+                         Visibility="{Binding IsTextMode, ElementName=window, Converter={StaticResource ReverseBoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}"/>
+            <Border BorderBrush="{DynamicResource {x:Static common:EditorDialog.StaticBorderBrushKey}}" BorderThickness="1" Grid.Column="2" Grid.Row="1" CornerRadius="3" Background="{Binding Brush, ElementName=window, Mode=OneWay}"
+                    Visibility="{Binding IsTextMode, ElementName=window, Converter={StaticResource ReverseBoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}"/>
+            <CheckBox x:Name="checkBox" Content="Vorgabe" HorizontalAlignment="Left" Grid.Row="1" VerticalAlignment="Top" Grid.Column="1" Margin="0,6,0,0" 
+                      IsEnabled="{Binding IsChecked, ElementName=rbtnTexture, Mode=OneWay}" IsChecked="{Binding UseDefaultTexture, ElementName=window}"
+                      Visibility="{Binding IsTextMode, ElementName=window, Converter={StaticResource ReverseBoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}"/>
+            <Label Content="Dateiname" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="2" Margin="24,0,0,0"
+                   Visibility="{Binding IsTextMode, ElementName=window, Converter={StaticResource ReverseBoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}"/>
+
+            <sck:FileSelector Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" SelectedFullPath="{Binding Filename, ElementName=window, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                              Visibility="{Binding IsTextMode, ElementName=window, Converter={StaticResource ReverseBoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}">
+                <sck:FileSelector.IsEnabled>
+                    <MultiBinding Converter="{StaticResource LogicAndConverter}" Mode="OneWay">
+                        <Binding Path="IsChecked" ElementName="rbtnTexture"/>
+                        <Binding Path="IsChecked" ElementName="checkBox" Converter="{StaticResource ReverseBoolConverter}"/>
+                    </MultiBinding>
+                </sck:FileSelector.IsEnabled>
+            </sck:FileSelector>
+
+            <!-- section color -->
+            <RadioButton x:Name="rbtnColor" Content="einfarbiger Hintergrund" HorizontalAlignment="Left" VerticalAlignment="Top" GroupName="rbgMode" Grid.Row="3" Grid.ColumnSpan="2" Margin="0,12,0,0" 
+                         IsChecked="{Binding UseTexture, Converter={StaticResource ReverseBoolConverter}, ElementName=window, Mode=OneWay}"/>
+            <CheckBox x:Name="cbxDefaultColor" Content="Vorgabe Digital-/Textinstrumente" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="4" Grid.Column="1" Margin="0,6,0,0"
+                      IsEnabled="{Binding IsChecked, ElementName=rbtnColor}" IsChecked="{Binding UseDefaultColor, ElementName=window}"/>
+            <Label Content="Farbe" HorizontalAlignment="Right" VerticalAlignment="Top" Grid.Row="5"/>
+            <xctk:ColorPicker VerticalAlignment="Center" Grid.Column="1" Grid.Row="5" Grid.ColumnSpan="2" 
+                              SelectedColor="{Binding Color, ElementName=window, Mode=TwoWay}">
+                <xctk:ColorPicker.IsEnabled>
+                    <MultiBinding Converter="{StaticResource LogicAndConverter}" Mode="OneWay">
+                        <Binding Path="IsChecked" ElementName="rbtnColor"/>
+                        <Binding Path="IsChecked" ElementName="cbxDefaultColor" Converter="{StaticResource ReverseBoolConverter}"/>
+                    </MultiBinding>
+                </xctk:ColorPicker.IsEnabled>
+            </xctk:ColorPicker>
+            
+            <CheckBox x:Name="cbxDefaultMain" Content="_Diese Einstellung als Vorgabe für künftige Layouts übernehmen" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="6" Margin="0,12,0,0" Grid.ColumnSpan="3"
+                      IsChecked="{Binding DefaultSettingOptions, ElementName=window}"/>
+            <CheckBox Content="Rund-/Digitalinstrumente" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="7" Grid.ColumnSpan="2" Margin="36,3,0,0"
+                      IsEnabled="{Binding IsChecked, ElementName=cbxDefaultMain}" IsChecked="{Binding DefaultSettingOptionsDial, ElementName=window}"/>
+            <CheckBox Content="Textinstrumente" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="8" Grid.ColumnSpan="2" Margin="36,3,0,0"
+                      IsEnabled="{Binding IsChecked, ElementName=cbxDefaultMain}" IsChecked="{Binding DefaultSettingOptionsText, ElementName=window}"/>
+            
+            <StackPanel Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal" Grid.Row="9" Grid.Column="1" Margin="0,12,0,0">
+                <Button Command="{x:Static local:BrushEditorDialog.CommandAccept}" Content="{Binding Command.Text, RelativeSource={RelativeSource Self}}" IsDefault="True" Style="{DynamicResource DialogButtonStyle}"/>
+                <Button Content="Abbrechen" IsCancel="True" Margin="6,0,0,0" Style="{DynamicResource DialogButtonStyle}"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

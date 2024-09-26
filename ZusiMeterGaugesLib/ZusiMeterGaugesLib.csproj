@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net6.0-windows;net48</TargetFrameworks>
+		<UseWPF>true</UseWPF>
+		<LangVersion>9.0</LangVersion>
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<Authors>Holger Maaß, Harold Linke</Authors>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<Version>6.3.11</Version>
+		<Description>ZusiMeter-Gauges</Description>
+		<Copyright>Copyright © 2018-2024 Holger Maaß, Harold Linke</Copyright>
+		<PackageReleaseNotes>Added Soll Druck HLL</PackageReleaseNotes>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net5.0-windows|AnyCPU'">
+	  <NoWarn>NU1701;NU1702</NoWarn>
+	</PropertyGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Exec Command="rem &quot;C:\Program Files (x86)\Microsoft SDKs\ClickOnce\SignTool\signtool.exe&quot; sign -f &quot;D:\development\Certificate\develop.pfx&quot; -p admin123 -fd sha256 -td sha256 -tr http://timestamp.digicert.com $(TargetPath)" />
+	</Target>
+
+	<ItemGroup>
+	  <None Remove="Resources\zusimeter.xsd" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Include="Resources\zusimeter.xsd" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Extended.Wpf.Toolkit" Version="4.2.0" />
+	  <PackageReference Include="OggPlayer.WPF" Version="6.2.0" />
+	  <PackageReference Include="Sovoma" Version="6.2.0" />
+	  <PackageReference Include="Sovoma.ControlsKit" Version="6.2.1" />
+	  <PackageReference Include="Sovoma.WPF" Version="6.7.3" />
+	  <PackageReference Include="ZusiFahrpultLib" Version="6.2.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="Properties\Resources.Designer.cs">
+	    <DesignTime>True</DesignTime>
+	    <AutoGen>True</AutoGen>
+	    <DependentUpon>Resources.resx</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Update="Properties\Resources.resx">
+	    <Generator>ResXFileCodeGenerator</Generator>
+	    <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	</ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\IntroTile.png" />
+    <Resource Include="Images\Wurzelholz.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\QuartzMSRegular.TTF" />
+    <None Include="README.md" />
+    <None Include="Resources\rr_meep.ogg" />
+  </ItemGroup>
+	
+</Project>

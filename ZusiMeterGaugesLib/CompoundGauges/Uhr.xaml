@@ -1,0 +1,50 @@
+﻿<local:GaugeControlBase x:Class="ZusiMeterGaugesLib.CompoundGauges.Uhr"
+                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                        xmlns:common="clr-namespace:ZusiMeterGaugesLib.Common"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+                        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                        xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                        xmlns:local="clr-namespace:ZusiMeterGaugesLib.CompoundGauges"
+                        xmlns:System="clr-namespace:System;assembly=mscorlib" 
+                        mc:Ignorable="d" 
+                        x:Name="gauge"
+                        CountVariants="3"
+                        HasSteuerwagenButton="False"
+                        DataContext="{Binding RelativeSource={RelativeSource Self}}"
+                        Height="200" Width="200">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.ChronometerGauge.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.Knob.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <g:ChronometerGauge x:Name="device"/>
+        <g:Knob HorizontalAlignment="Left" VerticalAlignment="Top" SelectedNotch="{Binding SelectedVariant, ElementName=gauge, Mode=TwoWay}" AutoGenerateNotches="False"  CanRoundAbout="False"
+                Visibility="{Binding HasVariants, ElementName=gauge, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}">
+            <g:Knob.LayoutTransform>
+                <TransformGroup>
+                    <ScaleTransform ScaleX="0.8" ScaleY="0.8"/>
+                </TransformGroup>
+            </g:Knob.LayoutTransform>
+            <g:Knob.Notches>
+                <g:Notch Position="-45"/>
+                <g:Notch Position="0"/>
+                <g:Notch Position="45"/>
+            </g:Knob.Notches>
+            <g:Knob.ToolTip>
+                <ListBox>
+                    <System:String>aus</System:String>
+                    <System:String>Datum</System:String>
+                    <System:String>Uhrzeit</System:String>
+                </ListBox>
+            </g:Knob.ToolTip>
+        </g:Knob>
+    </Grid>
+</local:GaugeControlBase>

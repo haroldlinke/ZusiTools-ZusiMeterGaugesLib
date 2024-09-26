@@ -1,0 +1,40 @@
+﻿<local:DigitalGaugeControlBase x:Class="ZusiMeterGaugesLib.CompoundGauges.DigitalNextStop"
+                               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+                               xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                               xmlns:local="clr-namespace:ZusiMeterGaugesLib.CompoundGauges"
+                               xmlns:dg="clr-namespace:ZusiMeterGaugesLib.DigitalGauges"
+                               xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                               mc:Ignorable="d" 
+                               x:Name="gauge"
+                               CountVariants="2"
+                               Height="50" Width="200">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.PushButton.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.DigitalNextStopGauge.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <dg:DigitalNextStopGauge x:Name="device" Grid.RowSpan="2" Grid.Column="1"/>
+        <g:PushButton Width="24" Height="24" Margin="0,0,1,0" PushedChanged="PB_Variants_PushedChanged"
+                      IsLit="{Binding IsGegengleis, ElementName=device, Mode=OneWay}"
+                      ToolTip="Umschaltung Regelgleis/Gegengleis"/>
+        <g:PushButton Width="24" Height="24" Margin="0,0,1,0" Grid.Row="1" PushedChanged="PB_SetupVolume_PushedChanged"
+                      ToolTip="Lautstärke einstellen"/>
+    </Grid>
+</local:DigitalGaugeControlBase>

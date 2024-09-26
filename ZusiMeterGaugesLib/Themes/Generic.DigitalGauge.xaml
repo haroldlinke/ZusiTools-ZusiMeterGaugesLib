@@ -1,0 +1,70 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:common="clr-namespace:ZusiMeterGaugesLib.Common"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                    xmlns:m="clr-namespace:ZusiMeterGaugesLib.Managers">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:Styles}, ResourceId=DigitalGaugeStyle}" TargetType="{x:Type g:Gauge}">
+        <Setter Property="m:GaugeThemeManager.DefaultTheme" Value="Digital"/>
+        <Setter Property="Height" Value="50"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="HasDigitalDisplay" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type g:Gauge}">
+                    <Border BorderBrush="Black" CornerRadius="6" BorderThickness="3" UseLayoutRounding="True" SnapsToDevicePixels="True">
+                        <Border x:Name="brd1" BorderBrush="{DynamicResource {x:Static common:GaugeColors.MiddleBorderBrushKey}}" BorderThickness="1" CornerRadius="3">
+                            <Border BorderBrush="{DynamicResource {x:Static common:GaugeColors.InnerBorderBrushKey}}" BorderThickness="1" CornerRadius="2" 
+                                    Background="{TemplateBinding Background}" Padding="3,0">
+                                <Grid>
+                                    <!-- Extra -->
+                                    <TextBlock VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,2,0,0"
+                                               Foreground="{TemplateBinding Foreground}"
+                                               Visibility="{Binding HasExtra, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}"
+                                               FontFamily="{DynamicResource QuartzFontFamilyKey}">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource DigitalGaugeValueConverter}">
+                                                <Binding Path="Extra" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                                <Binding Path="NumDecimals" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                                <Binding Path="DialScale" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <!-- Name, Maßeinheit -->
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Top" VerticalAlignment="Top" Foreground="{TemplateBinding Foreground}" Typography.Capitals="SmallCaps"
+                                                   Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
+                                        <g:UnitDisplay VerticalAlignment="Bottom" Foreground="{TemplateBinding Foreground}" Margin="0,0,0,2" Typography.Capitals="SmallCaps"
+                                                       Unit="{TemplateBinding Unit}" HorizontalAlignment="Left"/>
+                                    </DockPanel>
+                                    <!-- Wert -->
+                                    <TextBlock VerticalAlignment="Bottom" HorizontalAlignment="Right" 
+                                               Foreground="{TemplateBinding Foreground}"
+                                               FontFamily="{DynamicResource QuartzFontFamilyKey}" 
+                                               FontSize="24">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource DigitalGaugeValueConverter}">
+                                                <Binding Path="Value" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                                <Binding Path="NumDecimals" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                                <Binding Path="DialScale" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </Grid>
+                            </Border>
+                        </Border>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSteuerwagen" Value="True">
+                            <Setter Property="BorderBrush" TargetName="brd1" Value="{DynamicResource {x:Static common:GaugeColors.MiddleBorderOnBrushKey}}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

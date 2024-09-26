@@ -1,0 +1,153 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:ZusiMeterGaugesLib.SwitchPoint">
+
+    <SolidColorBrush x:Key="SwitchPointBlackBrush" Color="#FF444444"/>
+    <SolidColorBrush x:Key="SwitchPointWhiteBrush" Color="Gainsboro"/>
+
+    <DataTemplate x:Key="IconManualTemplate">
+        <Grid>
+            <Path  Stroke="{DynamicResource SwitchPointBlackBrush}" StrokeThickness="4" Stretch="Fill" Data="M0,1 L1,0" StrokeEndLineCap="Round"/>
+            <Ellipse Fill="{DynamicResource SwitchPointBlackBrush}" Margin="7,1,1,7"/>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconAutomaticTemplate">
+        <Grid>
+            <Path Stroke="{DynamicResource SwitchPointBlackBrush}" Data="M2,10 A8,8 0 0 1 15.66,4.34 M18,10 A8,8 0 0 1 4.34,15.66" StrokeEndLineCap="Triangle" StrokeThickness="4" StrokeStartLineCap="Triangle"/>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="NoIconTemplate">
+        <Grid/>
+    </DataTemplate>
+
+    <!-- Abzweig rechts -->
+    <DataTemplate x:Key="SwitchPointRightTemplate">
+        <Border Background="{DynamicResource SwitchPointBlackBrush}" CornerRadius="6" Padding="10">
+            <Path Fill="{DynamicResource SwitchPointWhiteBrush}" Data="M80,0 H116 V36 H100 L23,113 L3,93 L80,16 Z"/>
+        </Border>
+    </DataTemplate>
+
+    <!-- Abzweig links -->
+    <DataTemplate x:Key="SwitchPointLeftTemplate">
+        <Border Background="{DynamicResource SwitchPointBlackBrush}" CornerRadius="6" Padding="10">
+            <Path Fill="{DynamicResource SwitchPointWhiteBrush}" Data="M0,0 H36 V16 L113,93 L93,113 L16,36 H0 Z"/>
+        </Border>
+    </DataTemplate>
+
+    <!-- gerade -->
+    <DataTemplate x:Key="SwitchPointStraightTemplate">
+        <Border Background="{DynamicResource SwitchPointBlackBrush}" CornerRadius="6" Padding="10">
+            <Rectangle Fill="{DynamicResource SwitchPointWhiteBrush}" Margin="37,0"/>
+        </Border>
+    </DataTemplate>
+
+    <!-- Herzstück -->
+    <DataTemplate x:Key="SwitchPointHeartTemplate">
+        <Border Background="{DynamicResource SwitchPointBlackBrush}" CornerRadius="6" Padding="17">
+            <Ellipse Fill="{DynamicResource SwitchPointWhiteBrush}"/>
+        </Border>
+    </DataTemplate>
+
+    <!-- Bogen rechts -->
+    <DataTemplate x:Key="SwitchPointArcRightTemplate">
+        <Border Background="{DynamicResource SwitchPointBlackBrush}" CornerRadius="6" Padding="17">
+            <Grid>
+                <Ellipse Fill="{DynamicResource SwitchPointWhiteBrush}"/>
+                <Path Stroke="{DynamicResource SwitchPointBlackBrush}" StrokeThickness="6" Data="M71,0 A80,80 0 0 0 71,106" Panel.ZIndex="1"/>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- Bogen links -->
+    <DataTemplate x:Key="SwitchPointArcLeftTemplate">
+        <Border Background="{DynamicResource SwitchPointBlackBrush}" CornerRadius="6" Padding="17">
+            <Grid>
+                <Ellipse Fill="{DynamicResource SwitchPointWhiteBrush}"/>
+                <Path Stroke="{DynamicResource SwitchPointBlackBrush}" StrokeThickness="6" Data="M31,0 A80,80 0 0 1 31,106" Panel.ZIndex="1"/>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- DKW -->
+    <DataTemplate x:Key="SwitchPointDCTemplate">
+        <Grid>
+            <Path Fill="{DynamicResource SwitchPointBlackBrush}" Data="M27,0 H109 L136,27 V136 H0 V27 Z"/>
+            <Border Padding="6">
+                <Grid>
+                    <Path Fill="{DynamicResource SwitchPointWhiteBrush}" Data="M0,55 H45 L57,62 L45,69 H0 Z" RenderTransformOrigin="0.5,0.5">
+                        <Path.RenderTransform>
+                            <RotateTransform Angle="45"/>
+                        </Path.RenderTransform>
+                    </Path>
+                    <Path Fill="{DynamicResource SwitchPointWhiteBrush}" Data="M0,55 H45 L57,62 L45,69 H0 Z" RenderTransformOrigin="0.5,0.5">
+                        <Path.RenderTransform>
+                            <RotateTransform Angle="135"/>
+                        </Path.RenderTransform>
+                    </Path>
+                    <Path Fill="{DynamicResource SwitchPointWhiteBrush}" Data="M0,55 H45 L57,62 L45,69 H0 Z" RenderTransformOrigin="0.5,0.5">
+                        <Path.RenderTransform>
+                            <RotateTransform Angle="-45"/>
+                        </Path.RenderTransform>
+                    </Path>
+                    <Path Fill="{DynamicResource SwitchPointWhiteBrush}" Data="M0,55 H45 L57,62 L45,69 H0 Z" RenderTransformOrigin="0.5,0.5">
+                        <Path.RenderTransform>
+                            <RotateTransform Angle="-135"/>
+                        </Path.RenderTransform>
+                    </Path>
+                </Grid>
+            </Border>
+        </Grid>
+    </DataTemplate>
+
+    <s:SwitchPointIconSelector x:Key="SwitchPointIconSelector" Automatic="{StaticResource IconAutomaticTemplate}" Manual="{StaticResource IconManualTemplate}" Unknown="{StaticResource NoIconTemplate}"/>
+    <s:SwitchPointSymbolSelector x:Key="SwitchPointSymbolSelector" 
+                                 ArcLeftTrunk="{StaticResource SwitchPointArcLeftTemplate}"
+                                 ArcRightTrunk="{StaticResource SwitchPointArcRightTemplate}"
+                                 LeftTrunk="{StaticResource SwitchPointLeftTemplate}"
+                                 RightTrunk="{StaticResource SwitchPointLeftTemplate}"
+                                 Straight="{StaticResource SwitchPointStraightTemplate}"
+                                 Heart="{StaticResource SwitchPointHeartTemplate}"/>
+
+    <Style TargetType="{x:Type s:SwitchPointInfo}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type s:SwitchPointInfo}">
+                    <Grid DataContext="{TemplateBinding Weiche}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="0.5*"/>
+                            <ColumnDefinition Width="0.5*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.ColumnSpan="2" BorderThickness="3" BorderBrush="Black" CornerRadius="6">
+                            <Border CornerRadius="3" BorderBrush="#FF838383" BorderThickness="1">
+                                <Border Background="#FFBBBBB3" TextElement.Foreground="#FF444444" CornerRadius="2" BorderBrush="Black" BorderThickness="1" Padding="3,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="{Binding Bezeichnung, Mode=OneWay}" HorizontalAlignment="Center" VerticalAlignment="Bottom" TextAlignment="Center" Grid.Row="2" FontSize="14"/>
+                                        <ContentPresenter Width="20" Height="20" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,0,0" ContentTemplateSelector="{StaticResource SwitchPointIconSelector}" Content="{Binding}"/>
+                                        <ContentPresenter Grid.Row="1" Margin="24,2,24,10" ContentTemplateSelector="{StaticResource SwitchPointSymbolSelector}" Content="{Binding}"/>
+                                        <!--
+                                            <Grid Grid.Row="1" Margin="24,9,24,10">
+                                                <ContentControl ContentTemplate="{StaticResource SwitchPointDCTemplate}"/>
+                                            </Grid>
+                                        -->
+                                    </Grid>
+                                </Border>
+                            </Border>
+                        </Border>
+                        <!-- Weichensteller -->
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

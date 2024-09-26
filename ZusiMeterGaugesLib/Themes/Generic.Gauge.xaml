@@ -1,0 +1,189 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:common="clr-namespace:ZusiMeterGaugesLib.Common"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                    xmlns:m="clr-namespace:ZusiMeterGaugesLib.Managers">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.Dial.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.UnitDisplay.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.DigitalDisplay.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.LED.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style TargetType="{x:Type g:Gauge}">
+        <Setter Property="BorderBrush" Value="{DynamicResource {x:Static common:GaugeColors.BorderBrushKey}}"/>
+        <Setter Property="Width" Value="200"/>
+        <Setter Property="Height" Value="200"/>
+        <Setter Property="RenderTransformOrigin" Value="0,0"/>
+        <Setter Property="m:GaugeThemeManager.DefaultTheme" Value="WhiteOnBlack"/>
+        <Setter Property="Padding" Value="40"/>
+        <Setter Property="NeedleColor" Value="{DynamicResource {x:Static common:GaugeColors.Needle_YellowBrushKey}}"/>
+        <Setter Property="NeedleFace" Value="Simple"/>
+        <Setter Property="TickLength" Value="6"/>
+        <Setter Property="SmallTickLength" Value="4"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type g:Gauge}">
+                    <Border>
+                        <Grid>
+                            <!-- background -->
+                            <Ellipse Fill="{TemplateBinding Background}"/>
+                            <!-- dial -->
+                            <g:RoundDial x:Name="PART_Dial" Panel.ZIndex="1" 
+                                         Margin="{TemplateBinding Padding}" 
+                                         Foreground="{TemplateBinding Foreground}" 
+                                         StrokeThickness="{TemplateBinding DialStrokeThickness}" 
+                                         Maximum="{TemplateBinding Maximum}"
+                                         Minimum="{TemplateBinding Minimum}"
+                                         StartAngle="{TemplateBinding DialStartAngle}" 
+                                         EndAngle="{TemplateBinding DialEndAngle}"
+                                         SmallTickFrequency="{TemplateBinding SmallTickFrequency}"
+                                         TickFrequency="{TemplateBinding TickFrequency}"
+                                         TickLength="{TemplateBinding TickLength}"
+                                         SmallTickLength="{TemplateBinding SmallTickLength}"
+                                         LabelingFrequency="{TemplateBinding LabelingFrequency}"
+                                         SuppressFirstTickLabel="{TemplateBinding SuppressFirstTickLabel}"
+                                         DrawDialRange="true"
+                                         LabelPosition="Outside"
+                                         Scale="{TemplateBinding DialScale}"/>
+                            <!-- needle -->
+                            <!-- RenderTransformOrigin: x = 0,5 / y = (Height - CenterY) / Height -->
+                            <Path x:Name="needle" Panel.ZIndex="3" Fill="{TemplateBinding NeedleColor}" HorizontalAlignment="Center" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.798387097"
+                                  Width="27" Height="124" Margin="0,1,0,0"
+                                  Data="{Binding NeedleFace, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NeedleFaceTypeToGeometry}}"
+                                  Tag="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=NeedlePos, Mode=OneWay, UpdateSourceTrigger=PropertyChanged, NotifyOnTargetUpdated=True}">
+                                <Path.RenderTransform>
+                                    <TransformGroup>
+                                        <RotateTransform Angle="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=NeedlePos, Mode=OneWay}"/>
+                                    </TransformGroup>
+                                </Path.RenderTransform>
+                                <Path.Triggers>
+                                    <EventTrigger RoutedEvent="Binding.TargetUpdated">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.Children[0].Angle" Duration="0:0:0.4">
+                                                    <DoubleAnimation.EasingFunction>
+                                                        <CircleEase EasingMode="EaseOut"/>
+                                                    </DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </Path.Triggers>
+                            </Path>
+                            <!-- special indicator -->
+                            <Path Panel.ZIndex="4" Width="9" Height="180" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  RenderTransformOrigin="0.5,0.5" Stroke="AntiqueWhite" 
+                                  Fill="{Binding IndicatorColor, RelativeSource={RelativeSource TemplatedParent}}"
+                                  Visibility="{Binding Indicator, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource IndicatorToVisibilityConverter}}"
+                                  Tag="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IndicatorPos, Mode=OneWay, UpdateSourceTrigger=PropertyChanged, NotifyOnTargetUpdated=True}">
+                                <Path.RenderTransform>
+                                    <RotateTransform Angle="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IndicatorPos, Mode=OneWay}"/>
+                                </Path.RenderTransform>
+                                <Path.Data>M4.5,7.5 L4.5,21.5 M0.5,0.5 H8.5 V4.5 L4.5,7.5 L0.5,4.5 Z</Path.Data>
+                                <Path.Triggers>
+                                    <EventTrigger RoutedEvent="Binding.TargetUpdated">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.Angle" Duration="0:0:0.6">
+                                                    <DoubleAnimation.EasingFunction>
+                                                        <CircleEase EasingMode="EaseInOut"/>
+                                                    </DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </Path.Triggers>
+                            </Path>
+                            <!-- Passepartout -->
+                            <!--
+                            <ed:Arc ArcThicknessUnit="Percent" EndAngle="270" Height="Auto" Stretch="None" StartAngle="90" Fill="Black" Stroke="#FF1E1E1E" Panel.ZIndex="5" ArcThickness="1" Visibility="Hidden"/>
+                            -->
+                            <Path x:Name="passepartout" Stroke="#FF1E1E1E" Fill="Black" Data="M 10,100 l 180,0 A 90,90 0 0 1 100,190 A 90,90 0 0 1 10,100" Panel.ZIndex="5" Visibility="Collapsed"/>
+
+                            <!-- Deuta needle passepartout-->
+                            <Grid Width="26" Height="26" HorizontalAlignment="Center" VerticalAlignment="Center" Panel.ZIndex="5"
+                                  Visibility="{Binding NeedleFace, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NeedleFaceType2VisibilityConverter}}">
+                                <Ellipse Fill="Black" Stroke="#FF303030" StrokeThickness="1"/>
+                                <TextBlock Panel.ZIndex="6" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Z" FontSize="14"/>
+                            </Grid>
+                            <!-- Gaugename -->
+                            <TextBlock x:Name="PART_GaugeName" HorizontalAlignment="Center" Panel.ZIndex="2" Height="34" Width="76"
+                                       Margin="{TemplateBinding GaugeNameMargin}"
+                                       VerticalAlignment="{TemplateBinding GaugeNameAlignment}"
+                                       Foreground="{TemplateBinding Foreground}" 
+                                       TextAlignment="Center" TextWrapping="Wrap"
+                                       FontSize="{TemplateBinding GaugeNameFontSize}"
+                                       Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
+                            <TextBlock x:Name="alt_gauge_name" HorizontalAlignment="Center" Panel.ZIndex="6" Width="150"
+                                       Margin="0,110,0,0"
+                                       VerticalAlignment="Top"
+                                       Foreground="WhiteSmoke" 
+                                       TextAlignment="Center" TextWrapping="Wrap"
+                                       FontSize="{TemplateBinding GaugeNameFontSize}"
+                                       Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Visibility="Collapsed"/>
+                            <!-- Masseinheit -->
+                            <g:UnitDisplay x:Name="unit"
+                                           HorizontalAlignment="Center" Panel.ZIndex="2" 
+                                           VerticalAlignment="{TemplateBinding UnitDisplayAlignment}"
+                                           Margin="{TemplateBinding UnitDisplayMargin}"
+                                           Unit="{TemplateBinding Unit}"/>
+                            <!-- digitale Anzeige -->
+                            <g:DigitalDisplay x:Name="PART_DigitalDisplay" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,45" Panel.ZIndex="2"
+                                              NumDecimals="{TemplateBinding NumDecimals}"
+                                              Visibility="{Binding HasDigitalDisplay, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}"
+                                              Value="{TemplateBinding Value}"/>
+                            <!-- under-/overflow warning-->
+                            <g:LED Panel.ZIndex="2" Color="Red" Margin="0,46,0,0" Status="{Binding Overflow, RelativeSource={RelativeSource TemplatedParent}}"
+                                   Visibility="{Binding HasOverflowLED, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}, Mode=OneWay}"/>
+                            <!-- outer frame -->
+                            <Ellipse Panel.ZIndex="10" StrokeThickness="10" Stroke="{TemplateBinding BorderBrush}"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="HasPassepartout" Value="True">
+                            <Setter Property="Visibility" TargetName="PART_GaugeName" Value="Collapsed"/>
+                            <Setter Property="Visibility" TargetName="alt_gauge_name" Value="Visible"/>
+                            <Setter Property="Visibility" TargetName="passepartout" Value="Visible"/>
+                            <Setter Property="Panel.ZIndex" TargetName="PART_DigitalDisplay" Value="6"/>
+                            <Setter Property="Panel.ZIndex" TargetName="unit" Value="6"/>
+                            <Setter Property="Foreground" TargetName="unit" Value="WhiteSmoke"/>
+                        </Trigger>
+
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="FtdID" Value="Fahrstufe"/>
+                                <Condition Property="ClassicStyle" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Margin" TargetName="PART_GaugeName" Value="0,0,0,30"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="FtdID" Value="Fahrstufe"/>
+                                <Condition Property="ClassicStyle" Value="False"/>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Margin" TargetName="PART_DigitalDisplay" Value="0,0,0,55"/>
+                        </MultiTrigger>
+
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="FtdID" Value="SteuerwagenFahrstufe"/>
+                                <Condition Property="ClassicStyle" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Margin" TargetName="PART_GaugeName" Value="0,0,0,30"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="FtdID" Value="SteuerwagenFahrstufe"/>
+                                <Condition Property="ClassicStyle" Value="False"/>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Margin" TargetName="PART_DigitalDisplay" Value="0,0,0,55"/>
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,19 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                    xmlns:m="clr-namespace:ZusiMeterGaugesLib.Managers">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.HorizontalGauge.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style TargetType="{x:Type g:HorizontalFahrstufenGauge}" BasedOn="{StaticResource {x:Type g:HorizontalGauge}}">
+        <Setter Property="Maximum" Value="28"/>
+        <Setter Property="TickFrequency" Value="4"/>
+        <Setter Property="SmallTickFrequency" Value="1"/>
+        <Setter Property="GaugeName" Value="Fahrstufe"/>
+        <Setter Property="m:GaugeThemeManager.Theme" Value="BlackOnWhite"/>
+        <Setter Property="Unit" Value="Copyright"/>
+        <Setter Property="HasUpDown" Value="True"/>
+    </Style>
+</ResourceDictionary>

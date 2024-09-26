@@ -1,0 +1,13 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges">
+
+    <Style TargetType="{x:Type g:Dial}">
+        <Setter Property="Foreground" Value="WhiteSmoke"/>
+        <Setter Property="StrokeThickness" Value="2"/>
+    </Style>
+
+    <Style BasedOn="{StaticResource {x:Type g:Dial}}" TargetType="g:RoundDial">
+        <Setter Property="StrokeThickness" Value="2"/>
+    </Style>
+</ResourceDictionary>

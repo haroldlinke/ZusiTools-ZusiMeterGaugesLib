@@ -1,0 +1,98 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:common="clr-namespace:ZusiMeterGaugesLib.Common"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                    xmlns:m="clr-namespace:ZusiMeterGaugesLib.Managers">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style TargetType="{x:Type g:ChronometerGauge}">
+        <Setter Property="BorderBrush" Value="{DynamicResource {x:Static common:GaugeColors.BorderBrushKey}}"/>
+        <Setter Property="Width" Value="200"/>
+        <Setter Property="Height" Value="200"/>
+        <Setter Property="RenderTransformOrigin" Value="0,0"/>
+        <Setter Property="m:GaugeThemeManager.DefaultTheme" Value="BlackOnWhite"/>
+        <Setter Property="FtdID" Value="LM_Uhrzeit"/>
+        <Setter Property="Maximum" Value="12"/>
+        <Setter Property="DialStartAngle" Value="0"/>
+        <Setter Property="DialEndAngle" Value="360"/>
+        <Setter Property="SmallTickFrequency" Value="0.2"/>
+        <Setter Property="TickFrequency" Value="1"/>
+        <Setter Property="SuppressFirstTickLabel" Value="True"/>
+        <Setter Property="NeedleColor" Value="#FFF10000"/>
+        <Setter Property="HasDigitalDisplay" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type g:ChronometerGauge}">
+                    <Border>
+                        <Grid>
+                            <Ellipse Fill="{TemplateBinding Background}"/>
+                            <g:RoundDial Margin="40" Panel.ZIndex="1" 
+                                         Foreground="{TemplateBinding Foreground}" 
+                                         StrokeThickness="{TemplateBinding DialStrokeThickness}" 
+                                         Maximum="{TemplateBinding Maximum}"
+                                         Minimum="{TemplateBinding Minimum}"
+                                         StartAngle="{TemplateBinding DialStartAngle}" 
+                                         EndAngle="{TemplateBinding DialEndAngle}"
+                                         SmallTickFrequency="{TemplateBinding SmallTickFrequency}"
+                                         TickFrequency="{TemplateBinding TickFrequency}"
+                                         LabelingFrequency="{TemplateBinding LabelingFrequency}"
+                                         SuppressFirstTickLabel="{TemplateBinding SuppressFirstTickLabel}"
+                                         Scale="{TemplateBinding DialScale}"/>
+                            <!-- Stundenzeiger -->
+                            <Path Panel.ZIndex="2" Width="7" Height="45" RenderTransformOrigin="0.5,0.888" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{TemplateBinding NeedleColorHour}">
+                                <Path.RenderTransform>
+                                    <TransformGroup>
+                                        <RotateTransform Angle="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=NeedlePosHour, Mode=OneWay}"/>
+                                        <!-- -(Height / 2 - 5) -->
+                                        <TranslateTransform Y="-17.5"/>
+                                    </TransformGroup>
+                                </Path.RenderTransform>
+                                <Path.Data>M0.5,40.5 L3.5,0.5 L6.5,40.5 A 3.5,2.5 90 0 1 0.5,40.5</Path.Data>
+                            </Path>
+                            <!-- Minutenzeiger -->
+                            <Path Panel.ZIndex="3" Width="5" Height="65" RenderTransformOrigin="0.5,0.923" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{TemplateBinding NeedleColorMinute}">
+                                <Path.RenderTransform>
+                                    <TransformGroup>
+                                        <RotateTransform Angle="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=NeedlePosMinute, Mode=OneWay}"/>
+                                        <!-- -(Height / 2 - 5) -->
+                                        <TranslateTransform Y="-27.5"/>
+                                    </TransformGroup>
+                                </Path.RenderTransform>
+                                <Path.Data>M2.5,64.5 L0.5,59.5 L2.5,0.5 L4.5,59.5 Z</Path.Data>
+                            </Path>
+                            <!-- Sekundenzeiger -->
+                            <Path Panel.ZIndex="4" Width="3" Height="80" RenderTransformOrigin="0.5,0.875" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{TemplateBinding NeedleColor}">
+                                <Path.RenderTransform>
+                                    <TransformGroup>
+                                        <RotateTransform Angle="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=NeedlePos, Mode=OneWay}"/>
+                                        <!-- -(Height / 2 - 10) -->
+                                        <TranslateTransform Y="-30"/>
+                                    </TransformGroup>
+                                </Path.RenderTransform>
+                                <Path.Data>M0.5,79.5 L1.5,0.5 L2.5,79.5 Z</Path.Data>
+                            </Path>
+                            <!-- Gaugename -->
+                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" Panel.ZIndex="1" Margin="0,55,0,0" Height="32" Width="65"
+                                       Foreground="{TemplateBinding Foreground}" 
+                                       TextAlignment="Center" TextWrapping="Wrap"
+                                       Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
+                            <!-- digitale Anzeige -->
+                            <Border BorderBrush="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BorderBrushKey}}" BorderThickness="1" Background="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}"
+                                    CornerRadius="3" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,55"
+                                    Visibility="{Binding HasDigitalDisplay, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}">
+                                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Bottom" TextAlignment="Center" Padding="3,0" FontFamily="Quartz" FontSize="16"
+                                           Foreground="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}"
+                                           Text="{Binding TimeString, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
+                            </Border>
+                            <!-- outer frame -->
+                            <Ellipse Panel.ZIndex="10" StrokeThickness="10" Stroke="{TemplateBinding BorderBrush}"/>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

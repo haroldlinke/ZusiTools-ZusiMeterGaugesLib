@@ -1,0 +1,22 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                    xmlns:m="clr-namespace:ZusiMeterGaugesLib.Managers">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.Gauge.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style BasedOn="{StaticResource {x:Type g:Gauge}}" TargetType="g:TachometerGauge">
+        <Setter Property="FtdID" Value="Geschwindigkeit"/>
+        <Setter Property="LabelingFrequency" Value="1"/>
+        <Setter Property="GaugeName" Value="ZusiMeter            © 2021 H.Maaß"/>
+        <Setter Property="SmallTickFrequency" Value="5"/>
+        <Setter Property="Unit" Value="Speed_kmh"/>
+        <Setter Property="GaugeNameFontSize" Value="9"/>
+        <Setter Property="ValueMultiplier" Value="3.6"/>
+        <Setter Property="HasDigitalDisplay" Value="True"/>
+        <!-- m/s in mph: 2.2369 -->
+        <Setter Property="m:GaugeThemeManager.DefaultTheme" Value="Tachometer"/>
+    </Style>
+</ResourceDictionary>

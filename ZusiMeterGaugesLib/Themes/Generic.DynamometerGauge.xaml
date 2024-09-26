@@ -1,0 +1,19 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                    xmlns:m="clr-namespace:ZusiMeterGaugesLib.Managers">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.Gauge.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style BasedOn="{StaticResource {x:Type g:Gauge}}" TargetType="g:DynamometerGauge">
+        <Setter Property="GaugeName" Value="Zugkraft Gesamt"/>
+        <Setter Property="DialScale" Value="1000"/>
+        <Setter Property="Maximum" Value="300000"/>
+        <Setter Property="SmallTickFrequency" Value="10000"/>
+        <Setter Property="TickFrequency" Value="50000"/>
+        <Setter Property="Unit" Value="Kraftx1000"/>
+        <Setter Property="m:GaugeThemeManager.DefaultTheme" Value="Dynamometer"/>
+    </Style>
+</ResourceDictionary>

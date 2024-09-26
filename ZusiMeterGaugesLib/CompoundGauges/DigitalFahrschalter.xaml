@@ -1,0 +1,40 @@
+﻿<local:DigitalGaugeControlBase x:Class="ZusiMeterGaugesLib.CompoundGauges.DigitalFahrschalter"
+                               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+                               xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                               xmlns:local="clr-namespace:ZusiMeterGaugesLib.CompoundGauges"
+                               xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                               xmlns:System="clr-namespace:System;assembly=mscorlib" 
+                               mc:Ignorable="d" 
+                               x:Name="gauge"
+                               Height="50" Width="200">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.PushButton.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.DigitalGauge.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.FahrschalterGauge.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <g:FahrschalterGauge x:Name="device" Grid.RowSpan="2" Grid.Column="1" GaugeName="Fahrschalter" Maximum="22"
+                             Value="{Binding Value, ElementName=gauge, Mode=TwoWay}"/>
+        <g:PushButton Width="24" Height="24" Margin="0,0,1,0" PushedChanged="PB_Settings_StatusChanged" ToolTip="Einstellungen"
+                      IsLit="{Binding IsSettingsMode, ElementName=device}"/>
+        <g:PushButton Grid.Row="1" Width="24" Height="24" Margin="0,1,1,0" PushedChanged="PB_Minus_StatusChanged"
+                      IsLit="{Binding IsSettingsMode, ElementName=device}"/>
+    </Grid>
+</local:DigitalGaugeControlBase>

@@ -1,0 +1,54 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:common="clr-namespace:ZusiMeterGaugesLib.Common"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:e="clr-namespace:ZusiMeterGaugesLib.Enumerations"
+                    xmlns:c="clr-namespace:ZusiMeterGaugesLib.Components"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:Styles}, ResourceId=ComponentNotbremssystemTextStyle}" TargetType="{x:Type c:ComponentNotbremssystem}">
+        <Setter Property="Background" Value="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}"/>
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontSize" Value="9"/>
+        <Setter Property="Width" Value="150"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type c:ComponentNotbremssystem}">
+                    <Border Background="{TemplateBinding Background}" 
+                            BorderBrush="{TemplateBinding BorderBrush}" 
+                            BorderThickness="{TemplateBinding BorderThickness}" 
+                            CornerRadius="4">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <!-- Bauart -->
+                            <TextBlock Text="{Binding Bauart}" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,1"/>
+                            <!-- Kontrollampen -->
+                            <UniformGrid Grid.Row="1" Columns="3" Margin="4,1,3,3" VerticalAlignment="Stretch">
+                                <g:ControlLamp Width="Auto" Height="Auto" Color="Green" Style="{DynamicResource {x:Static common:Styles.ControlLampTextStyleKey}}"
+                                               On="{Binding LMSystemBereit}"/>
+                                <g:MultiColorControlLamp Width="Auto" Height="Auto" Caption="NBÜ" Style="{DynamicResource {x:Static common:Styles.MultiColorControlLampTextStyleKey}}"
+                                                         Value="{Binding Status, Converter={StaticResource StatusNotbremssystem2Uint}}">
+                                    <g:MultiColorControlLamp.Colors>
+                                        <e:ControlLampColor>Yellow</e:ControlLampColor>
+                                        <e:ControlLampColor>Red</e:ControlLampColor>
+                                    </g:MultiColorControlLamp.Colors>
+                                </g:MultiColorControlLamp>
+                                <g:ControlLamp Width="Auto" Height="Auto" Color="Green" Style="{DynamicResource {x:Static common:Styles.ControlLampTextStyleKey}}"
+                                               On="{Binding LMNotbremsung}" Content="Notbremse"/>
+                            </UniformGrid>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

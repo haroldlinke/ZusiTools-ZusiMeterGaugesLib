@@ -1,0 +1,21 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                    xmlns:m="clr-namespace:ZusiMeterGaugesLib.Managers">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.Gauge.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style BasedOn="{StaticResource {x:Type g:Gauge}}" TargetType="g:AccelerometerGauge">
+        <Setter Property="FtdID" Value="BeschleunigungX"/>
+        <Setter Property="GaugeName" Value="Fahren Bremsen"/>
+        <Setter Property="NumDecimals" Value="2"/>
+        <Setter Property="Maximum" Value="1.5"/>
+        <Setter Property="Minimum" Value="-2"/>
+        <Setter Property="SmallTickFrequency" Value="0.1"/>
+        <Setter Property="TickFrequency" Value="0.5"/>
+        <Setter Property="Unit" Value="Beschleunigung"/>
+        <Setter Property="m:GaugeThemeManager.DefaultTheme" Value="Accelerometer"/>
+    </Style>
+</ResourceDictionary>

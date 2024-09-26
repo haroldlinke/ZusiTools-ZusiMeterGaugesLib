@@ -1,0 +1,317 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:common="clr-namespace:ZusiMeterGaugesLib.Common"
+                    xmlns:e="clr-namespace:ZusiMeterGaugesLib.Editors"
+                    xmlns:cv="clr-namespace:ZusiMeterGaugesLib.Converter"
+                    xmlns:scv="clr-namespace:Sovoma.WPF.Converter;assembly=Sovoma.WPF">
+    
+    <!-- internal converters -->
+    <cv:Bool2UIntConverter x:Key="Bool2UIntConverter"/>
+    <cv:ControlLampColor2BrushConverter x:Key="ControlLampColor2BrushConverter"/>
+    <cv:CornerRadiusConverter x:Key="CornerRadiusConverter"/>
+    <cv:DigitalGaugeValueConverter x:Key="DigitalGaugeValueConverter"/>
+    <cv:DriveLeverState2TextConverter x:Key="DriveLeverState2TextConverter"/>
+    <cv:Indicator2UIntConverter x:Key="Indicator2UIntConverter"/>
+    <cv:IndicatorToVisibilityConverter x:Key="IndicatorToVisibilityConverter"/>
+    <cv:MeasuringUnit2String x:Key="MeasuringUnit2String"/>
+    <cv:NeedleFaceType2VisibilityConverter x:Key="NeedleFaceType2VisibilityConverter"/>
+    <cv:NeedleFaceTypeConverter x:Key="NeedleFaceTypeConverter"/>
+    <cv:NeedleFaceTypeToGeometry x:Key="NeedleFaceTypeToGeometry"/>
+    <cv:NeedleFaceTypeToIntConverter x:Key="NeedleFaceTypeToIntConverter"/>
+    <cv:NeedleFaceTypeToListConverter x:Key="NeedleFaceTypeToListConverter"/>
+    <cv:NumToIndicatorColorConverter x:Key="NumToIndicatorColorConverter"/>
+    <cv:NumToIndicatorConverter x:Key="NumToIndicatorConverter"/>
+    <cv:Orientation2AngleConverter x:Key="Orientation2AngleConverter"/>
+    <cv:RunningDataDistanceConverter x:Key="RunningDataDistanceConverter"/>
+    <cv:RunningDataSpeedConverter x:Key="RunningDataSpeedConverter"/>
+    <cv:StatusNotbremssystem2Uint x:Key="StatusNotbremssystem2Uint"/>
+    <cv:StatusSeitenwahlschalter2Uint x:Key="StatusSeitenwahlschalter2Uint"/>
+    <cv:StatusSifaHupe2Uint x:Key="StatusSifaHupe2Uint"/>
+    <cv:StatusTuer2StringConverter x:Key="StatusTuer2StringConverter"/>
+    <cv:String2GeometryConverter x:Key="String2GeometryConverter"/>
+    <cv:WatchDisplay2VisibilityConverter x:Key="WatchDisplay2VisibilityConverter"/>
+    <cv:DigitalChronometerValueConverter x:Key="DigitalChronometerValueConverter"/>
+
+    <e:BackgroundMode2VisibilityConverter x:Key="BackgroundMode2VisibilityConverter"/>
+
+    <!-- external converters -->
+    <scv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    <scv:LogicAndConverter x:Key="LogicAndConverter"/>
+    <scv:ReverseBoolConverter x:Key="ReverseBoolConverter"/>
+    <scv:ReverseBoolToVisibilityConverter x:Key="ReverseBoolToVisibilityConverter"/>
+    
+    <!-- Quartz Font -->
+    <FontFamily x:Key="QuartzFontFamilyKey">pack://application:,,,/ZusiMeterGaugesLib;component/Resources/#Quartz MS</FontFamily>
+
+    <!-- Needles -->
+    <Path x:Key="ModernNeedleKey" Data="M0.5,79.5 L3.5,0.5 L6.5,79.5 Z"/>
+    <Path x:Key="ClassicNeedleKey" Data="M14.5,2.5 L15.5,2.5 L18.5,104.5 A18,10,0,0,1,19.5,114.5 L20.5,124.5 L29.5,133.5 A14,3,0,0,1,0.5,133.5 L9.5,124.5 L10.5,114.5 A18,10,0,0,1,11.5,104.5 z"/>
+
+    <!-- Brushes -->
+    <ImageBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=BurlwoodBrush}" Stretch="None" TileMode="Tile" Viewport="0,0,632,472" ViewportUnits="Absolute" ImageSource="/ZusiMeterGaugesLib;component/Images/Wurzelholz.png"/>
+    <ImageBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=TileBrush}" ImageSource="/ZusiMeterGaugesLib;component/Images/IntroTile.png" Stretch="None" TileMode="Tile" Viewport="0,0,200,200" ViewportUnits="Absolute"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=WhiteOnBlackBackgroundBrush}" Color="Black"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=WhiteOnBlackForegroundBrush}" Color="WhiteSmoke"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=BlackOnWhiteBackgroundBrush}" Color="WhiteSmoke"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=BlackOnWhiteForegroundBrush}" Color="Black"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=DigitalBackgroundBrush}" Color="#FFBBBBB3"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=DigitalForegroundBrush}" Color="#FF444444"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=SteuerwagenBackgroundBrush}" Color="#FF000046"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=SteuerwagenForegroundBrush}" Color="#FFFFFFE1"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=TachometerBackgroundBrush}" Color="#FF000457"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=TachometerForegroundBrush}" Color="WhiteSmoke"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=ManometerBackgroundBrush}" Color="#FF112E00"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=ManometerForegroundBrush}" Color="WhiteSmoke"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=DynamometerBackgroundBrush}" Color="#FF00415F"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=DynamometerForegroundBrush}" Color="WhiteSmoke"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=AmperemeterBackgroundBrush}" Color="#FF2E0040"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=AmperemeterForegroundBrush}" Color="WhiteSmoke"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=VoltmeterBackgroundBrush}" Color="#FF443700"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=VoltmeterForegroundBrush}" Color="WhiteSmoke"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=GyrometerBackgroundBrush}" Color="#FF00534C"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=GyrometerForegroundBrush}" Color="WhiteSmoke"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=TorquemeterBackgroundBrush}" Color="#FF54007C"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=TorquemeterForegroundBrush}" Color="WhiteSmoke"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=AccelerometerBackgroundBrush}" Color="#FF4C5300"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=AccelerometerForegroundBrush}" Color="WhiteSmoke"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=FlowmeterBackgroundBrush}" Color="#FF420000"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=FlowmeterForegroundBrush}" Color="WhiteSmoke"/>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=BorderBrush}">
+        <GradientStop Color="#FF797979" Offset="0.937"/>
+        <GradientStop Color="#FF797979" Offset="0.996"/>
+        <GradientStop Color="White" Offset="0.962"/>
+    </RadialGradientBrush>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=MiddleBorderBrush}" Color="#FF838383"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=MiddleBorderOnBrush}" Color="#FF0080f0"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=InnerBorderBrush}" Color="#FF292929"/>
+
+    <!-- DigitalDisplay -->
+    <!--
+    <SolidColorBrush x:Key="DigitalDisplay.Background" Color="#FF1E0000"/>
+    <SolidColorBrush x:Key="DigitalDisplay.Foreground.Night" Color="#FFA23333"/>
+    <SolidColorBrush x:Key="DigitalDisplay.Foreground.DecilePlace" Color="AliceBlue"/>
+    -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DigitalDisplay_BackgroundBrush}" Color="#FFBBBBB3"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DigitalDisplay_BorderBrush}" Color="#FF333333"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DigitalDisplay_ForegroundNightBrush}" Color="#FF444444"/>
+
+    <!-- Needle -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=Needle_RedBrush}" Color="#FFFF0005"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=Needle_YellowBrush}" Color="#FFFFFF31"/>
+
+    <!-- ControlLamp -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=ControlLamp_BkgndOffBrush}" Color="#FF191919"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=ControlLamp_BkgndOnBrush}" Color="#FFB8B8B8"/>
+    <!-- rot -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=ControlLamp_RedBrush}" Color="#FFFF0000"/>
+    <!-- gelb -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=ControlLamp_YellowBrush}" Color="#FFF6C600"/>
+    <!-- gruen -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=ControlLamp_GreenBrush}" Color="#FF00B600"/>
+    <!-- blau -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=ControlLamp_BlueBrush}" Color="#FFA0A0FF"/>
+    <!-- weiß -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=ControlLamp_WhiteBrush}" Color="#FFF1F1F1"/>
+
+    <!-- DigitalGauge -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DigitalGauge_BackgroundBrush}" Color="#FFBBBBB3"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DigitalGauge_ForegroundBrush}" Color="#FF444444"/>
+
+    <!-- IndicatorSwitch -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=IndicatorSwitch_BackgroundBrush}" Color="#FF101010"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=IndicatorSwitch_BorderBrush}" Color="#FF303030"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=IndicatorSwitch_ForegroundHintBrush}" Color="#FFA02020"/>
+
+    <!-- SlideSwitch -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=SlideSwitch_BackgroundBrush}" Color="#FF101010"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=SlideSwitch_BackgroundHandleBrush}" Color="#FFDCDCDC"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=SlideSwitch_BorderBrush}" Color="#FF303030"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=SlideSwitch_ForegroundHintBrush}" Color="#FF404040"/>
+
+    <!-- LED -->
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=LED_ColorOffBrush}">
+        <GradientStop Color="#FF383737" Offset="1"/>
+        <GradientStop Color="#FF505050"/>
+        <GradientStop Color="#FF3C3C3C" Offset="0.699"/>
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=LED_ColorRedBrush}">
+        <GradientStop Color="#FF383737" Offset="1"/>
+        <GradientStop Color="#FFE2A4A4"/>
+        <GradientStop Color="#FFE80000" Offset="0.699"/>
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=LED_ColorYellowBrush}">
+        <GradientStop Color="#FF383737" Offset="1"/>
+        <GradientStop Color="#FFE2E2A4"/>
+        <GradientStop Color="#FFE8E800" Offset="0.699"/>
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=LED_ColorGreenBrush}">
+        <GradientStop Color="#FF383737" Offset="1"/>
+        <GradientStop Color="#FFA4E2A4"/>
+        <GradientStop Color="#FF00E800" Offset="0.699"/>
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=LED_ColorBlueBrush}">
+        <GradientStop Color="#FF383737" Offset="1"/>
+        <GradientStop Color="#FFA4A4E2"/>
+        <GradientStop Color="#FF0000E8" Offset="0.699"/>
+    </RadialGradientBrush>
+
+    <!-- Knob -->
+    <Color x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=Knob_DefaultColor}" A="255" R="24" G="24" B="32"/>
+
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=Knob_DefaultBrush}" Color="{DynamicResource {x:Static common:GaugeColors.Knob_DefaultColorKey}}"/>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=Knob_LitOffBrush}">
+        <GradientStop Color="WhiteSmoke"/>
+        <GradientStop Color="DarkGray" Offset="1"/>
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=Knob_LitOnBrush}">
+        <GradientStop Color="#FFFFAFAF"/>
+        <GradientStop Color="Red" Offset="1"/>
+    </RadialGradientBrush>
+
+    <LinearGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=Knob_HandleBrush}" EndPoint="1,0">
+        <GradientStop Color="{DynamicResource {x:Static common:GaugeColors.Knob_DefaultColorKey}}" Offset="0"/>
+        <GradientStop Color="#FF9C9CFF" Offset="0.5"/>
+        <GradientStop Color="{DynamicResource {x:Static common:GaugeColors.Knob_DefaultColorKey}}" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- PushButton -->
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=PushButton_BackgroundWhite}">
+        <GradientStop Color="#FF1E1E1E" Offset="1"/>
+        <GradientStop Color="AntiqueWhite"/>
+        <GradientStop Color="#FF575757" Offset="0.9"/>
+        <GradientStop Color="#FF9B9B9B" Offset="0.582"/>
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=PushButton_BackgroundWhiteOff}">
+        <GradientStop Color="#FF1E1E1E" Offset="1"/>
+        <GradientStop Color="#FF767676"/>
+        <GradientStop Color="#FF575757" Offset="0.9"/>
+        <GradientStop Color="#FF7A7A7A" Offset="0.582"/>
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=PushButton_BackgroundWhitePushed}">
+        <GradientStop Color="#FF1E1E1E" Offset="0.946"/>
+        <GradientStop Color="#FF767676"/>
+        <GradientStop Color="#FF575757" Offset="0.778"/>
+        <GradientStop Color="#FF7A7A7A" Offset="0.582"/>
+        <GradientStop Color="Black" Offset="1"/>
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=PushButton_BackgroundRed}">
+        <GradientStop Color="#FF1E0000" Offset="1"/>
+        <GradientStop Color="#FFFA0000"/>
+        <GradientStop Color="#FF570000" Offset="0.9"/>
+        <GradientStop Color="#FF9B0000" Offset="0.582"/>
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=PushButton_BackgroundRedOff}">
+        <GradientStop Color="#FF1E0000" Offset="1"/>
+        <GradientStop Color="#FF760000"/>
+        <GradientStop Color="#FF570000" Offset="0.9"/>
+        <GradientStop Color="#FF7A0000" Offset="0.582"/>
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=PushButton_BackgroundRedPushed}">
+        <GradientStop Color="#FF1E0000" Offset="0.946"/>
+        <GradientStop Color="#FF760000"/>
+        <GradientStop Color="#FF570000" Offset="0.778"/>
+        <GradientStop Color="#FF7A0000" Offset="0.582"/>
+        <GradientStop Color="Black" Offset="1"/>
+    </RadialGradientBrush>
+
+    <!-- VolumeDial -->
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=VolumeDial_Dial_Inner}">
+        <GradientStop Color="#FF4B4844" Offset="0"/>
+        <GradientStop Color="#FF2B2B2B" Offset="1"/>
+        <GradientStop Color="#FF4B4844" Offset="0.837"/>
+    </RadialGradientBrush>
+
+    <LinearGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=VolumeDial_Dial_OuterFrameOn}" EndPoint="0.5,1" StartPoint="0.5,0">
+        <GradientStop Color="#FF680000" Offset="0"/>
+        <GradientStop Color="#FFFF4646" Offset="0.51"/>
+        <GradientStop Color="#FF680000" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!--
+    <LinearGradientBrush x:Key="VolumeDial.Dial.OuterFrame.Off" EndPoint="0.5,1" StartPoint="0.5,0">
+        <GradientStop Color="#FF1C1C1C" Offset="0"/>
+        <GradientStop Color="#FF1E1E1E" Offset="0.51"/>
+        <GradientStop Color="#FF1C1C1C" Offset="1"/>
+    </LinearGradientBrush>
+    -->
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=VolumeDial_Button_On}">
+        <GradientStop Color="#FF6573FF" Offset="0.732"/>
+        <GradientStop Color="#FF303030" Offset="1"/>
+        <GradientStop Color="#FF5868FF"/>
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=VolumeDial_Button_OnDown}">
+        <GradientStop Color="#FF6573FF" Offset="0.532"/>
+        <GradientStop Color="#FF303030" Offset="1"/>
+        <GradientStop Color="#FF5868FF"/>
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=VolumeDial_Button_Off}">
+        <GradientStop Color="#FF242424" Offset="0.732"/>
+        <GradientStop Color="#FF101010" Offset="1"/>
+        <GradientStop Color="#FF292929"/>
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=VolumeDial_Button_OffDown}">
+        <GradientStop Color="#FF242424" Offset="0.532"/>
+        <GradientStop Color="#FF101010" Offset="1"/>
+        <GradientStop Color="#FF292929"/>
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=VolumeDial_Marker}">
+        <GradientStop Color="#FF7A7A7A" Offset="0"/>
+        <GradientStop Color="#FF252525" Offset="1"/>
+        <GradientStop Color="#FF464646" Offset="0.933"/>
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=VolumeDial_Ticks}">
+        <GradientStop Color="#FFDEDEDE" Offset="0"/>
+        <GradientStop Color="#FF252525" Offset="1"/>
+        <GradientStop Color="#FF464646" Offset="0.933"/>
+        <GradientStop Color="#FFDEDEDE" Offset="0.565"/>
+    </RadialGradientBrush>
+
+
+    <!-- EditorDialog -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:EditorDialog}, ResourceId=StaticBorderBrush}" Color="#FFACACAC"/>
+    <LinearGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:EditorDialog}, ResourceId=StaticBackgroundBrush}" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#FFF0F0F0" Offset="0.0"/>
+        <GradientStop Color="#FFE5E5E5" Offset="1.0"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:EditorDialog}, ResourceId=SplitBorderBorderBrush}" Color="#FFB8B8B8"/>
+    <LinearGradientBrush x:Key="EditorDialog.MouseOver.Background" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#FFECF4FC" Offset="0.0"/>
+        <GradientStop Color="#FFDCECFC" Offset="1.0"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:EditorDialog}, ResourceId=MouseOverBorderBrush}" Color="#FF7EB4EA"/>
+    <LinearGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:EditorDialog}, ResourceId=PressedBackgroundBrush}" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#FFDAECFC" Offset="0.0"/>
+        <GradientStop Color="#FFC4E0FC" Offset="1.0"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:EditorDialog}, ResourceId=PressedBorderBrush}" Color="#FF569DE5"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:EditorDialog}, ResourceId=DisabledBackgroundBrush}" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:EditorDialog}, ResourceId=DisabledBorderBrush}" Color="#FFD9D9D9"/>
+</ResourceDictionary>

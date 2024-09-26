@@ -1,0 +1,68 @@
+﻿<local:GaugeControlBase x:Class="ZusiMeterGaugesLib.CompoundGauges.Dynamometer"
+                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                        xmlns:common="clr-namespace:ZusiMeterGaugesLib.Common"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+                        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                        xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                        xmlns:local="clr-namespace:ZusiMeterGaugesLib.CompoundGauges"
+                        xmlns:System="clr-namespace:System;assembly=mscorlib" 
+                        mc:Ignorable="d" 
+                        x:Name="gauge"
+                        CountVariants="5"
+                        DataContext="{Binding RelativeSource={RelativeSource Self}}"
+                        Width="200" Height="200">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.DynamometerGauge.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.Knob.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <g:DynamometerGauge x:Name="device"/>
+        <g:Knob HorizontalAlignment="Left" VerticalAlignment="Top" SelectedNotch="{Binding SelectedVariant, ElementName=gauge, Mode=TwoWay}" AutoGenerateNotches="False"
+                Visibility="{Binding HasVariants, ElementName=gauge, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}">
+            <g:Knob.LayoutTransform>
+                <TransformGroup>
+                    <ScaleTransform ScaleX="0.8" ScaleY="0.8"/>
+                </TransformGroup>
+            </g:Knob.LayoutTransform>
+            <g:Knob.Notches>
+                <g:Notch Position="-45"/>
+                <g:Notch Position="15"/>
+                <g:Notch Position="75"/>
+                <g:Notch Position="135"/>
+                <g:Notch Position="195"/>
+                <g:Notch Position="255"/>
+            </g:Knob.Notches>
+            <g:Knob.ToolTip>
+                <ListBox>
+                    <System:String>Zugkraft Gesamt</System:String>
+                    <System:String>Zugkraft pro Achse</System:String>
+                    <System:String>Zugkraftsoll Gesamt</System:String>
+                    <System:String>Zugkraftsoll pro Achse</System:String>
+                    <System:String>Zugkraftvorschlag Autopilot</System:String>
+                    <System:String>E-Bremskraft</System:String>
+                </ListBox>
+            </g:Knob.ToolTip>
+        </g:Knob>
+        <g:Knob HorizontalAlignment="Right" VerticalAlignment="Bottom" CanRoundAbout="False" ToolTip="Lok/Steuerwagen" AutoGenerateNotches="False"
+                Visibility="{Binding HasSteuerwagenButton, ElementName=gauge, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}"
+                SelectedNotch="{Binding IsSteuerwagen, ElementName=gauge, Converter={StaticResource Bool2UIntConverter}, Mode=TwoWay}">
+            <g:Knob.LayoutTransform>
+                <TransformGroup>
+                    <ScaleTransform ScaleX="0.8" ScaleY="0.8"/>
+                </TransformGroup>
+            </g:Knob.LayoutTransform>
+            <g:Knob.Notches>
+                <g:Notch Position="-45"/>
+                <g:Notch Position="45" IsLit="True"/>
+            </g:Knob.Notches>
+        </g:Knob>
+    </Grid>
+</local:GaugeControlBase>
