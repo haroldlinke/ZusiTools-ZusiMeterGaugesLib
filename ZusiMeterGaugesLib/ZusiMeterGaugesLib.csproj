@@ -7,7 +7,7 @@
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<Authors>Holger Maaß, Harold Linke</Authors>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<Version>6.3.11</Version>
+		<Version>6.5.3.16</Version>
 		<Description>ZusiMeter-Gauges</Description>
 		<Copyright>Copyright © 2018-2024 Holger Maaß, Harold Linke</Copyright>
 		<PackageReleaseNotes>Added Soll Druck HLL</PackageReleaseNotes>
@@ -30,7 +30,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Include="Extended.Wpf.Toolkit" Version="4.2.0" />
+	  <PackageReference Include="DotNetProjects.Extended.Wpf.Toolkit" Version="5.0.115" />
 	  <PackageReference Include="OggPlayer.WPF" Version="6.2.0" />
 	  <PackageReference Include="Sovoma" Version="6.2.0" />
 	  <PackageReference Include="Sovoma.ControlsKit" Version="6.2.1" />

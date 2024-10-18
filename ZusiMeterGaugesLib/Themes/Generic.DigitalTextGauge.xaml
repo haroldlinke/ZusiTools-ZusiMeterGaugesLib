@@ -23,7 +23,7 @@
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition/>
-                                <!--
+                                <!-- **HLI 24.9.2024
                                 <ColumnDefinition Width="49"/>
                                 Anpassungen für F.Schn. Problem mit 4 Nachkommastellen, wobei das "-" aus Platzgründen nicht mehr angezeigt wurde
                                 Änderung: Nur noch eine Spalte für Beschreibungstext und Zahlenwert. Der Zahlenwert kann dadurch beliebig lang werden.

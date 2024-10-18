@@ -20,6 +20,7 @@ namespace ZusiMeterGaugesLib.Common
         public static ComponentResourceKey ComponentTuerenFreigabeTextStyleKey => new(typeof(Styles), "ComponentTuerenFreigabeTextStyle");
         public static ComponentResourceKey ComponentTuerenTextStyleKey => new(typeof(Styles), "ComponentTuerenTextStyle");
         public static ComponentResourceKey ComponentZugbeeinflussungTextStyleKey => new(typeof(Styles), "ComponentZugbeeinflussungTextStyle");
+        public static ComponentResourceKey ComponentPZB_LZBTextStyleKey => new(typeof(Styles), "ComponentPZB_LZBTextStyle");
 
         public static ComponentResourceKey ControlLampRoundStyleKey => new(typeof(Styles), "ControlLampRoundStyle");
         public static ComponentResourceKey ControlLampELRoundStyleKey => new(typeof(Styles), "ControlLampELRoundStyle");

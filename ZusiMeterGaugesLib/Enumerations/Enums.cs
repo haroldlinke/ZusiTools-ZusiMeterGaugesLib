@@ -132,6 +132,7 @@
         ComponentTuerenText,
         ComponentTuerenFreigabeText,
         ComponentZugbeeinflussungText,
+        ComponentPZB_LZBText,
         ComponentFahrsperreText,
         ComponentLZBText
     }

@@ -25,7 +25,7 @@
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/themes/generic.componenttuerenfreigabetext.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/themes/generic.componenttuerentext.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/themes/generic.componentzugbeeinflussunga.xaml"/>
-        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/themes/generic.componentzugbeeinflussungtext.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/themes/generic.componentPZB_LZBtext.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/themes/generic.controllamp.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/themes/generic.controllampelround.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/themes/generic.controllampround.xaml"/>
