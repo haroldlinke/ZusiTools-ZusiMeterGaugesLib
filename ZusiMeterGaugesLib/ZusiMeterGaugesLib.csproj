@@ -1,16 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net6.0-windows;net48</TargetFrameworks>
+		<TargetFrameworks>net6.0-windows;net8.0-windows</TargetFrameworks>
 		<UseWPF>true</UseWPF>
 		<LangVersion>9.0</LangVersion>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<Authors>Holger Maaß, Harold Linke</Authors>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<Version>6.5.3.16</Version>
+		<Version>8.0.2</Version>
 		<Description>ZusiMeter-Gauges</Description>
 		<Copyright>Copyright © 2018-2024 Holger Maaß, Harold Linke</Copyright>
-		<PackageReleaseNotes>Added Soll Druck HLL</PackageReleaseNotes>
+		<PackageReleaseNotes></PackageReleaseNotes>
+		<PackageOutputPath>D:\data\Development\NuGet-Packages</PackageOutputPath>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net5.0-windows|AnyCPU'">
@@ -22,7 +23,35 @@
 	</Target>
 
 	<ItemGroup>
+	  <Compile Remove="Window1.xaml.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <None Remove="Resources\zusimeter.xsd" />
+	  <None Remove="Themes\icons\LE02b.png" />
+	  <None Remove="Themes\icons\Level0.png" />
+	  <None Remove="Themes\icons\Level1.png" />
+	  <None Remove="Themes\icons\Level2.png" />
+	  <None Remove="Themes\icons\Level3.png" />
+	  <None Remove="Themes\icons\Levelundefined.png" />
+	  <None Remove="Themes\icons\mode_FS.png" />
+	  <None Remove="Themes\icons\mode_LS.png" />
+	  <None Remove="Themes\icons\mode_NL.png" />
+	  <None Remove="Themes\icons\mode_OS.png" />
+	  <None Remove="Themes\icons\mode_PT.png" />
+	  <None Remove="Themes\icons\mode_RV.png" />
+	  <None Remove="Themes\icons\mode_SB.png" />
+	  <None Remove="Themes\icons\mode_SF.png" />
+	  <None Remove="Themes\icons\mode_SH.png" />
+	  <None Remove="Themes\icons\mode_SN.png" />
+	  <None Remove="Themes\icons\mode_SR.png" />
+	  <None Remove="Themes\icons\mode_TR.png" />
+	  <None Remove="Themes\icons\mode_UN.png" />
+    <None Remove="Themes\icons\mode_undefined.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Page Remove="Window1.xaml" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -31,11 +60,11 @@
 
 	<ItemGroup>
 	  <PackageReference Include="DotNetProjects.Extended.Wpf.Toolkit" Version="5.0.115" />
-	  <PackageReference Include="OggPlayer.WPF" Version="6.2.0" />
-	  <PackageReference Include="Sovoma" Version="6.2.0" />
-	  <PackageReference Include="Sovoma.ControlsKit" Version="6.2.1" />
-	  <PackageReference Include="Sovoma.WPF" Version="6.7.3" />
-	  <PackageReference Include="ZusiFahrpultLib" Version="6.2.1" />
+	  <PackageReference Include="OggPlayer.WPF" Version="8.0.1" />
+	  <PackageReference Include="Sovoma" Version="8.0.1" />
+	  <PackageReference Include="Sovoma.ControlsKit" Version="8.0.1" />
+	  <PackageReference Include="Sovoma.WPF" Version="8.0.1" />
+	  <PackageReference Include="ZusiFahrpultLib" Version="8.0.1" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -52,7 +81,7 @@
 	    <LastGenOutput>Resources.Designer.cs</LastGenOutput>
 	  </EmbeddedResource>
 	</ItemGroup>
-  <ItemGroup>
+   <ItemGroup>
     <Resource Include="Images\icon.png" />
   </ItemGroup>
   <ItemGroup>
@@ -61,6 +90,60 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\QuartzMSRegular.TTF" />
+    <Resource Include="Themes\icons\LE02b.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\Level0.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\Level1.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\Level2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\Level3.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\Levelundefined.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\mode_FS.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\mode_LS.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\mode_NL.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\mode_OS.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\mode_PT.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\mode_SF.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\mode_SH.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\mode_SN.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\mode_SR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\mode_TR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\mode_UN.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Themes\icons\mode_undefined.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <None Include="README.md" />
     <None Include="Resources\rr_meep.ogg" />
   </ItemGroup>

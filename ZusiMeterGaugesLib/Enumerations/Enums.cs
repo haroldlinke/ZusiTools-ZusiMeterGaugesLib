@@ -134,8 +134,9 @@
         ComponentZugbeeinflussungText,
         ComponentPZB_LZBText,
         ComponentFahrsperreText,
-        ComponentLZBText
-    }
+        ComponentLZBText,
+        ComponentETCSText
+  }
 
     public enum WatchDisplayType
     {

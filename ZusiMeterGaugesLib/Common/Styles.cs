@@ -14,6 +14,7 @@ namespace ZusiMeterGaugesLib.Common
         public static ComponentResourceKey ComponentFahrtrichtungTextStyleKey => new(typeof(Styles), "ComponentFahrtrichtungTextStyle");
         public static ComponentResourceKey ComponentFahrsperreTextStyleKey => new(typeof(Styles), "ComponentFahrsperreTextStyle");
         public static ComponentResourceKey ComponentLZBTextStyleKey => new(typeof(Styles), "ComponentLZBTextStyle");
+        public static ComponentResourceKey ComponentETCSTextStyleKey => new(typeof(Styles), "ComponentETCSTextStyle");
         public static ComponentResourceKey ComponentNotbremssystemTextStyleKey => new(typeof(Styles), "ComponentNotbremssystemTextStyle");
         public static ComponentResourceKey ComponentSifaTextStyleKey => new(typeof(Styles), "ComponentSifaTextStyle");
         public static ComponentResourceKey ComponentStromabnehmerTextStyleKey => new(typeof(Styles), "ComponentStromabnehmerTextStyle");

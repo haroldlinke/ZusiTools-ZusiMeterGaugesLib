@@ -1,10 +1,14 @@
-﻿using System;
+﻿using log4net.Core;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Data;
+using ZusiFahrpultLib.ATC;
+using ZusiKlassenLib.Common;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ZusiMeterGaugesLib.Converter
 {
@@ -52,4 +56,63 @@ namespace ZusiMeterGaugesLib.Converter
             throw new NotImplementedException();
         }
     }
+  [ValueConversion(typeof(ETCSLevel), typeof(string))]
+  public class RunningDataLevelConverter : IValueConverter
+  {
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      string result="";
+      switch ((ETCSLevel)value)
+      {
+        case ETCSLevel.Undefined:
+          result = "Icons/Levelundefined.png";
+          break;
+        case ETCSLevel.STM:
+          result = "Icons/LevelSTM.png";
+          break;
+        case ETCSLevel.Level0:
+          
+          result="Icons/Level0.png";
+          break;
+        case ETCSLevel.Level1:
+          result = "Icons/Level1.png";
+          break;
+        case ETCSLevel.Level2:
+          result = "Icons/Level2.png";
+          break;
+        case ETCSLevel.Level3:
+          result = "Icons/Level3.png";
+          break;
+        default:
+          result = "Icons/Levelundefined.png";
+          break;
+      }
+
+     return result;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      throw new NotImplementedException();
+    }
+  }
+
+  [ValueConversion(typeof(ETCSLevel), typeof(string))]
+  public class RunningDataModeConverter : IValueConverter
+  {
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      ETCSMode eTCSMode = (ETCSMode)value;
+      string result = "Icons/mode_"+eTCSMode.ToString()+".png";
+      
+      return result;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      throw new NotImplementedException();
+    }
+  }
+
+  
 }

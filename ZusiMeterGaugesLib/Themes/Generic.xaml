@@ -23,6 +23,8 @@
     <cv:NumToIndicatorConverter x:Key="NumToIndicatorConverter"/>
     <cv:Orientation2AngleConverter x:Key="Orientation2AngleConverter"/>
     <cv:RunningDataDistanceConverter x:Key="RunningDataDistanceConverter"/>
+    <cv:RunningDataLevelConverter x:Key="RunningDataLevelConverter"/>
+    <cv:RunningDataModeConverter x:Key="RunningDataModeConverter"/>
     <cv:RunningDataSpeedConverter x:Key="RunningDataSpeedConverter"/>
     <cv:StatusNotbremssystem2Uint x:Key="StatusNotbremssystem2Uint"/>
     <cv:StatusSeitenwahlschalter2Uint x:Key="StatusSeitenwahlschalter2Uint"/>
