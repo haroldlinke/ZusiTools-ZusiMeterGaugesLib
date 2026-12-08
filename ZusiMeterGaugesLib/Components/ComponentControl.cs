@@ -49,7 +49,7 @@ namespace ZusiMeterGaugesLib.Components
         }
 
         //---------------------------------------------------------------------
-        public IEnumerable<ZProgID> GetProgIDs()
+        public virtual IEnumerable<ZProgID> GetProgIDs()
         {
             return new ZProgID[0];
         }
@@ -66,7 +66,7 @@ namespace ZusiMeterGaugesLib.Components
         public abstract bool SetFtdData(FtdDataReceivedEventArgs e);
 
         //---------------------------------------------------------------------
-        public void SetProgData(ProgDataReceivedEventArgs e)
+        public virtual void SetProgData(ProgDataReceivedEventArgs e)
         { }
 
         //---------------------------------------------------------------------

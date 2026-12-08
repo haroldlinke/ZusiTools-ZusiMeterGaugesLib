@@ -1,0 +1,81 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:common="clr-namespace:ZusiMeterGaugesLib.Common"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:c="clr-namespace:ZusiMeterGaugesLib.Components"
+                    xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
+                    xmlns:System="clr-namespace:System;assembly=mscorlib">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <System:String x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:Pantograph}, ResourceId=DataPath_Down}">M4.5,20.5L6.5,18.5H18.5L20.5,20.5 M12.5,18.5 L0.5,16.25 L12.5,14.5 L24.5,16.25 Z</System:String>
+    <System:String x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:Pantograph}, ResourceId=DataPath_Up}">M4.5,20.5L6.5,18.5H18.5L20.5,20.5 M12.5,18.5 L4.5,9.5 L12.5,0.5 L20.5,9.5 Z</System:String>
+
+    <DataTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:Pantograph}, ResourceId=SA_Symbol}">
+        <Path Stroke="{Binding Foreground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type g:ControlLamp}}}" 
+              StrokeThickness="1" Stretch="Uniform" Data="{Binding Converter={StaticResource String2GeometryConverter}}"/>
+    </DataTemplate>
+
+    <Style TargetType="{x:Type c:ComponentTracking}">
+        <Setter Property="Width" Value="200"/>
+        <Setter Property="Height" Value="50"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type c:ComponentTracking}">
+          <Border BorderBrush="Black" CornerRadius="6" BorderThickness="3" UseLayoutRounding="True" SnapsToDevicePixels="True">
+            <Border x:Name="brd1" BorderBrush="{DynamicResource {x:Static common:GaugeColors.MiddleBorderBrushKey}}" BorderThickness="1" CornerRadius="3">
+              <Border BorderBrush="{DynamicResource {x:Static common:GaugeColors.InnerBorderBrushKey}}" BorderThickness="1" CornerRadius="2" 
+                Background="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}" Padding="3,0">
+                <Grid>
+                  <!-- Extra -->
+                  <TextBlock Text="Tracking" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="14" Foreground="Black"/>
+                  <!--<TextBlock VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,2,0,0"
+                           Foreground="{TemplateBinding Foreground}"
+                           Visibility="{Binding WatchDisplay, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource WatchDisplay2VisibilityConverter}}"
+                           Text="{Binding TimeString, RelativeSource={RelativeSource TemplatedParent}}"
+                           FontFamily="{DynamicResource QuartzFontFamilyKey}"/>-->
+                  <!-- Name, Maßeinheit -->
+                  <!--<DockPanel>
+                    <TextBlock DockPanel.Dock="Top" VerticalAlignment="Top" Foreground="{TemplateBinding Foreground}" Text="Uhr"/>
+                    <g:UnitDisplay VerticalAlignment="Bottom" Foreground="{TemplateBinding Foreground}" Margin="0,0,0,2"
+                                   Unit="{TemplateBinding Unit}" HorizontalAlignment="Left"/>
+                  </DockPanel>-->
+                  <!-- Wert -->
+                  <!--<TextBlock VerticalAlignment="Bottom" HorizontalAlignment="Right" 
+                           Foreground="{TemplateBinding Foreground}"
+                           FontFamily="{DynamicResource QuartzFontFamilyKey}" FontSize="24">
+                    
+                  </TextBlock>-->
+                </Grid>
+              </Border>
+            </Border>
+          </Border>
+          <!--<UniformGrid Columns="1">
+                        --><!--<g:ControlLamp Width="Auto" Color="Green" MiddleFrameCornerRadius="3,0,0,3" MiddleFrameThickness="1,1,0,1" InnerFrameCornerRadius="2,0,0,2" 
+                                       InnerFrameThickness="1,1,0,1" CornerRadius="6,0,0,6" BorderThickness="3,3,0,3" Padding="8"
+                                       Content="{DynamicResource {x:Static common:Pantograph.DataPath_UpKey}}" ContentTemplate="{DynamicResource {x:Static common:Pantograph.SA_SymbolKey}}"
+                                       MiddleFrameLit="{Binding MiddleFrameLit, RelativeSource={RelativeSource TemplatedParent}}"
+                                       On="{Binding SA1}"/>--><!--
+            <TextBlock Text="Tracking" HorizontalAlignment="Center" FontSize="32" Foreground="AntiqueWhite"/>
+            --><!--<g:ControlLamp Width="Auto" Color="Green" MiddleFrameCornerRadius="0" MiddleFrameThickness="0,1" InnerFrameCornerRadius="0"
+                                       InnerFrameThickness="1,1,0,1" CornerRadius="0" BorderThickness="0,3" Padding="8"
+                                       Content="{DynamicResource {x:Static common:Pantograph.DataPath_UpKey}}" ContentTemplate="{DynamicResource {x:Static common:Pantograph.SA_SymbolKey}}"
+                                       MiddleFrameLit="{Binding MiddleFrameLit, RelativeSource={RelativeSource TemplatedParent}}"
+                                       On="{Binding SA2}"/>
+                        <g:ControlLamp Width="Auto" Color="Green" CornerRadius="0" BorderThickness="0,3"  Padding="8"
+                                       InnerFrameCornerRadius="0" MiddleFrameCornerRadius="0" MiddleFrameThickness="0,1" 
+                                       Content="{DynamicResource {x:Static common:Pantograph.DataPath_UpKey}}" ContentTemplate="{DynamicResource {x:Static common:Pantograph.SA_SymbolKey}}"
+                                       MiddleFrameLit="{Binding MiddleFrameLit, RelativeSource={RelativeSource TemplatedParent}}"
+                                       On="{Binding SA3}"/>
+                        <g:ControlLamp Width="Auto" Color="Green" CornerRadius="0,6,6,0" BorderThickness="0,3,3,3" MiddleFrameCornerRadius="0,3,3,0" 
+                                       MiddleFrameThickness="0,1,1,1" InnerFrameCornerRadius="0,2,2,0" Padding="8"
+                                       Content="{DynamicResource {x:Static common:Pantograph.DataPath_UpKey}}" ContentTemplate="{DynamicResource {x:Static common:Pantograph.SA_SymbolKey}}"
+                                       MiddleFrameLit="{Binding MiddleFrameLit, RelativeSource={RelativeSource TemplatedParent}}"
+                                       On="{Binding SA4}"/>--><!--
+                    </UniformGrid>-->
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

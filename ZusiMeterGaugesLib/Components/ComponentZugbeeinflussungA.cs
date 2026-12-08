@@ -168,7 +168,7 @@ namespace ZusiMeterGaugesLib.Components
         {
           _brd.MouseLeftButtonUp += (s, e) =>
           {
-            DisplayMode = (DisplayMode + 1) % 3;
+            DisplayMode = (DisplayMode + 1) % 4;
             OnDirty();
             AppHelper.BringZusiToFront();
           };
@@ -195,6 +195,36 @@ namespace ZusiMeterGaugesLib.Components
       if (e.PropertyName == "RunningData")
       {
         UpdateFlashingLights();
+      }
+      if (e.PropertyName == "Bauart")
+      {
+        if ("Indusi I54 - Indusi I60 - Indusi I60DR - Indusi I60M".Contains(_atc.Bauart) == true)
+        {
+          DisplayMode = 3;
+        }
+        else
+        {
+          if (DisplayMode == 3)
+          {
+
+            DisplayMode = 0;
+          }
+        }
+        if (_clZAU is not null)
+        {
+          _clZAU.DependentLamp = null;
+        }
+        if (_clZAM is not null)
+        {
+          _clZAM.DependentLamp = null;
+        }
+        if (_clZAO is not null)
+        {
+          _clZAO.DependentLamp = null;
+        }
+        
+        LmFlashBefehl = false;
+        LmFlash1000Hz = false;
       }
     }
 

@@ -1,4 +1,5 @@
 ﻿using log4net;
+using NAudio.Wave;
 using Sovoma.WPF;
 using System;
 using System.ComponentModel;
@@ -33,12 +34,12 @@ namespace ZusiMeterGaugesLib.Components
             typeof(ZFtdID),
             typeof(ComponentPZB_LZB),
             new PropertyMetadata(ZFtdID.StatusZugbeeinflussung));
-        [Category("Component")]
-        public override ZFtdID FtdID
-        {
-            get => (ZFtdID)GetValue(FtdIDProperty);
-            set => SetValue(FtdIDProperty, value);
-        }
+    [Category("Component")]
+    public override ZFtdID FtdID
+    {
+      get => (ZFtdID)GetValue(FtdIDProperty);
+      set => SetValue(FtdIDProperty, value);
+    }
 
 #if false
         //---------------------------------------------------------------------
@@ -81,138 +82,138 @@ namespace ZusiMeterGaugesLib.Components
         }
 #endif
 
-        //---------------------------------------------------------------------
-        private static readonly DependencyPropertyKey _lmFlashE40Key = DependencyProperty.RegisterReadOnly(
-            "LmFlashE40",
-            typeof(bool),
-            typeof(ComponentPZB_LZB),
-            new PropertyMetadata(false));
-        public static readonly DependencyProperty LmFlashE40Property = _lmFlashE40Key.DependencyProperty;
-        public bool LmFlashE40
-        {
-            get { return (bool)GetValue(LmFlashE40Property); }
-            private set { SetValue(_lmFlashE40Key, value); }
-        }
+    //---------------------------------------------------------------------
+    private static readonly DependencyPropertyKey _lmFlashE40Key = DependencyProperty.RegisterReadOnly(
+        "LmFlashE40",
+        typeof(bool),
+        typeof(ComponentPZB_LZB),
+        new PropertyMetadata(false));
+    public static readonly DependencyProperty LmFlashE40Property = _lmFlashE40Key.DependencyProperty;
+    public bool LmFlashE40
+    {
+      get { return (bool)GetValue(LmFlashE40Property); }
+      private set { SetValue(_lmFlashE40Key, value); }
+    }
 
-        //---------------------------------------------------------------------
-        private static readonly DependencyPropertyKey _lmFlashEndeKey = DependencyProperty.RegisterReadOnly(
-            "LmFlashEnde",
-            typeof(bool),
-            typeof(ComponentPZB_LZB),
-            new PropertyMetadata(false));
-        public static readonly DependencyProperty LmFlashEndeProperty = _lmFlashEndeKey.DependencyProperty;
-        public bool LmFlashEnde
-        {
-            get { return (bool)GetValue(LmFlashEndeProperty); }
-            private set { SetValue(_lmFlashEndeKey, value); }
-        }
+    //---------------------------------------------------------------------
+    private static readonly DependencyPropertyKey _lmFlashEndeKey = DependencyProperty.RegisterReadOnly(
+        "LmFlashEnde",
+        typeof(bool),
+        typeof(ComponentPZB_LZB),
+        new PropertyMetadata(false));
+    public static readonly DependencyProperty LmFlashEndeProperty = _lmFlashEndeKey.DependencyProperty;
+    public bool LmFlashEnde
+    {
+      get { return (bool)GetValue(LmFlashEndeProperty); }
+      private set { SetValue(_lmFlashEndeKey, value); }
+    }
 
-        //---------------------------------------------------------------------
-        private static readonly DependencyPropertyKey _lmFlashUeKey = DependencyProperty.RegisterReadOnly(
-            "LmFlashUe",
-            typeof(bool),
-            typeof(ComponentPZB_LZB),
-            new PropertyMetadata(false));
-        public static readonly DependencyProperty LmFlashUeProperty = _lmFlashUeKey.DependencyProperty;
-        public bool LmFlashUe
-        {
-          get { return (bool)GetValue(LmFlashUeProperty); }
-            private set
-            { 
-              SetValue(_lmFlashUeKey, value);
-            }
-        }
+    //---------------------------------------------------------------------
+    private static readonly DependencyPropertyKey _lmFlashUeKey = DependencyProperty.RegisterReadOnly(
+        "LmFlashUe",
+        typeof(bool),
+        typeof(ComponentPZB_LZB),
+        new PropertyMetadata(false));
+    public static readonly DependencyProperty LmFlashUeProperty = _lmFlashUeKey.DependencyProperty;
+    public bool LmFlashUe
+    {
+      get { return (bool)GetValue(LmFlashUeProperty); }
+      private set
+      {
+        SetValue(_lmFlashUeKey, value);
+      }
+    }
 
-        //---------------------------------------------------------------------
-        private static readonly DependencyPropertyKey _lmFlashBKey = DependencyProperty.RegisterReadOnly(
-            "LmFlashB",
-            typeof(bool),
-            typeof(ComponentPZB_LZB),
-            new PropertyMetadata(false));
-        public static readonly DependencyProperty LmFlashBProperty = _lmFlashBKey.DependencyProperty;
-        public bool LmFlashB
-        {
-            get { return (bool)GetValue(LmFlashBProperty); }
-            private set { SetValue(_lmFlashBKey, value); }
-        }
+    //---------------------------------------------------------------------
+    private static readonly DependencyPropertyKey _lmFlashBKey = DependencyProperty.RegisterReadOnly(
+        "LmFlashB",
+        typeof(bool),
+        typeof(ComponentPZB_LZB),
+        new PropertyMetadata(false));
+    public static readonly DependencyProperty LmFlashBProperty = _lmFlashBKey.DependencyProperty;
+    public bool LmFlashB
+    {
+      get { return (bool)GetValue(LmFlashBProperty); }
+      private set { SetValue(_lmFlashBKey, value); }
+    }
 
-        //---------------------------------------------------------------------
-        private static readonly DependencyPropertyKey _lmFlashGKey = DependencyProperty.RegisterReadOnly(
-            "LmFlashG",
-            typeof(bool),
-            typeof(ComponentPZB_LZB),
-            new PropertyMetadata(false));
-        public static readonly DependencyProperty LmFlashGProperty = _lmFlashGKey.DependencyProperty;
-        public bool LmFlashG
-        {
-            get { return (bool)GetValue(LmFlashGProperty); }
-            private set { SetValue(_lmFlashGKey, value); }
-        }
+    //---------------------------------------------------------------------
+    private static readonly DependencyPropertyKey _lmFlashGKey = DependencyProperty.RegisterReadOnly(
+        "LmFlashG",
+        typeof(bool),
+        typeof(ComponentPZB_LZB),
+        new PropertyMetadata(false));
+    public static readonly DependencyProperty LmFlashGProperty = _lmFlashGKey.DependencyProperty;
+    public bool LmFlashG
+    {
+      get { return (bool)GetValue(LmFlashGProperty); }
+      private set { SetValue(_lmFlashGKey, value); }
+    }
 
-        //---------------------------------------------------------------------
-        private static readonly DependencyPropertyKey _lmFlashV40Key = DependencyProperty.RegisterReadOnly(
-            "LmFlashV40",
-            typeof(bool),
-            typeof(ComponentPZB_LZB),
-            new PropertyMetadata(false));
-        public static readonly DependencyProperty LmFlashV40Property = _lmFlashV40Key.DependencyProperty;
-        public bool LmFlashV40
-        {
-            get { return (bool)GetValue(LmFlashV40Property); }
-            private set { SetValue(_lmFlashV40Key, value); }
-        }
+    //---------------------------------------------------------------------
+    private static readonly DependencyPropertyKey _lmFlashV40Key = DependencyProperty.RegisterReadOnly(
+        "LmFlashV40",
+        typeof(bool),
+        typeof(ComponentPZB_LZB),
+        new PropertyMetadata(false));
+    public static readonly DependencyProperty LmFlashV40Property = _lmFlashV40Key.DependencyProperty;
+    public bool LmFlashV40
+    {
+      get { return (bool)GetValue(LmFlashV40Property); }
+      private set { SetValue(_lmFlashV40Key, value); }
+    }
 
-        //---------------------------------------------------------------------
-        private static readonly DependencyPropertyKey _lmFlashBefehlKey = DependencyProperty.RegisterReadOnly(
-            "LmFlashBefehl",
-            typeof(bool),
-            typeof(ComponentPZB_LZB),
-            new PropertyMetadata(false));
-        public static readonly DependencyProperty LmFlashBefehlProperty = _lmFlashBefehlKey.DependencyProperty;
-        public bool LmFlashBefehl
-        {
-            get { return (bool)GetValue(LmFlashBefehlProperty); }
-            private set { SetValue(_lmFlashBefehlKey, value); }
-        }
+    //---------------------------------------------------------------------
+    private static readonly DependencyPropertyKey _lmFlashBefehlKey = DependencyProperty.RegisterReadOnly(
+        "LmFlashBefehl",
+        typeof(bool),
+        typeof(ComponentPZB_LZB),
+        new PropertyMetadata(false));
+    public static readonly DependencyProperty LmFlashBefehlProperty = _lmFlashBefehlKey.DependencyProperty;
+    public bool LmFlashBefehl
+    {
+      get { return (bool)GetValue(LmFlashBefehlProperty); }
+      private set { SetValue(_lmFlashBefehlKey, value); }
+    }
 
-        //---------------------------------------------------------------------
-        private static readonly DependencyPropertyKey _lmFlashHKey = DependencyProperty.RegisterReadOnly(
-            "LmFlashH",
-            typeof(bool),
-            typeof(ComponentPZB_LZB),
-            new PropertyMetadata(false));
-        public static readonly DependencyProperty LmFlashHProperty = _lmFlashHKey.DependencyProperty;
-        public bool LmFlashH
-        {
-            get { return (bool)GetValue(LmFlashHProperty); }
-            private set { SetValue(_lmFlashHKey, value); }
-        }
+    //---------------------------------------------------------------------
+    private static readonly DependencyPropertyKey _lmFlashHKey = DependencyProperty.RegisterReadOnly(
+        "LmFlashH",
+        typeof(bool),
+        typeof(ComponentPZB_LZB),
+        new PropertyMetadata(false));
+    public static readonly DependencyProperty LmFlashHProperty = _lmFlashHKey.DependencyProperty;
+    public bool LmFlashH
+    {
+      get { return (bool)GetValue(LmFlashHProperty); }
+      private set { SetValue(_lmFlashHKey, value); }
+    }
 
-        //---------------------------------------------------------------------
-        private static readonly DependencyPropertyKey _lmFlashSKey = DependencyProperty.RegisterReadOnly(
-            "LmFlashS",
-            typeof(bool),
-            typeof(ComponentPZB_LZB),
-            new PropertyMetadata(false));
-        public static readonly DependencyProperty LmFlashSProperty = _lmFlashSKey.DependencyProperty;
-        public bool LmFlashS
-        {
-            get { return (bool)GetValue(LmFlashSProperty); }
-            private set { SetValue(_lmFlashSKey, value); }
-        }
+    //---------------------------------------------------------------------
+    private static readonly DependencyPropertyKey _lmFlashSKey = DependencyProperty.RegisterReadOnly(
+        "LmFlashS",
+        typeof(bool),
+        typeof(ComponentPZB_LZB),
+        new PropertyMetadata(false));
+    public static readonly DependencyProperty LmFlashSProperty = _lmFlashSKey.DependencyProperty;
+    public bool LmFlashS
+    {
+      get { return (bool)GetValue(LmFlashSProperty); }
+      private set { SetValue(_lmFlashSKey, value); }
+    }
 
-        //---------------------------------------------------------------------
-        private static readonly DependencyPropertyKey _lmFlashStoerKey = DependencyProperty.RegisterReadOnly(
-            "LmFlashStoer",
-            typeof(bool),
-            typeof(ComponentPZB_LZB),
-            new PropertyMetadata(false));
-        public static readonly DependencyProperty LmFlashStoerProperty = _lmFlashStoerKey.DependencyProperty;
-        public bool LmFlashStoer
-        {
-            get { return (bool)GetValue(LmFlashStoerProperty); }
-            private set { SetValue(_lmFlashStoerKey, value); }
-        }
+    //---------------------------------------------------------------------
+    private static readonly DependencyPropertyKey _lmFlashStoerKey = DependencyProperty.RegisterReadOnly(
+        "LmFlashStoer",
+        typeof(bool),
+        typeof(ComponentPZB_LZB),
+        new PropertyMetadata(false));
+    public static readonly DependencyProperty LmFlashStoerProperty = _lmFlashStoerKey.DependencyProperty;
+    public bool LmFlashStoer
+    {
+      get { return (bool)GetValue(LmFlashStoerProperty); }
+      private set { SetValue(_lmFlashStoerKey, value); }
+    }
 
 
     // From ZugbeeinflussungA
@@ -309,30 +310,30 @@ namespace ZusiMeterGaugesLib.Components
 
     //---------------------------------------------------------------------
     static ComponentPZB_LZB()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ComponentPZB_LZB), new FrameworkPropertyMetadata(typeof(ComponentPZB_LZB)));
-        }
+    {
+      DefaultStyleKeyProperty.OverrideMetadata(typeof(ComponentPZB_LZB), new FrameworkPropertyMetadata(typeof(ComponentPZB_LZB)));
+    }
 
-        //---------------------------------------------------------------------
+    //---------------------------------------------------------------------
     public ComponentPZB_LZB()
-        {
-            DataContext = _atc;
-            _atc.PropertyChanged += ATC_PropertyChanged;
-        }
+    {
+      DataContext = _atc;
+      _atc.PropertyChanged += ATC_PropertyChanged;
+    }
 
-        //---------------------------------------------------------------------
-        public override bool SetFtdData(FtdDataReceivedEventArgs e)
+    //---------------------------------------------------------------------
+    public override bool SetFtdData(FtdDataReceivedEventArgs e)
+    {
+      foreach (FtdIdValuePair p in e.Values)
+      {
+        if (p.ID == ZFtdID.StatusZugbeeinflussung && p.Value is AtcObject a)
         {
-            foreach (FtdIdValuePair p in e.Values)
-            {
-                if (p.ID == ZFtdID.StatusZugbeeinflussung && p.Value is AtcObject a)
-                {
-                    _atc.Update(a);
-                }
-            }
-
-            return false;
+          _atc.Update(a);
         }
+      }
+
+      return false;
+    }
 
     //From ZugbeeinflussungA---------------------------------------------------------------------
     public override void OnApplyTemplate()
@@ -346,7 +347,7 @@ namespace ZusiMeterGaugesLib.Components
         {
           _brd.MouseLeftButtonUp += (s, e) =>
           {
-            DisplayMode = (DisplayMode + 1) % 3;
+            DisplayMode = (DisplayMode + 1) % 4;
             OnDirty();
             AppHelper.BringZusiToFront();
           };
@@ -369,46 +370,82 @@ namespace ZusiMeterGaugesLib.Components
 
     //---------------------------------------------------------------------
     private void ATC_PropertyChanged(object sender, PropertyChangedEventArgs e)
+    {
+      if (e.PropertyName == "RunningData")
+      {
+        UpdateFlashingLights();
+      }
+      if (e.PropertyName == "Bauart")
+      {
+        if ("Indusi I54 - Indusi I60 - Indusi I60DR - Indusi I60M".Contains(_atc.Bauart) == true)
         {
-            if (e.PropertyName == "RunningData")
-            {
-                UpdateFlashingLights();
-            }
+          DisplayMode = 3;
         }
-
-        //---------------------------------------------------------------------
-        private void UpdateFlashingLights()
+        else
         {
-            _log.Debug("UpdateFlashingLights");
+          if (DisplayMode == 3)
+          {
 
-            if (_atc.RunningData is AtcRunningData r)
-            {
-                bool f;
-                bool fue;
+            DisplayMode = 0;
+          }
+        }
+        if (_clZAU is not null)
+        {
+          _clZAU.DependentLamp = null;
+        }
+        if (_clZAM is not null)
+        {
+          _clZAM.DependentLamp = null;
+        }
+        if (_clZAO is not null)
+        {
+          _clZAO.DependentLamp = null;
+        }
+        LmFlashB = false;
+        LmFlashBefehl = false;
+        LmFlashE40 = false;
+        LmFlashH = false;
+        LmFlashEnde = false;
+        LmFlashG = false;
+        LmFlashS = false;
+        LmFlashStoer = false;
+        LmFlashUe = false;
+        LmFlashV40 = false;
+        LmFlash1000Hz = false;
+      }
+    }
 
-                if (r.TransmissionFailure is not null && r.TransmissionFailure.Status == AtcLZBTransmissionFailureStatus.UeFlashing)
-                {
-                    f = false;
-                    fue = true;
-                }
-                else
-                {
-                    f = r.FunctionCheck is not null && r.FunctionCheck.AllFlashing;
-                    fue = false;
-                }
-                LmFlashB = f;
-                LmFlashBefehl = f;
-                LmFlashE40 = f;
-                LmFlashH = f;
-                LmFlashEnde = f;
-                LmFlashG = f;
-                LmFlashS = f;
-                LmFlashStoer = f;
-                LmFlashUe = fue;
-                LmFlashV40 = f;
+    //---------------------------------------------------------------------
+    private void UpdateFlashingLights()
+    {
+      _log.Debug("UpdateFlashingLights");
 
-        // from ZugbeeinflussungA
-        LmFlash1000Hz = r.Status == StatusTrainControl.Disturbed || r.Status == StatusTrainControl.PressureUnderflow;
+      if (_atc.RunningData is AtcRunningData r)
+      {
+        bool f;
+        bool fue;
+
+        if (r.TransmissionFailure is not null && r.TransmissionFailure.Status == AtcLZBTransmissionFailureStatus.UeFlashing)
+        {
+          f = false;
+          fue = true;
+        }
+        else
+        {
+          f = r.FunctionCheck is not null && r.FunctionCheck.AllFlashing;
+          fue = false;
+        }
+        LmFlashB = f;
+        LmFlashBefehl = f;
+        LmFlashE40 = f;
+        LmFlashH = f;
+        LmFlashEnde = f;
+        LmFlashG = f;
+        LmFlashS = f;
+        LmFlashStoer = f;
+        LmFlashUe = fue;
+        LmFlashV40 = f;
+        LmFlash1000Hz = false;
 
         if (r.Info == ATCMelderbild.Restrictive || r.Info == ATCMelderbild.Restrictive_1000Hz || r.Info == ATCMelderbild.Restrictive_500Hz)
         {
@@ -457,6 +494,6 @@ namespace ZusiMeterGaugesLib.Components
           LmFlashU = r.LMU && f;
         }
       }
-        }
     }
+  }
 }

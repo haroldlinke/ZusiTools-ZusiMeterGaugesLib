@@ -7,10 +7,10 @@
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<Authors>Holger Maaß, Harold Linke</Authors>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<Version>8.0.2</Version>
+		<Version>8.0.3</Version>
 		<Description>ZusiMeter-Gauges</Description>
 		<Copyright>Copyright © 2018-2024 Holger Maaß, Harold Linke</Copyright>
-		<PackageReleaseNotes></PackageReleaseNotes>
+		<PackageReleaseNotes>8.0.3: Baugruppen ETCS, ZBS, PZB/LZB/ETCS und Tracking (Tracking ueber ITrackingHost an die Anwendung angebunden), PZB/LZB und Zugbeeinflussung A mit Anzeige fuer Indusi I54/I60; benoetigt ZusiFahrpultLib 8.0.5</PackageReleaseNotes>
 		<PackageOutputPath>D:\data\Development\NuGet-Packages</PackageOutputPath>
 	</PropertyGroup>
 

@@ -100,34 +100,39 @@
                     <RowDefinition Height="21"/>
                     <RowDefinition Height="21"/>
                   </Grid.RowDefinitions>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
                   <!-- Bauart -->
-                  <Border x:Name="PART_Brd" Background="Transparent" Margin="0,1">
-                    <TextBlock Text="{Binding Bauart}" HorizontalAlignment="Center" TextAlignment="Center" Margin="4,0,3,0" TextTrimming="CharacterEllipsis" FontSize="9"/>
+                  <Border x:Name="PART_Brd" Background="Transparent" Margin="0,1" Grid.ColumnSpan="3">
+                    <TextBlock Text="{Binding Bauart}" HorizontalAlignment="Center" TextAlignment="Center" Margin="4,0,3,0" TextTrimming="CharacterEllipsis" FontSize="9" />
                   </Border>
                   <!-- Zugartmelder -->
-                  <UniformGrid Grid.Row="1" Columns="3" Margin="4,1,3,1">
-                    <g:ControlLamp x:Name="PART_ZAU" Width="Auto" Height="Auto" Color="Blue"
+                  <!--<UniformGrid Grid.Row="1" Columns="3" Margin="4,1,3,1">-->
+                  <g:ControlLamp x:Name="PART_ZAU" Width="47" Height="Auto" Color="Blue" HorizontalAlignment="Left"
                             Content="U"  FontSize="9" Style="{DynamicResource {x:Static common:Styles.ControlLampTextStyleKey}}"
-                            On="{Binding RunningData.LMU, Mode=OneWay}"/>
-                    <g:ControlLamp x:Name="PART_ZAM" Width="Auto" Height="Auto" Color="Blue"
+                            On="{Binding RunningData.LMU, Mode=OneWay}" Grid.Row="1" Grid.Column="0" Margin="1,1,1,1"/>
+                  <g:ControlLamp x:Name="PART_ZAM" Width="47" Height="Auto" Color="Blue" HorizontalAlignment="Left"
                             Content="M"  FontSize="9" Style="{DynamicResource {x:Static common:Styles.ControlLampTextStyleKey}}"
-                            On="{Binding RunningData.LMM, Mode=OneWay}"/>
-                    <g:ControlLamp x:Name="PART_ZAO" Width="Auto" Height="Auto" Color="Blue"
+                            On="{Binding RunningData.LMM, Mode=OneWay}" Grid.Row="1" Grid.Column="1" Margin="1,1,1,1"/>
+                  <g:ControlLamp x:Name="PART_ZAO" Width="47" Height="Auto" Color="Blue" HorizontalAlignment="Right"
                             Content="O"  FontSize="9" Style="{DynamicResource {x:Static common:Styles.ControlLampTextStyleKey}}"
-                            On="{Binding RunningData.LMO, Mode=OneWay}"/>
-                  </UniformGrid>
+                            On="{Binding RunningData.LMO, Mode=OneWay}" Grid.Row="1" Grid.Column="2" Margin="1,1,1,1"/>
+                  <!--</UniformGrid>-->
                   <!-- Kontrollampen -->
-                  <UniformGrid Grid.Row="2" Columns="3" Margin="4,0,3,3">
-                    <g:ControlLamp Width="Auto" Height="Auto" Style="{DynamicResource {x:Static common:Styles.ControlLampTextStyleKey}}"
+                  <!--<UniformGrid Grid.Row="2" Columns="3" Margin="4,0,3,3">-->
+                    <g:ControlLamp x:Name="PART_ZABefehl" Width="47" Height="Auto" Style="{DynamicResource {x:Static common:Styles.ControlLampTextStyleKey}}"
                             Content="Befehl" FontSize="9"
-                            On="{Binding RunningData.LMBefehl, Mode=OneWay}"/>
-                    <g:ControlLamp Width="Auto" Height="Auto" Color="Red" Style="{DynamicResource {x:Static common:Styles.ControlLampTextStyleKey}}"
+                            On="{Binding RunningData.LMBefehl, Mode=OneWay}" Grid.Row="2" Grid.Column="0" Margin="1,1,1,1"/>
+                    <g:ControlLamp x:Name="PART_ZA500Hz" Width="47" Height="Auto" Color="Red" Style="{DynamicResource {x:Static common:Styles.ControlLampTextStyleKey}}"
                             Content="500Hz" FontSize="9"
-                            On="{Binding RunningData.LM500Hz, Mode=OneWay}"/>
-                    <g:ControlLamp Width="Auto" Height="Auto" Color="Yellow" Style="{DynamicResource {x:Static common:Styles.ControlLampTextStyleKey}}"
-                            Content="1000Hz" FontSize="9"
-                            On="{Binding RunningData.LM1000Hz, Mode=OneWay}"/>
-                  </UniformGrid>
+                            On="{Binding RunningData.LM500Hz, Mode=OneWay}" Grid.Row="2" Grid.Column="1" Margin="1,1,1,1"/>
+                    <g:ControlLamp x:Name="PART_ZA1000Hz" Width="47" Height="Auto" Color="Yellow" Style="{DynamicResource {x:Static common:Styles.ControlLampTextStyleKey}}"
+                            Content="1000Hz" FontSize="9" HorizontalAlignment="Right"
+                            On="{Binding RunningData.LM1000Hz, Mode=OneWay}" Grid.Row="2" Grid.Column="2" Margin="1,1,1,1"/>
+                  <!--</UniformGrid>-->
                 </Grid>
               </Border>
             </StackPanel>
@@ -147,6 +152,20 @@
               <Setter Property="Content" TargetName="PART_ZAU" Value=""/>
               <Setter Property="Content" TargetName="PART_ZAM" Value="65"/>
               <Setter Property="Content" TargetName="PART_ZAO" Value=""/>
+            </Trigger>
+            <Trigger Property="DisplayMode" Value="3">
+              <Setter Property="Content" TargetName="PART_ZAU" Value="60"/>
+              <Setter Property="Content" TargetName="PART_ZAM" Value="75"/>
+              <Setter Property="Content" TargetName="PART_ZAO" Value="95"/>
+              <Setter Property="Content" TargetName="PART_ZABefehl" Value=""/>
+              <Setter Property="Content" TargetName="PART_ZA500Hz" Value=""/>
+              <Setter Property="Visibility" TargetName="PART_ZABefehl" Value="Collapsed"/>
+              <Setter Property="Visibility" TargetName="PART_ZA500Hz" Value="Collapsed"/>
+              <Setter Property="Grid.Column" TargetName="PART_ZAU" Value="2"/>
+              <Setter Property="Grid.Row" TargetName="PART_ZAU" Value="2"/>
+              <Setter Property="Grid.Column" TargetName="PART_ZA1000Hz" Value="1"/>
+              <Setter Property="Grid.Column" TargetName="PART_ZAO" Value="1"/>
+              <Setter Property="Grid.Column" TargetName="PART_ZAM" Value="2"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>

@@ -136,6 +136,8 @@
         ComponentFahrsperreText,
         ComponentLZBText,
         ComponentETCSText,
+        ComponentTrackingText,
+        ComponentPZB_LZB_ETCSText,
         ComponentZBSText,
   }
 
