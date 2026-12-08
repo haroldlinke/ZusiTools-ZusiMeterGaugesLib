@@ -4,182 +4,217 @@
                     xmlns:c="clr-namespace:ZusiMeterGaugesLib.Components"
                     xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges">
 
-    <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
-    </ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+  </ResourceDictionary.MergedDictionaries>
 
-    <Style TargetType="{x:Type c:ComponentPZB_LZB}">
-        <Setter Property="Background" Value="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}"/>
-        <Setter Property="BorderBrush" Value="Black"/>
-        <Setter Property="BorderThickness" Value="4"/>
-        <Setter Property="Width" Value="200"/>
-        <Setter Property="Height" Value="100"/>
-        <Setter Property="FontSize" Value="9"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type c:ComponentPZB_LZB}">
-                    <StackPanel>
-                        <StackPanel Visibility="{Binding RunningData.LMUe, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}">
-                            <Border Background="{TemplateBinding Background}" 
+  <Style TargetType="{x:Type c:ComponentPZB_LZB}">
+    <Setter Property="Background" Value="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BorderBrushKey}}"/>
+    <Setter Property="BorderBrush" Value="Black"/>
+    <Setter Property="BorderThickness" Value="4"/>
+    <Setter Property="Width" Value="200"/>
+    <Setter Property="Height" Value="100"/>
+    <Setter Property="FontSize" Value="9"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type c:ComponentPZB_LZB}">
+          <StackPanel>
+            <StackPanel Visibility="{Binding RunningData.LMUe, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}">
+              <Border Background="{TemplateBinding Background}" 
                             BorderBrush="{TemplateBinding BorderBrush}" 
                             BorderThickness="{TemplateBinding BorderThickness}" 
                             CornerRadius="6">
-                                <Grid>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto"/>
-                                        <RowDefinition Height="Auto"/>
-                                        <RowDefinition/>
-                                    </Grid.RowDefinitions>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <!-- Bauart -->
-                                    <Border Grid.ColumnSpan="2" CornerRadius="4,4,0,0" Padding="0,3">
-                                        <TextBlock Text="{Binding Bauart}" HorizontalAlignment="Center" TextAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}"/>
-                                    </Border>
-                                    <!-- Weg -->
-                                    <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="6,2,6,4">
-                                        <Path Stroke="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}" Data="M0.5,0L0.5,10 M4.5,0L4.5,10 M11.25,0L11.25,10 M22.5,0L22.5,10 M33.75,0L33.75,10 M45,0L45,10 M90,0L90,10 M135,0L135,10 M179.5,0L179.5,10"/>
-                                        <ProgressBar Foreground="Goldenrod" Background="{x:Null}" Value="{Binding RunningData.Distance, Mode=OneWay}" BorderBrush="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}" Margin="0,4,0,0" 
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition/>
+                  </Grid.RowDefinitions>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <!-- Bauart -->
+                  <Border Grid.ColumnSpan="2" CornerRadius="4,4,0,0" Padding="0,3">
+                    <TextBlock Text="{Binding Bauart}" HorizontalAlignment="Center" TextAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}"/>
+                  </Border>
+                  <!-- Weg -->
+                  <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="6,2,6,4">
+                    <Path Stroke="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}" Data="M0.5,0L0.5,10 M4.5,0L4.5,10 M11.25,0L11.25,10 M22.5,0L22.5,10 M33.75,0L33.75,10 M45,0L45,10 M90,0L90,10 M135,0L135,10 M179.5,0L179.5,10"/>
+                    <ProgressBar Foreground="Goldenrod" Background="{x:Null}" Value="{Binding RunningData.Distance, Mode=OneWay}" BorderBrush="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}" Margin="0,4,0,0" 
                                              BorderThickness="1,0,1,1" Maximum="4000"/>
-                                    </Grid>
-                                    <!-- Weg/Geschwindigkeit -->
-                                    <Border Grid.Row="2" Padding="2,0,3,0">
-                                        <Grid Width="56" Height="42">
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition/>
-                                                <RowDefinition/>
-                                                <RowDefinition/>
-                                            </Grid.RowDefinitions>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Text="Weg" FontSize="6" VerticalAlignment="Center"/>
-                                            <TextBlock HorizontalAlignment="Right" Text="{Binding RunningData.Distance, Converter={StaticResource RunningDataDistanceConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1"/>
-                                            <TextBlock Text="m" Grid.Column="2" FontSize="6" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
-                                            <TextBlock FontSize="6" Grid.Row="1" VerticalAlignment="Center">
+                  </Grid>
+                  <!-- Weg/Geschwindigkeit -->
+                  <Border Grid.Row="2" Padding="2,0,3,0">
+                    <Grid Width="56" Height="42">
+                      <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                      </Grid.RowDefinitions>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                      </Grid.ColumnDefinitions>
+                      <TextBlock Text="Weg" FontSize="6" VerticalAlignment="Center"/>
+                      <TextBlock HorizontalAlignment="Right" Text="{Binding RunningData.Distance, Converter={StaticResource RunningDataDistanceConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1"/>
+                      <TextBlock Text="m" Grid.Column="2" FontSize="6" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
+                      <TextBlock FontSize="6" Grid.Row="1" VerticalAlignment="Center">
                                         <Run>V</Run><Run FontSize="4">Ziel</Run>
-                                            </TextBlock>
-                                            <TextBlock Grid.Row="1" HorizontalAlignment="Right" Text="{Binding RunningData.TargetSpeed, Converter={StaticResource RunningDataSpeedConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1"/>
-                                            <TextBlock Text="km/h" Grid.Row="1" Grid.Column="2" VerticalAlignment="Bottom" Margin="0,0,0,2" FontSize="6"/>
-                                            <TextBlock FontSize="6" Grid.Row="2" VerticalAlignment="Center">
+                      </TextBlock>
+                      <TextBlock Grid.Row="1" HorizontalAlignment="Right" Text="{Binding RunningData.TargetSpeed, Converter={StaticResource RunningDataSpeedConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1"/>
+                      <TextBlock Text="km/h" Grid.Row="1" Grid.Column="2" VerticalAlignment="Bottom" Margin="0,0,0,2" FontSize="6"/>
+                      <TextBlock FontSize="6" Grid.Row="2" VerticalAlignment="Center">
                                         <Run>V</Run><Run FontSize="4">Soll</Run>
-                                            </TextBlock>
-                                            <TextBlock Grid.Row="2" HorizontalAlignment="Right" Text="{Binding RunningData.DesiredSpeed, Converter={StaticResource RunningDataSpeedConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1"/>
-                                            <TextBlock Text="km/h" Grid.Row="2" Grid.Column="2" VerticalAlignment="Bottom" Margin="0,0,0,2" FontSize="6"/>
-                                        </Grid>
-                                    </Border>
-                                    <!-- Melder -->
-                                    <Grid Grid.Row="2" Grid.Column="1">
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition/>
-                                            <RowDefinition/>
-                                        </Grid.RowDefinitions>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition/>
-                                            <ColumnDefinition/>
-                                            <ColumnDefinition/>
-                                            <ColumnDefinition/>
-                                            <ColumnDefinition/>
-                                        </Grid.ColumnDefinitions>
-                                        <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="White" FontSize="5" Margin="0,0,1,1"
+                      </TextBlock>
+                      <TextBlock Grid.Row="2" HorizontalAlignment="Right" Text="{Binding RunningData.DesiredSpeed, Converter={StaticResource RunningDataSpeedConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1"/>
+                      <TextBlock Text="km/h" Grid.Row="2" Grid.Column="2" VerticalAlignment="Bottom" Margin="0,0,0,2" FontSize="6"/>
+                    </Grid>
+                  </Border>
+                  <!-- Melder -->
+                  <Grid Grid.Row="2" Grid.Column="1">
+                    <Grid.RowDefinitions>
+                      <RowDefinition/>
+                      <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition/>
+                      <ColumnDefinition/>
+                      <ColumnDefinition/>
+                      <ColumnDefinition/>
+                      <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="White" FontSize="5" Margin="0,0,1,1"
                                                Content="Befehl 40" On="{Binding RunningData.LMBefehl, Mode=OneWay}"/>
-                                        <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="White" Grid.Column="1" Margin="0,0,1,1"
+                    <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="White" Grid.Column="1" Margin="0,0,1,1"
                                                Content="E40" On="{Binding RunningData.LME40, Mode=OneWay}"/>
-                                        <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Yellow" Grid.Column="2" FontSize="8" Margin="0,0,1,1"
+                    <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Yellow" Grid.Column="2" FontSize="8" Margin="0,0,1,1"
                                                Content="Ende" On="{Binding RunningData.LMEnde, Mode=OneWay}"/>
-                                        <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Blue" Grid.Column="3" Margin="0,0,1,1"
+                    <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Blue" Grid.Column="3" Margin="0,0,1,1"
                                                Content="B" On="{Binding RunningData.LMB, Mode=OneWay}"/>
-                                        <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Blue" Grid.Column="4" Margin="0,0,1,1"
+                    <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Blue" Grid.Column="4" Margin="0,0,1,1"
                                                Content="Ü" On="{Binding RunningData.LMUe, Mode=OneWay}"/>
-                                        <g:LZBMelderG Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Red" Grid.Row="1" Margin="0,0,1,1"
+                    <g:LZBMelderG Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Red" Grid.Row="1" Margin="0,0,1,1"
                                               Content="G" On="{Binding RunningData.LMG, Mode=OneWay}"/>
-                                        <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Red" Grid.Row="1" Grid.Column="1" Margin="0,0,1,1"
+                    <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Red" Grid.Row="1" Grid.Column="1" Margin="0,0,1,1"
                                                Content="H" On="{Binding RunningData.LMH, Mode=OneWay}"/>
-                                        <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="White" Grid.Row="1" Grid.Column="2" Margin="0,0,1,1"
+                    <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="White" Grid.Row="1" Grid.Column="2" Margin="0,0,1,1"
                                                Content="V40" On="{Binding RunningData.LMV40, Mode=OneWay}"/>
-                                        <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Red" Grid.Row="1" Grid.Column="3" Margin="0,0,1,1"
+                    <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Red" Grid.Row="1" Grid.Column="3" Margin="0,0,1,1"
                                                Content="S" On="{Binding RunningData.LMS, Mode=OneWay}"/>
-                                        <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Red" Grid.Row="1" Grid.Column="4" Margin="0,0,1,1" FontSize="6"
+                    <g:ControlLamp Style="{DynamicResource {x:Static common:Styles.ControlLampRoundStyleKey}}" Width="25" Height="25" Color="Red" Grid.Row="1" Grid.Column="4" Margin="0,0,1,1" FontSize="6"
                                                On="{Binding RunningData.LMStoer, Mode=OneWay}">
-                                            <g:ControlLamp.ContentTemplate>
-                                                <DataTemplate>
-                                                    <g:Inscription TextAlignment="Center">
-                                                        <Run>Prüf</Run>
-                                                        <LineBreak/>
-                                                        <Run>Stör</Run>
-                                                    </g:Inscription>
-                                                </DataTemplate>
-                                            </g:ControlLamp.ContentTemplate>
-                                        </g:ControlLamp>
-                                    </Grid>
-                                </Grid>
-                            </Border>
-                        </StackPanel>
-                        <StackPanel>
-                        <Border Background="{TemplateBinding Background}" 
-         BorderBrush="{TemplateBinding BorderBrush}" 
-         BorderThickness="{TemplateBinding BorderThickness}" 
-         CornerRadius="6">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition/>
-                                <ColumnDefinition/>
-                            </Grid.ColumnDefinitions>
-                            <!-- Bauart -->
-                            <Border x:Name="PART_Brd" Grid.ColumnSpan="2" CornerRadius="4,4,0,0" Background="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}" Padding="0,3" Margin="3,0">
-                                <TextBlock Text="{Binding Bauart}" HorizontalAlignment="Center" TextAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}"
-                        TextTrimming="CharacterEllipsis"/>
-                            </Border>
-                            <!-- Zugartmelder -->
-                            <UniformGrid Grid.Row="1" Grid.ColumnSpan="2" Columns="3" Margin="3,3,3,0">
-                                <g:ControlLamp x:Name="PART_ZAU" Width="Auto" Height="32" Color="Blue"
+                      <g:ControlLamp.ContentTemplate>
+                        <DataTemplate>
+                          <g:Inscription TextAlignment="Center">
+                            <Run>Prüf</Run>
+                            <LineBreak/>
+                            <Run>Stör</Run>
+                          </g:Inscription>
+                        </DataTemplate>
+                      </g:ControlLamp.ContentTemplate>
+                    </g:ControlLamp>
+                  </Grid>
+                </Grid>
+              </Border>
+            </StackPanel>
+            <StackPanel Visibility="{Binding RunningData.LMUe, Converter={StaticResource ReverseBoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Visible}}">
+              <Border Background="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BorderBrushKey}}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" 
+                      CornerRadius="6">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                  </Grid.RowDefinitions>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <!-- Bauart -->
+                  <Border x:Name="PART_Brd" Grid.ColumnSpan="3" Grid.Row="0"
+                         CornerRadius="4,4,0,0" Background="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}" Padding="0,3" Margin="3,0">
+                    <TextBlock Text="{Binding Bauart}" HorizontalAlignment="Center" TextAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}"
+                        TextTrimming="CharacterEllipsis" FontSize="12"/>
+                  </Border>
+                  <!-- Zugartmelder -->
+                  <!--<UniformGrid Grid.Row="1" Grid.ColumnSpan="2" Columns="3" Margin="3,3,3,0">
+                    <g:ControlLamp x:Name="PART_ZAU" Width="Auto" Height="32" Color="Blue"
                             Content="U" On="{Binding RunningData.LMU, Mode=OneWay}"/>
-                                <g:ControlLamp x:Name="PART_ZAM" Width="Auto" Height="32" Color="Blue"
+                    <g:ControlLamp x:Name="PART_ZAM" Width="Auto" Height="32" Color="Blue"
                             Content="M" On="{Binding RunningData.LMM, Mode=OneWay}"/>
-                                <g:ControlLamp x:Name="PART_ZAO" Width="Auto" Height="32" Color="Blue"
+                    <g:ControlLamp x:Name="PART_ZAO" Width="Auto" Height="32" Color="Blue"
                             Content="O" On="{Binding RunningData.LMO, Mode=OneWay}"/>
-                            </UniformGrid>
-                            <!-- Kontrollampen -->
-                            <UniformGrid Grid.Row="2" Grid.ColumnSpan="2" Columns="3" Margin="3,0,3,3">
-                                <g:ControlLamp Width="Auto" Height="32" Content="Befehl" FontSize="9"
+                  </UniformGrid>
+                  -->
+                  <!-- Kontrollampen -->
+                  <!--
+                  <UniformGrid Grid.Row="2" Grid.ColumnSpan="2" Columns="3" Margin="3,0,3,3">
+                    <g:ControlLamp x:Name="PART_ZABefehl" Width="Auto" Height="32" Content="Befehl" FontSize="9"
                             On="{Binding RunningData.LMBefehl, Mode=OneWay}"/>
-                                <g:ControlLamp Width="Auto" Height="32" Color="Red" Content="500Hz" FontSize="9"
+                    <g:ControlLamp x:Name="PART_ZA500Hz" Width="Auto" Height="32" Color="Red" Content="500Hz" FontSize="9"
                             On="{Binding RunningData.LM500Hz, Mode=OneWay}"/>
-                                <g:ControlLamp Width="Auto" Height="32" Color="Yellow" Content="1000Hz" FontSize="9"
+                    <g:ControlLamp x:Name="PART_ZA1000Hz" Width="Auto" Height="32" Color="Yellow" Content="1000Hz" FontSize="9"
                             On="{Binding RunningData.LM1000Hz, Mode=OneWay}"/>
-                            </UniformGrid>
-                        </Grid>
-                        </Border>
-                        </StackPanel>
-                    </StackPanel>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="DisplayMode" Value="0">
-                            <Setter Property="Content" TargetName="PART_ZAU" Value="U"/>
-                            <Setter Property="Content" TargetName="PART_ZAM" Value="M"/>
-                            <Setter Property="Content" TargetName="PART_ZAO" Value="O"/>
-                        </Trigger>
-                        <Trigger Property="DisplayMode" Value="1">
-                            <Setter Property="Content" TargetName="PART_ZAU" Value="55"/>
-                            <Setter Property="Content" TargetName="PART_ZAM" Value="70"/>
-                            <Setter Property="Content" TargetName="PART_ZAO" Value="85"/>
-                        </Trigger>
-                        <Trigger Property="DisplayMode" Value="2">
-                            <Setter Property="Content" TargetName="PART_ZAU" Value=""/>
-                            <Setter Property="Content" TargetName="PART_ZAM" Value="65"/>
-                            <Setter Property="Content" TargetName="PART_ZAO" Value=""/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
+                  </UniformGrid>-->
+
+                  <g:ControlLamp x:Name="PART_ZAU" Width="64" Height="32" Color="Blue" FontSize="12" HorizontalAlignment="Center"
+                                 Content="U"  On="{Binding RunningData.LMU, Mode=OneWay}" Grid.Row="1" Grid.Column="0" Margin="0,0,0,0"/>
+                  <g:ControlLamp x:Name="PART_ZAM" Width="64" Height="32" Color="Blue" FontSize="12" HorizontalAlignment="Center"
+                                 Content="M" On="{Binding RunningData.LMM, Mode=OneWay}" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0"/>
+                  <g:ControlLamp x:Name="PART_ZAO" Width="64" Height="32" Color="Blue" FontSize="12" HorizontalAlignment="Center"
+                                 Content="O" On="{Binding RunningData.LMO, Mode=OneWay}" Grid.Row="1" Grid.Column="2" Margin="0,0,0,0"/>
+
+                  <g:ControlLamp x:Name="PART_ZABefehl" Width="64" Height="32"
+                                 Content="Befehl" FontSize="9" On="{Binding RunningData.LMBefehl, Mode=OneWay}" Grid.Row="2" Grid.Column="0" Margin="0,0,0,0"/>
+                  <g:ControlLamp x:Name="PART_ZA500Hz" Width="64" Height="32" Color="Red" 
+                                 Content="500Hz" FontSize="9" On="{Binding RunningData.LM500Hz, Mode=OneWay}" Grid.Row="2" Grid.Column="1" Margin="0,0,0,0"/>
+                  <g:ControlLamp x:Name="PART_ZA1000Hz" Width="64" Height="32" Color="Yellow"
+                                 Content="1000Hz" FontSize="9" On="{Binding RunningData.LM1000Hz, Mode=OneWay}" Grid.Row="2" Grid.Column="2" Margin="0,0,0,0" HorizontalAlignment="Center"/>
+                </Grid>
+              </Border>
+            </StackPanel>
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="DisplayMode" Value="0">
+              <Setter Property="Content" TargetName="PART_ZAU" Value="U"/>
+              <Setter Property="Content" TargetName="PART_ZAM" Value="M"/>
+              <Setter Property="Content" TargetName="PART_ZAO" Value="O"/>
+            </Trigger>
+            <Trigger Property="DisplayMode" Value="1">
+              <Setter Property="Content" TargetName="PART_ZAU" Value="55"/>
+              <Setter Property="Content" TargetName="PART_ZAM" Value="70"/>
+              <Setter Property="Content" TargetName="PART_ZAO" Value="85"/>
+            </Trigger>
+            <Trigger Property="DisplayMode" Value="2">
+              <Setter Property="Content" TargetName="PART_ZAU" Value=""/>
+              <Setter Property="Content" TargetName="PART_ZAM" Value="65"/>
+              <Setter Property="Content" TargetName="PART_ZAO" Value=""/>
+            </Trigger>
+            <Trigger Property="DisplayMode" Value="3">
+              <Setter Property="Content" TargetName="PART_ZAU" Value="60"/>
+              <Setter Property="Content" TargetName="PART_ZAM" Value="75"/>
+              <Setter Property="Content" TargetName="PART_ZAO" Value="95"/>
+              <Setter Property="Content" TargetName="PART_ZABefehl" Value=""/>
+              <Setter Property="Content" TargetName="PART_ZA500Hz" Value=""/>
+              <Setter Property="Visibility" TargetName="PART_ZABefehl" Value="Collapsed"/>
+              <Setter Property="Visibility" TargetName="PART_ZA500Hz" Value="Collapsed"/>
+              <Setter Property="Grid.Column" TargetName="PART_ZAU" Value="1"/>
+              <Setter Property="Grid.Row" TargetName="PART_ZAU" Value="2"/>
+              <Setter Property="HorizontalAlignment" TargetName="PART_ZAU" Value="Left"/>
+              <Setter Property="Grid.Column" TargetName="PART_ZA1000Hz" Value="0"/>
+              <Setter Property="HorizontalAlignment" TargetName="PART_ZA1000Hz" Value="Right"/>
+              <Setter Property="Grid.Column" TargetName="PART_ZAO" Value="0"/>
+              <Setter Property="HorizontalAlignment" TargetName="PART_ZAO" Value="Right"/>
+              <Setter Property="Grid.Column" TargetName="PART_ZAM" Value="1"/>
+              <Setter Property="HorizontalAlignment" TargetName="PART_ZAM" Value="Left"/>
+              
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
 </ResourceDictionary>

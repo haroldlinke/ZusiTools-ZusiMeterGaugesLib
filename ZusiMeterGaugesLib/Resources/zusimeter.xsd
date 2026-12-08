@@ -68,10 +68,12 @@
 			<xs:enumeration value="ComponentStromabnehmer"/>
 			<xs:enumeration value="ComponentZugbeeinflussungA"/>
       <xs:enumeration value="ComponentPZB_LZB"/>
+      <xs:enumeration value="ComponentPZB_LZB_ETCS"/>
 			<xs:enumeration value="ComponentLZB"/>
       <xs:enumeration value="ComponentETCS"/>
       <xs:enumeration value="ComponentZBS"/>
 			<xs:enumeration value="ComponentFahrsperre"/>
+      <xs:enumeration value="ComponentTracking"/>
 		</xs:restriction>
 	</xs:simpleType>
 
@@ -239,6 +241,7 @@
 			<xs:enumeration value="SteuerwagenZugkraftSollProAchse"/>
 			<xs:enumeration value="StreckenMaxGeschwindigkeit"/>
 			<xs:enumeration value="Stromabnehmer"/>
+      <xs:enumeration value="Tracking"/>
 			<xs:enumeration value="ZugBremskraftSollAbsolutNormiert"/>
 			<xs:enumeration value="ZugBremskraftSollNormiert"/>
 			<xs:enumeration value="ZugEntgleist"/>
@@ -451,8 +454,10 @@
 			<xs:enumeration value="ComponentTuerenText"/>
 			<xs:enumeration value="ComponentZugbeeinflussungText"/>
       <xs:enumeration value="ComponentPZB_LZBText"/>
+      <xs:enumeration value="ComponentPZB_LZB_ETCSText"/>
       <xs:enumeration value="ComponentETCSText"/>
       <xs:enumeration value="ComponentZBSText"/>
+      <xs:enumeration value="ComponentTrackingText"/>
 		</xs:restriction>
 	</xs:simpleType>
 
