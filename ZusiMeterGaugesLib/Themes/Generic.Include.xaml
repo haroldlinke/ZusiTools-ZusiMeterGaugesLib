@@ -14,6 +14,8 @@
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.ComponentLZBText.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.ComponentETCS.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.ComponentETCSText.xaml"/>
+    <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.ComponentZBS.xaml"/>
+    <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.ComponentZBSText.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.ComponentNotbremssystem.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.ComponentNotbremssystemText.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.ComponentSifa.xaml"/>

@@ -8,7 +8,9 @@ using System.Threading.Tasks;
 using System.Windows.Data;
 using ZusiFahrpultLib.ATC;
 using ZusiKlassenLib.Common;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace ZusiMeterGaugesLib.Converter
 {
@@ -56,39 +58,102 @@ namespace ZusiMeterGaugesLib.Converter
             throw new NotImplementedException();
         }
     }
-  [ValueConversion(typeof(ETCSLevel), typeof(string))]
+  //---------------------------------------------------------------------
+  // ETCS-Entfernungsbalken: logarithmische Skala 0..32000 m (wie beim ETCS-DMI
+  // logarithmisch, kurzer quasi-linearer Anfang). Liefert den Anteil 0..1.
+  //   f(d) = ln(1 + d/100) / ln(1 + 32000/100)
+  // Die Teilstriche in Generic.ComponentETCS(Text).xaml sind mit derselben
+  // Formel berechnet (0/100/250/500/1000/2000/4000/8000/16000/32000 m).
+  [ValueConversion(typeof(float), typeof(double))]
+  public class ETCSDistanceLogConverter : IValueConverter
+  {
+    public const double MaxDistance = 32000.0;
+    public const double LinearPart = 100.0;
+
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      if (value is float d && d > 0)
+      {
+        double x = Math.Min(d, MaxDistance);
+        return Math.Log(1.0 + x / LinearPart) / Math.Log(1.0 + MaxDistance / LinearPart);
+      }
+      return 0.0;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      throw new NotImplementedException();
+    }
+  }
+
+  //---------------------------------------------------------------------
+  // ETCS-Symbole (Level, Betriebsart) gemaess ETCS-DMI.
+  // Die PNGs liegen als WPF-Resource unter ZusiMeterGaugesLib/Themes/icons.
+  // Wichtig: absolute Pack-URI verwenden. Ein relativer Pfad wie "Icons/Level1.png"
+  // wird bei einer Binding-Quelle nicht relativ zum Theme aufgeloest und fuehrt dazu,
+  // dass kein Symbol angezeigt wird.
+  internal static class ETCSIcons
+  {
+    private const string BasePath = "pack://application:,,,/ZusiMeterGaugesLib;component/Themes/icons/";
+    private static readonly Dictionary<string, ImageSource> _cache = new();
+
+    public static ImageSource Get(string fileName)
+    {
+      if (string.IsNullOrEmpty(fileName))
+      {
+        return null;
+      }
+      if (_cache.TryGetValue(fileName, out ImageSource cached))
+      {
+        return cached;
+      }
+
+      ImageSource result = null;
+      try
+      {
+        Uri uri = new(BasePath + fileName, UriKind.Absolute);
+        if (Application.GetResourceStream(uri) != null)
+        {
+          BitmapImage bmp = new();
+          bmp.BeginInit();
+          bmp.UriSource = uri;
+          bmp.CacheOption = BitmapCacheOption.OnLoad;
+          bmp.EndInit();
+          bmp.Freeze();
+          result = bmp;
+        }
+      }
+      catch (Exception)
+      {
+        // Symbol nicht vorhanden -> Textersatz wird angezeigt
+        result = null;
+      }
+
+      _cache[fileName] = result;
+      return result;
+    }
+
+    public static string LevelFile(ETCSLevel level) => level switch
+    {
+      ETCSLevel.STM => "LevelSTM.png",
+      ETCSLevel.Level0 => "Level0.png",
+      ETCSLevel.Level1 => "Level1.png",
+      ETCSLevel.Level2 => "Level2.png",
+      ETCSLevel.Level3 => "Level3.png",
+      _ => null, // undefiniert -> Melder dunkel
+    };
+
+    public static string ModeFile(ETCSMode mode) =>
+      mode == ETCSMode.Undefined ? null : "mode_" + mode.ToString() + ".png";
+  }
+
+  //---------------------------------------------------------------------
+  [ValueConversion(typeof(ETCSLevel), typeof(ImageSource))]
   public class RunningDataLevelConverter : IValueConverter
   {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-      string result="";
-      switch ((ETCSLevel)value)
-      {
-        case ETCSLevel.Undefined:
-          result = "Icons/Levelundefined.png";
-          break;
-        case ETCSLevel.STM:
-          result = "Icons/LevelSTM.png";
-          break;
-        case ETCSLevel.Level0:
-          
-          result="Icons/Level0.png";
-          break;
-        case ETCSLevel.Level1:
-          result = "Icons/Level1.png";
-          break;
-        case ETCSLevel.Level2:
-          result = "Icons/Level2.png";
-          break;
-        case ETCSLevel.Level3:
-          result = "Icons/Level3.png";
-          break;
-        default:
-          result = "Icons/Levelundefined.png";
-          break;
-      }
-
-     return result;
+      return value is ETCSLevel level ? ETCSIcons.Get(ETCSIcons.LevelFile(level)) : null;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
@@ -97,15 +162,37 @@ namespace ZusiMeterGaugesLib.Converter
     }
   }
 
+  //---------------------------------------------------------------------
+  // Textersatz, falls fuer einen Level kein Symbol vorhanden ist.
   [ValueConversion(typeof(ETCSLevel), typeof(string))]
+  public class RunningDataLevelTextConverter : IValueConverter
+  {
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      return value switch
+      {
+        ETCSLevel.STM => "STM",
+        ETCSLevel.Level0 => "L0",
+        ETCSLevel.Level1 => "L1",
+        ETCSLevel.Level2 => "L2",
+        ETCSLevel.Level3 => "L3",
+        _ => string.Empty,
+      };
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      throw new NotImplementedException();
+    }
+  }
+
+  //---------------------------------------------------------------------
+  [ValueConversion(typeof(ETCSMode), typeof(ImageSource))]
   public class RunningDataModeConverter : IValueConverter
   {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-      ETCSMode eTCSMode = (ETCSMode)value;
-      string result = "Icons/mode_"+eTCSMode.ToString()+".png";
-      
-      return result;
+      return value is ETCSMode mode ? ETCSIcons.Get(ETCSIcons.ModeFile(mode)) : null;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
@@ -114,5 +201,106 @@ namespace ZusiMeterGaugesLib.Converter
     }
   }
 
-  
+  //---------------------------------------------------------------------
+  // Textersatz (Kuerzel der Betriebsart), falls kein Symbol vorhanden ist
+  // (z.B. SL, IS, NP, SE, PS).
+  [ValueConversion(typeof(ETCSMode), typeof(string))]
+  public class RunningDataModeTextConverter : IValueConverter
+  {
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      return value is ETCSMode mode && mode != ETCSMode.Undefined ? mode.ToString() : string.Empty;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      throw new NotImplementedException();
+    }
+  }
+
+  //---------------------------------------------------------------------
+  // ZBS (Zusi-Datenaustausch 00 65 -> 00 09)
+  //---------------------------------------------------------------------
+  // Ziel-/Freigabegeschwindigkeit in m/s -> km/h; Wert < 0 bedeutet "dunkel"
+  [ValueConversion(typeof(float), typeof(string))]
+  public class ZBSSpeedConverter : IValueConverter
+  {
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      if (value is float d && d >= 0)
+      {
+        return ((int)Math.Round(d * 3.6, 0)).ToString(culture);
+      }
+      return string.Empty;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      throw new NotImplementedException();
+    }
+  }
+
+  //---------------------------------------------------------------------
+  // Aktiver Betriebszustand (00 09 -> 00 01), Texte gemaess Zusi-Doku
+  [ValueConversion(typeof(ZBSState), typeof(string))]
+  public class ZBSStateTextConverter : IValueConverter
+  {
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      bool shortText = parameter is string p && p == "short";
+      if (value is ZBSState s)
+      {
+        return s switch
+        {
+          ZBSState.ColdOff => "aus",
+          ZBSState.WarmOff => "aus",
+          ZBSState.Startup => shortText ? "Hochl." : "Hochlauf",
+          ZBSState.TestRequest => shortText ? "Test?" : "Test-Aufford.",
+          ZBSState.TestRunning => "Test",
+          ZBSState.B => "B",
+          ZBSState.X => "X",
+          ZBSState.Z => "Z",
+          ZBSState.R => "R",
+          ZBSState.Malfunction => shortText ? "Stör" : "Störung",
+          _ => string.Empty,
+        };
+      }
+      return string.Empty;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      throw new NotImplementedException();
+    }
+  }
+
+  //---------------------------------------------------------------------
+  // Grund der Zwangsbremsung (00 09 -> 00 02), Texte gemaess Zusi-Doku
+  [ValueConversion(typeof(ZBSReasonForcedBraking), typeof(string))]
+  public class ZBSReasonTextConverter : IValueConverter
+  {
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      if (value is ZBSReasonForcedBraking r)
+      {
+        return r switch
+        {
+          ZBSReasonForcedBraking.None => string.Empty,
+          ZBSReasonForcedBraking.TopSpeedSupervision => "v-Max-Überwachung",
+          ZBSReasonForcedBraking.FunctionCheck => "Funktionsprüfung",
+          ZBSReasonForcedBraking.EDPFailure => "Rechnerausfall",
+          ZBSReasonForcedBraking.StopOverriden => "Halt überfahren",
+          ZBSReasonForcedBraking.BaliseMalfunction => "Balisenstörung",
+          ZBSReasonForcedBraking.RollingSupervision => "Rollüberwachung",
+          _ => $"Zwangsbremsung ({(int)r})",
+        };
+      }
+      return string.Empty;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      throw new NotImplementedException();
+    }
+  }
 }

@@ -135,7 +135,8 @@
         ComponentPZB_LZBText,
         ComponentFahrsperreText,
         ComponentLZBText,
-        ComponentETCSText
+        ComponentETCSText,
+        ComponentZBSText,
   }
 
     public enum WatchDisplayType
