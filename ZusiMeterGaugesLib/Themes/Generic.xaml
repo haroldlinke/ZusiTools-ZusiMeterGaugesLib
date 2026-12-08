@@ -23,9 +23,15 @@
     <cv:NumToIndicatorConverter x:Key="NumToIndicatorConverter"/>
     <cv:Orientation2AngleConverter x:Key="Orientation2AngleConverter"/>
     <cv:RunningDataDistanceConverter x:Key="RunningDataDistanceConverter"/>
+    <cv:ETCSDistanceLogConverter x:Key="ETCSDistanceLogConverter"/>
     <cv:RunningDataLevelConverter x:Key="RunningDataLevelConverter"/>
+    <cv:RunningDataLevelTextConverter x:Key="RunningDataLevelTextConverter"/>
     <cv:RunningDataModeConverter x:Key="RunningDataModeConverter"/>
+    <cv:RunningDataModeTextConverter x:Key="RunningDataModeTextConverter"/>
     <cv:RunningDataSpeedConverter x:Key="RunningDataSpeedConverter"/>
+    <cv:ZBSSpeedConverter x:Key="ZBSSpeedConverter"/>
+    <cv:ZBSStateTextConverter x:Key="ZBSStateTextConverter"/>
+    <cv:ZBSReasonTextConverter x:Key="ZBSReasonTextConverter"/>
     <cv:StatusNotbremssystem2Uint x:Key="StatusNotbremssystem2Uint"/>
     <cv:StatusSeitenwahlschalter2Uint x:Key="StatusSeitenwahlschalter2Uint"/>
     <cv:StatusSifaHupe2Uint x:Key="StatusSifaHupe2Uint"/>

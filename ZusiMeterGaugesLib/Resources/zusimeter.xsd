@@ -70,6 +70,7 @@
       <xs:enumeration value="ComponentPZB_LZB"/>
 			<xs:enumeration value="ComponentLZB"/>
       <xs:enumeration value="ComponentETCS"/>
+      <xs:enumeration value="ComponentZBS"/>
 			<xs:enumeration value="ComponentFahrsperre"/>
 		</xs:restriction>
 	</xs:simpleType>
@@ -451,6 +452,7 @@
 			<xs:enumeration value="ComponentZugbeeinflussungText"/>
       <xs:enumeration value="ComponentPZB_LZBText"/>
       <xs:enumeration value="ComponentETCSText"/>
+      <xs:enumeration value="ComponentZBSText"/>
 		</xs:restriction>
 	</xs:simpleType>
 

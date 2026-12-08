@@ -4,89 +4,88 @@
                     xmlns:c="clr-namespace:ZusiMeterGaugesLib.Components"
                     xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges">
 
-  <ResourceDictionary.MergedDictionaries>
-    <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
-  </ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
 
-  <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:Styles}, ResourceId=ComponentETCSTextStyle}" TargetType="{x:Type c:ComponentETCS}">
-    <Setter Property="FontSize" Value="7"/>
-    <Setter Property="Width" Value="150"/>
-    <Setter Property="Height" Value="60"/>
-    <Setter Property="Background" Value="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}"/>
-    <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="UseLayoutRounding" Value="True"/>
-    <Setter Property="SnapsToDevicePixels" Value="True"/>
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="{x:Type c:ComponentETCS}">
-          <Border Background="{TemplateBinding Background}" CornerRadius="6" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-                <ColumnDefinition Width="Auto"/>
-              </Grid.ColumnDefinitions>
-              <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition Height="Auto"/>
-              </Grid.RowDefinitions>
-              <!-- Weg -->
-              <Grid Grid.ColumnSpan="2" Margin="6,3">
-                <Path Stroke="{TemplateBinding BorderBrush}" Stretch="Fill"
-                                      Data="M0.5,0L0.5,10 M3.4,0L3.4,10 M8.5,0L8.5,10 M17,0L17,10 M25.5,0L25.5,10 M34,0L34,10 M68,0L68,10 M102,0L102,10 M135.5,0L135.5,10"/>
-                <ProgressBar Foreground="Goldenrod" Background="{x:Null}" Value="{Binding RunningData.Distance, Mode=OneWay}" 
-                                             BorderBrush="{TemplateBinding BorderBrush}" Margin="0,4,0,0" BorderThickness="0,0,0,1" Maximum="14000"/>
-              </Grid>
-              <!-- Weg/Geschwindigkeit -->
-              <Border Grid.Row="1" Padding="1,0,2,0" Margin="2,0,1,0">
-                <Grid>
-                  <Grid.RowDefinitions>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                  </Grid.RowDefinitions>
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition Width="Auto"/>
-                  </Grid.ColumnDefinitions>
-                  <TextBlock Text="Weg" FontSize="6" VerticalAlignment="Center"/>
-                  <TextBlock HorizontalAlignment="Right" Text="{Binding RunningData.Distance, Converter={StaticResource RunningDataDistanceConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1" FontSize="9"/>
-                  <TextBlock Text="m" Grid.Column="2" FontSize="6" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
-                  <TextBlock FontSize="6" Grid.Row="1" VerticalAlignment="Center">
+    <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:Styles}, ResourceId=ComponentETCSTextStyle}" TargetType="{x:Type c:ComponentETCS}">
+        <Setter Property="FontSize" Value="7"/>
+        <Setter Property="Width" Value="150"/>
+        <Setter Property="Height" Value="60"/>
+        <Setter Property="Background" Value="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type c:ComponentETCS}">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="6" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <!-- Weg: logarithmisch 0..32000 m, Teilstriche bei 0/100/250/500/1000/2000/4000/8000/16000/32000 m -->
+                            <Grid Grid.ColumnSpan="2" Margin="6,3">
+                                <Path Stroke="{TemplateBinding BorderBrush}" Stretch="Fill"
+                                      Data="M0.5,0L0.5,10 M16.33,0L16.33,10 M29.52,0L29.52,10 M42.22,0L42.22,10 M56.5,0L56.5,10 M71.74,0L71.74,10 M87.51,0L87.51,10 M103.55,0L103.55,10 M119.74,0L119.74,10 M135.5,0L135.5,10"/>
+                                <ProgressBar Foreground="Goldenrod" Background="{x:Null}" Value="{Binding RunningData.Distance, Converter={StaticResource ETCSDistanceLogConverter}, Mode=OneWay}" 
+                                             BorderBrush="{TemplateBinding BorderBrush}" Margin="0,4,0,0" BorderThickness="0,0,0,1" Maximum="1"/>
+                            </Grid>
+                            <!-- Weg/Geschwindigkeit -->
+                            <Border Grid.Row="1" Padding="1,0,2,0" Margin="2,0,1,0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Weg" FontSize="6" VerticalAlignment="Center"/>
+                                    <TextBlock HorizontalAlignment="Right" Text="{Binding RunningData.Distance, Converter={StaticResource RunningDataDistanceConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1" FontSize="9"/>
+                                    <TextBlock Text="m" Grid.Column="2" FontSize="6" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
+                                    <TextBlock FontSize="6" Grid.Row="1" VerticalAlignment="Center">
                                         <Run>V</Run><Run FontSize="4">Ziel</Run>
-                  </TextBlock>
-                  <TextBlock Grid.Row="1" HorizontalAlignment="Right" Text="{Binding RunningData.TargetSpeed, Converter={StaticResource RunningDataSpeedConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1" FontSize="9"/>
-                  <TextBlock Text="km/h" Grid.Row="1" Grid.Column="2" VerticalAlignment="Bottom" Margin="0,0,0,2" FontSize="6"/>
-                  <TextBlock FontSize="6" Grid.Row="2" VerticalAlignment="Center">
+                                    </TextBlock>
+                                    <TextBlock Grid.Row="1" HorizontalAlignment="Right" Text="{Binding RunningData.TargetSpeed, Converter={StaticResource RunningDataSpeedConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1" FontSize="9"/>
+                                    <TextBlock Text="km/h" Grid.Row="1" Grid.Column="2" VerticalAlignment="Bottom" Margin="0,0,0,2" FontSize="6"/>
+                                    <TextBlock FontSize="6" Grid.Row="2" VerticalAlignment="Center">
                                         <Run>V</Run><Run FontSize="4">Soll</Run>
-                  </TextBlock>
-                  <TextBlock Grid.Row="2" HorizontalAlignment="Right" Text="{Binding RunningData.DesiredSpeed, Converter={StaticResource RunningDataSpeedConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1" FontSize="9"/>
-                  <TextBlock Text="km/h" Grid.Row="2" Grid.Column="2" VerticalAlignment="Bottom" Margin="0,0,0,2" FontSize="6"/>
-                </Grid>
-              </Border>
-              <!-- Melder -->
-              <Grid Grid.Row="2" Grid.Column="1" Background="Black">
-                <Grid.RowDefinitions>
-                  <RowDefinition/>
-                  <RowDefinition/>
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition/>
-                  <!--<ColumnDefinition/>
-                      <ColumnDefinition/>
-                      <ColumnDefinition/>
-                      <ColumnDefinition/>-->
-                </Grid.ColumnDefinitions>
-                <!--<TextBlock Grid.Row="0" HorizontalAlignment="Right" Text="{Binding RunningData.Level, Converter={StaticResource RunningDataLevelConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" />-->
-                <!--<TextBlock Grid.Row="1" HorizontalAlignment="Right" Text="{Binding RunningData.Mode, Converter={StaticResource RunningDataModeConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1"/>-->
-                <Image  Grid.Row="0" Grid.Column="1" Source="{Binding Path=RunningData.Level, Converter={StaticResource RunningDataLevelConverter}}"/>
-                <Image  Grid.Row="1" Grid.Column="1" Source="{Binding Path=RunningData.Mode, Converter={StaticResource RunningDataModeConverter}}"/>
-              </Grid>
-            </Grid>
-          </Border>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
+                                    </TextBlock>
+                                    <TextBlock Grid.Row="2" HorizontalAlignment="Right" Text="{Binding RunningData.DesiredSpeed, Converter={StaticResource RunningDataSpeedConverter}, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,3,0" Grid.Column="1" FontSize="9"/>
+                                    <TextBlock Text="km/h" Grid.Row="2" Grid.Column="2" VerticalAlignment="Bottom" Margin="0,0,0,2" FontSize="6"/>
+                                </Grid>
+                            </Border>
+                            <!-- Melder: LM Level und Icon Betriebsart (Symbole gemaess ETCS-DMI) -->
+                            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                <!-- LM Level -->
+                                <Border Width="48" Height="23" Margin="0,0,1,1" Background="#FF031122" ToolTip="ETCS-Level">
+                                    <Grid>
+                                        <TextBlock Text="{Binding RunningData.Level, Converter={StaticResource RunningDataLevelTextConverter}, Mode=OneWay}" Foreground="#FFC3C3C3" FontSize="6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Image Stretch="Uniform" Source="{Binding RunningData.Level, Converter={StaticResource RunningDataLevelConverter}, Mode=OneWay}"/>
+                                    </Grid>
+                                </Border>
+                                <!-- Icon Betriebsart (ETCS-Mode) -->
+                                <Border Width="23" Height="23" Margin="0,0,1,1" Background="#FF031122" ToolTip="ETCS-Betriebsart">
+                                    <Grid>
+                                        <TextBlock Text="{Binding RunningData.Mode, Converter={StaticResource RunningDataModeTextConverter}, Mode=OneWay}" Foreground="#FFC3C3C3" FontSize="6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Image Stretch="Uniform" Source="{Binding RunningData.Mode, Converter={StaticResource RunningDataModeConverter}, Mode=OneWay}"/>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>
