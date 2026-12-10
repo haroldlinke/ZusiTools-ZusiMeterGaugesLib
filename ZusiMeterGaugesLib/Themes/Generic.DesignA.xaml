@@ -140,15 +140,18 @@
                 <!-- Ueberlauf-Warnung -->
                 <Ellipse x:Name="overflow" Width="8" Height="8" Fill="#FFE5484D" VerticalAlignment="Top" Margin="0,44,0,0" Visibility="Collapsed"/>
 
-                <!-- Name direkt unter der Nabe (innerhalb des Beschriftungsrings, kollidiert so auch bei Skalen ueber den ganzen Kreis nicht), darunter die Masseinheit -->
-                <g:UnitDisplay VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,145,0,0"
-                               Foreground="#FF8F98A5" FontFamily="Segoe UI" FontSize="10.5"
-                               Unit="{TemplateBinding Unit}"/>
-                <TextBlock x:Name="PART_GaugeName" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,130,0,0"
-                           MaxWidth="56" TextAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
-                           Foreground="#FFC9D0D9" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="9"
-                           Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource DesignNameConverter}}"
-                           ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                <StackPanel VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,129,0,0">
+                    <!-- Name zweizeilig zwischen den Endbeschriftungen der Skala, darunter die Masseinheit -->
+                    <TextBlock x:Name="PART_GaugeName" HorizontalAlignment="Center"
+                               MaxWidth="50" MaxHeight="24" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                               LineHeight="11" LineStackingStrategy="BlockLineHeight"
+                               Foreground="#FFC9D0D9" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="8.5"
+                               Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource DesignNameConverter}}"
+                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                    <g:UnitDisplay HorizontalAlignment="Center" Margin="0,2,0,0"
+                                   Foreground="#FF8F98A5" FontFamily="Segoe UI" FontSize="10.5"
+                                   Unit="{TemplateBinding Unit}"/>
+                </StackPanel>
             </Grid>
         </Viewbox>
         <ControlTemplate.Triggers>
