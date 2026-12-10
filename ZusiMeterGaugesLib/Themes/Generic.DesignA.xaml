@@ -31,6 +31,11 @@
     <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalPanel}" Color="#FF15181D"/>
     <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalSymbol}" Color="#FF9AA3AF"/>
 
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLit}" Color="#FFF2F4F7"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLitText}" Color="#FF111317"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalYellow}" Color="#FFF5C400"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLampEdge}" Color="#00000000"/>
+    <x:Null x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalNeedleEffect}"/>
     <cv:DesignArcConverter x:Key="DesignArcConverter"/>
     <cv:DesignAccentConverter x:Key="DesignAccentConverter"/>
     <cv:DesignValueTextConverter x:Key="DesignValueTextConverter"/>

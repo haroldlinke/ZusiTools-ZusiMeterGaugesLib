@@ -503,7 +503,7 @@
         <Grid UseLayoutRounding="True" SnapsToDevicePixels="True">
             <Border x:Name="ring" CornerRadius="4" Opacity="0.45"
                     Background="{Binding Color, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DesignLampColorConverter}}"/>
-            <Border x:Name="face" CornerRadius="3" Margin="1.5" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}"/>
+            <Border x:Name="face" CornerRadius="3" Margin="1.5" BorderThickness="1" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLampEdge}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}"/>
             <ContentPresenter x:Name="cp" TextElement.Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}" TextElement.FontWeight="SemiBold"
                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                               Margin="{TemplateBinding Padding}"/>
@@ -528,7 +528,7 @@
         <Grid UseLayoutRounding="True" SnapsToDevicePixels="True">
             <Border x:Name="ring" CornerRadius="4" Opacity="0.45"
                     Background="{Binding Color, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DesignLampColorConverter}}"/>
-            <Border x:Name="face" CornerRadius="3" Margin="1.5" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}"/>
+            <Border x:Name="face" CornerRadius="3" Margin="1.5" BorderThickness="1" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLampEdge}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}"/>
             <g:Inscription x:Name="txt" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="3" Panel.ZIndex="1" TextWrapping="Wrap"
                            Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}" FontWeight="SemiBold" TextAlignment="Center" FontStretch="Condensed"
                            Text="{Binding Caption, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
@@ -553,7 +553,7 @@
         <Grid>
             <Ellipse x:Name="ring" Opacity="0.45"
                      Fill="{Binding Color, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DesignLampColorConverter}}"/>
-            <Ellipse x:Name="face" Margin="1.5" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}"/>
+            <Ellipse x:Name="face" Margin="1.5" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLampEdge}}" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}"/>
             <ContentPresenter x:Name="cp" Panel.ZIndex="1" TextElement.Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}" TextElement.FontWeight="SemiBold"
                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
         </Grid>
@@ -603,8 +603,8 @@
         </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="IsLit" Value="True">
-                <Setter TargetName="el" Property="Fill" Value="#FFF2F4F7"/>
-                <Setter TargetName="txt" Property="Foreground" Value="#FF111317"/>
+                <Setter TargetName="el" Property="Fill" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLit}}"/>
+                <Setter TargetName="txt" Property="Foreground" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLitText}}"/>
             </Trigger>
             <Trigger Property="Pushed" Value="True">
                 <Setter TargetName="el" Property="Fill" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}"/>
@@ -650,7 +650,7 @@
         </Border>
         <ControlTemplate.Triggers>
             <Trigger Property="Lit" Value="True">
-                <Setter Property="Fill" TargetName="lit" Value="#FFF5C400"/>
+                <Setter Property="Fill" TargetName="lit" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalYellow}}"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
                 <Setter TargetName="handle" Property="Fill" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalKnob}}"/>
@@ -882,7 +882,7 @@
                 </Path>
                 <!-- HLL (2. Zeiger) -->
                 <Path Panel.ZIndex="3" Width="10" Height="124" HorizontalAlignment="Center" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.798387097" Margin="0,1,0,0"
-                      Fill="#FFF5C400"
+                      Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalYellow}}"
                       Tag="{Binding IndicatorPos, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, UpdateSourceTrigger=PropertyChanged, NotifyOnTargetUpdated=True}">
                     <Path.RenderTransform>
                         <TransformGroup>
@@ -907,10 +907,10 @@
                 <!-- Nabe -->
                 <Ellipse Panel.ZIndex="5" Width="16" Height="16" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalRim}}" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLine}}" StrokeThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 <!-- Namen -->
-                <TextBlock x:Name="PART_GaugeName" Panel.ZIndex="2" Width="50" Margin="52,0,0,16" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                <TextBlock x:Name="PART_GaugeName" Panel.ZIndex="2" Width="40" Margin="50,0,0,62" HorizontalAlignment="Left" VerticalAlignment="Bottom"
                            Foreground="#FFE5484D" FontWeight="SemiBold" TextAlignment="Center" FontSize="13" Text="HBL"/>
-                <TextBlock Panel.ZIndex="2" Width="50" Margin="0,0,52,16" HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                           Foreground="#FFF5C400" FontWeight="SemiBold" TextAlignment="Center" FontSize="13" Text="HLL"/>
+                <TextBlock Panel.ZIndex="2" Width="40" Margin="0,0,50,62" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                           Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalYellow}}" FontWeight="SemiBold" TextAlignment="Center" FontSize="13" Text="HLL"/>
                 <!-- Masseinheit -->
                 <g:UnitDisplay HorizontalAlignment="Center" Panel.ZIndex="2" VerticalAlignment="Bottom" Margin="0,0,0,62" Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}" Unit="{TemplateBinding Unit}"/>
                 <!-- digitale Anzeige -->
