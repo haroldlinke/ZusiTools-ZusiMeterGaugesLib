@@ -78,5 +78,6 @@
     <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.ZugInfoGauge.xaml"/>
     <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.ZugInfoTextGauge.xaml"/>
     <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.DesignA.xaml"/> <!-- 8.0.4 -->
+    <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.DesignA2.xaml"/> <!-- 8.0.5 -->
   </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

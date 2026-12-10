@@ -1,5 +1,5 @@
 <!-- 8.0.4: Design A "Fuehrerstand" - flach und dunkel, angelehnt an moderne Fuehrerstandsanzeigen (DMI).
-     Vorlage fuer alle Rundinstrumente, die die gemeinsame Rundinstrument-Vorlage verwenden (siehe Gauge._designTypes).
+     Vorlage fuer alle Rundinstrumente, die die gemeinsame Rundinstrument-Vorlage verwenden (siehe DesignManager.TemplateName).
      Wird ueber DesignManager.Design (pro Layout) aktiviert; das Standard-Aussehen bleibt unveraendert. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"

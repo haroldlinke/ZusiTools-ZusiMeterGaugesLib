@@ -27,23 +27,6 @@ namespace ZusiMeterGaugesLib.Gauges
         private bool _bakHasDigitalDisplay;
         private bool _designTemplateActive; // 8.0.4: Vorlage eines Designs (A, B, C) ist aktiv
 
-        // 8.0.4: Instrumente, die die gemeinsame Rundinstrument-Vorlage verwenden und deshalb ein Design unterstuetzen
-        private static readonly HashSet<Type> _designTypes = new()
-        {
-            typeof(Gauge),
-            typeof(TachometerGauge),
-            typeof(ManometerGauge),
-            typeof(DynamometerGauge),
-            typeof(AmperemeterGauge),
-            typeof(VoltmeterGauge),
-            typeof(GyrometerGauge),
-            typeof(TorquemeterGauge),
-            typeof(AccelerometerGauge),
-            typeof(FlowmeterGaugeA),
-            typeof(FlowmeterGaugeB),
-            typeof(FahrstufenGauge),
-        };
-
         //---------------------------------------------------------------------
         // 8.0.4: Design (vom Layout-Container geerbt, siehe DesignManager)
         public static readonly DependencyProperty DesignProperty = DesignManager.DesignProperty.AddOwner(
@@ -57,42 +40,42 @@ namespace ZusiMeterGaugesLib.Gauges
         }
 
         //---------------------------------------------------------------------
-        /// <summary>8.0.4: true, wenn das Instrument ein Design (A, B, C) unterstuetzt.</summary>
-        protected virtual bool SupportsDesign => _designTypes.Contains(GetType());
-
-        //---------------------------------------------------------------------
         private static void OnDesignChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             (d as Gauge)?.ApplyDesign();
         }
 
         //---------------------------------------------------------------------
+        // 8.0.5: der Name der Design-Vorlage haengt vom Stil ab (z.B. Digital-Stil bei Zusammenbauten)
+        protected override void OnStyleChanged(Style oldStyle, Style newStyle)
+        {
+            base.OnStyleChanged(oldStyle, newStyle);
+            if (Design != GaugeDesign.Standard || _designTemplateActive)
+            {
+                ApplyDesign();
+            }
+        }
+
+        //---------------------------------------------------------------------
         private void ApplyDesign()
         {
-            if (!SupportsDesign)
-            {
-                return;
-            }
-
-            ControlTemplate ct = null;
-            if (Design != GaugeDesign.Standard)
-            {
-                // Designs ohne eigene Vorlage fallen auf A zurueck
-                ct = TryFindResource(DesignManager.RoundGaugeTemplateKey(Design)) as ControlTemplate
-                    ?? TryFindResource(DesignManager.RoundGaugeATemplateKey) as ControlTemplate;
-            }
+            // 8.0.5: Vorlage ueber DesignManager (Rundinstrumente, Balken-, Digitalanzeigen, Uhr, ...)
+            ControlTemplate ct = DesignManager.FindTemplate(this, Design);
 
             if (ct is not null)
             {
-                _designTemplateActive = true;
-                Template = ct;
+                if (!ReferenceEquals(Template, ct))
+                {
+                    _designTemplateActive = true;
+                    Template = ct;
+                }
             }
             else if (_designTemplateActive)
             {
                 _designTemplateActive = false;
                 ClearValue(TemplateProperty);
-                // Skala der Standardvorlage wieder wie eingestellt
-                if (ClassicStyle)
+                // Skala der Standard-Rundinstrumentvorlage wieder wie eingestellt
+                if (ClassicStyle && DesignManager.TemplateName(this) == "RoundGauge")
                 {
                     ApplyTemplate();
                     ApplyClassicStyle();
