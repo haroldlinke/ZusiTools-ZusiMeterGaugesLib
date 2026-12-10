@@ -6,7 +6,9 @@
                     xmlns:common="clr-namespace:ZusiMeterGaugesLib.Common"
                     xmlns:g="clr-namespace:ZusiMeterGaugesLib.Gauges"
                     xmlns:m="clr-namespace:ZusiMeterGaugesLib.Managers"
-                    xmlns:cv="clr-namespace:ZusiMeterGaugesLib.Converter">
+                    xmlns:cv="clr-namespace:ZusiMeterGaugesLib.Converter"
+                    xmlns:dg="clr-namespace:ZusiMeterGaugesLib.DigitalGauges"
+                    xmlns:r="clr-namespace:ZusiMeterGaugesLib.TheRailRunner">
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.xaml"/>
@@ -19,6 +21,7 @@
     <cv:DesignOffsetConverter x:Key="DesignOffsetConverter"/>
     <cv:DesignSubtractConverter x:Key="DesignSubtractConverter"/>
     <cv:DesignLampColorConverter x:Key="DesignLampColorConverter"/>
+    <cv:NextStopValueConverter x:Key="NextStopValueConverter"/>
 
     <!-- HorizontalGauge -->
     <ControlTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=HorizontalGaugeATemplate}" TargetType="{x:Type g:HorizontalGauge}">
@@ -928,6 +931,100 @@
                        Visibility="{Binding HasOverflowLED, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}"/>
             </Grid>
         </Viewbox>
+    </ControlTemplate>
+
+    <!-- 8.0.8: Naechster Halt -->
+    <ControlTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=DigitalNextStopGaugeATemplate}" TargetType="{x:Type dg:DigitalNextStopGauge}">
+        <Grid>
+            <Border Padding="3,1,0,0" CornerRadius="5" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalFace}}" BorderThickness="1.5" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalRim}}"
+                    Visibility="{Binding SetupVolume, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityConverter}}">
+                <r:VolumeDial x:Name="PART_VolumeDial" HorizontalAlignment="Left"
+                              Value="{Binding Volume, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                              IsButtonEnabled="False" IsLit="False"/>
+            </Border>
+            <Border x:Name="brd1" BorderThickness="1.5" CornerRadius="5" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalRim}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalFace}}"
+                UseLayoutRounding="True" SnapsToDevicePixels="True" TextElement.FontFamily="Segoe UI" Padding="5,1,5,0"
+                    TextElement.Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalText}}"
+                    Visibility="{Binding SetupVolume, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ReverseBoolToVisibilityConverter}}">
+                <Grid>
+                    <TextBlock x:Name="stop" VerticalAlignment="Top" Margin="0,1,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}"
+                               Text="{Binding NextStop, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
+                    <TextBlock VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="0,0,0,3" Text="Ggl" FontWeight="SemiBold" Foreground="#FF5B9BFF"
+                               Visibility="{Binding IsGegengleis, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    <TextBlock VerticalAlignment="Bottom" HorizontalAlignment="Right" FontWeight="SemiBold" FontSize="22">
+                        <Run Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource NextStopValueConverter}}"/>
+                        <Run FontWeight="Normal" FontSize="10" Text="m"/>
+                    </TextBlock>
+                </Grid>
+            </Border>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsAlert" Value="True">
+                <Setter TargetName="brd1" Property="Background" Value="#FFE5484D"/>
+                <Setter TargetName="brd1" Property="TextElement.Foreground" Value="#FFF2F4F7"/>
+                <Setter TargetName="stop" Property="Foreground" Value="#FFF2F4F7"/>
+            </Trigger>
+            <Trigger Property="IsGegengleis" Value="True">
+                <Setter TargetName="brd1" Property="BorderBrush" Value="#FF5B9BFF"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- 8.0.8: Zuginformation (Bremsstellung usw.) -->
+    <ControlTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=ZugInfoGaugeATemplate}" TargetType="{x:Type g:ZugInfoGauge}">
+        <Border x:Name="brd1" BorderThickness="1.5" CornerRadius="5" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalRim}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalFace}}"
+                UseLayoutRounding="True" SnapsToDevicePixels="True" TextElement.FontFamily="Segoe UI" Padding="5,1,5,0">
+            <Grid>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" VerticalAlignment="Top" Margin="0,1,0,0" Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}"
+                               Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
+                    <g:UnitDisplay VerticalAlignment="Bottom" Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}" Margin="0,0,0,3" Unit="{TemplateBinding Unit}" HorizontalAlignment="Left"/>
+                </DockPanel>
+                <TextBlock x:Name="tblkValue" VerticalAlignment="Bottom" HorizontalAlignment="Right" Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalText}}" FontWeight="SemiBold" FontSize="22"
+                           Text="{TemplateBinding StringValue}"/>
+            </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="SelectedVariant" Value="0">
+                <Setter Property="FontSize" TargetName="tblkValue" Value="20"/>
+                <Setter Property="Margin" TargetName="tblkValue" Value="0,0,0,2"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- 8.0.8: Fahrzeug intern (Liste) -->
+    <ControlTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=VehicleInternGaugeATemplate}" TargetType="{x:Type g:VehicleInternGauge}">
+        <Border x:Name="brd1" BorderThickness="1.5" CornerRadius="5" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalRim}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalFace}}"
+                UseLayoutRounding="True" SnapsToDevicePixels="True" TextElement.FontFamily="Segoe UI" Padding="0,0,0,3">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <TextBlock VerticalAlignment="Top" Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}" Margin="5,1,5,0"
+                           Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
+                <ListView Grid.Row="1" ItemsSource="{Binding Values, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                          HorizontalContentAlignment="Stretch" BorderThickness="0" Background="Transparent" Margin="2,1"
+                          Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalText}}" Focusable="False" FocusVisualStyle="{x:Null}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel>
+                                <TextBlock Text="{Binding Caption}" VerticalAlignment="Center" Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}"/>
+                                <TextBlock HorizontalAlignment="Right" FontWeight="SemiBold" FontSize="20">
+                                    <TextBlock.Text>
+                                        <MultiBinding Converter="{StaticResource DigitalGaugeValueConverter}">
+                                            <Binding Path="Value"/>
+                                            <Binding Path="NumDecimals" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type g:VehicleInternGauge}}"/>
+                                            <Binding Path="DialScale" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type g:VehicleInternGauge}}"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Border>
     </ControlTemplate>
 
 </ResourceDictionary>
