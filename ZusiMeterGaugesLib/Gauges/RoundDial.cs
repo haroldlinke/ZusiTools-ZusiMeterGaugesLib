@@ -43,7 +43,7 @@ namespace ZusiMeterGaugesLib.Gauges
                 double r;
 
                 _pen = new Pen(_dial.Foreground, _dial.StrokeThickness) { EndLineCap = PenLineCap.Square, StartLineCap = PenLineCap.Square };
-                _smallPen = new Pen(_dial.Foreground, 1) { EndLineCap = PenLineCap.Square, StartLineCap = PenLineCap.Square };
+                _smallPen = new Pen(_dial.SmallTickBrush ?? _dial.Foreground, _dial.SmallTickThickness) { EndLineCap = PenLineCap.Square, StartLineCap = PenLineCap.Square };
 
 #if false
                 _redPen = new Pen(Brushes.OrangeRed, _dial.StrokeThickness) { EndLineCap = PenLineCap.Square, StartLineCap = PenLineCap.Square };
@@ -70,8 +70,8 @@ namespace ZusiMeterGaugesLib.Gauges
                 }
                 else
                 {
-                    _w3 = _w - 31;
-                    _h3 = _h - 31;
+                    _w3 = _w - _dial.LabelOffset; // 8.0.4: bisher fest 31
+                    _h3 = _h - _dial.LabelOffset;
                 }
 
                 // small ticks
@@ -196,6 +196,48 @@ namespace ZusiMeterGaugesLib.Gauges
         {
             get { return (bool)GetValue(DrawDialRangeProperty); }
             set { SetValue(DrawDialRangeProperty, value); }
+        }
+
+        //---------------------------------------------------------------------
+        // 8.0.4: Abstand der Skalenbeschriftung vom Rand bei innenliegender Beschriftung (bisher fest 31)
+        public static readonly DependencyProperty LabelOffsetProperty = DependencyProperty.Register(
+            "LabelOffset",
+            typeof(double),
+            typeof(RoundDial),
+            new FrameworkPropertyMetadata(31.0, FrameworkPropertyMetadataOptions.AffectsRender));
+        [Category("Dial")]
+        public double LabelOffset
+        {
+            get { return (double)GetValue(LabelOffsetProperty); }
+            set { SetValue(LabelOffsetProperty, value); }
+        }
+
+        //---------------------------------------------------------------------
+        // 8.0.4: eigene Farbe fuer die kleinen Skalenstriche (null = Vordergrundfarbe)
+        public static readonly DependencyProperty SmallTickBrushProperty = DependencyProperty.Register(
+            "SmallTickBrush",
+            typeof(Brush),
+            typeof(RoundDial),
+            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+        [Category("Dial")]
+        public Brush SmallTickBrush
+        {
+            get { return (Brush)GetValue(SmallTickBrushProperty); }
+            set { SetValue(SmallTickBrushProperty, value); }
+        }
+
+        //---------------------------------------------------------------------
+        // 8.0.4: Strichstaerke der kleinen Skalenstriche (bisher fest 1)
+        public static readonly DependencyProperty SmallTickThicknessProperty = DependencyProperty.Register(
+            "SmallTickThickness",
+            typeof(double),
+            typeof(RoundDial),
+            new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsRender));
+        [Category("Dial")]
+        public double SmallTickThickness
+        {
+            get { return (double)GetValue(SmallTickThicknessProperty); }
+            set { SetValue(SmallTickThicknessProperty, value); }
         }
 
         //---------------------------------------------------------------------

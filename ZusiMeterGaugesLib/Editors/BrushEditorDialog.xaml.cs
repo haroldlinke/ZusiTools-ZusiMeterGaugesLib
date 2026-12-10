@@ -126,6 +126,45 @@ namespace ZusiMeterGaugesLib.Editors
         }
 
         //---------------------------------------------------------------------
+        // 8.0.4: Auswahl der Textur; Reihenfolge wie in der Auswahlliste, letzter Eintrag = eigenes Bild
+        public static readonly BackgroundMode[] TextureModes =
+        {
+            BackgroundMode.Burlwood,
+            BackgroundMode.Carbon,
+            BackgroundMode.NightBlue,
+            BackgroundMode.BrushedMetal,
+            BackgroundMode.Desk,
+            BackgroundMode.UserImage
+        };
+
+        public static readonly DependencyProperty TextureIndexProperty = DependencyProperty.Register(
+            "TextureIndex",
+            typeof(int),
+            typeof(BrushEditorDialog),
+            new PropertyMetadata(0, (d, e) =>
+            {
+                BrushEditorDialog dlg = (BrushEditorDialog)d;
+                dlg.UseDefaultTexture = dlg.TextureMode != BackgroundMode.UserImage;
+                dlg.UpdateBrush();
+            }));
+        public int TextureIndex
+        {
+            get => (int)GetValue(TextureIndexProperty);
+            set => SetValue(TextureIndexProperty, value);
+        }
+
+        /// <summary>8.0.4: gewaehlte Textur als Hintergrundmodus (eingebaute Textur oder UserImage).</summary>
+        public BackgroundMode TextureMode
+        {
+            get => TextureIndex >= 0 && TextureIndex < TextureModes.Length ? TextureModes[TextureIndex] : BackgroundMode.Burlwood;
+            set
+            {
+                int i = Array.IndexOf(TextureModes, value);
+                TextureIndex = i >= 0 ? i : 0;
+            }
+        }
+
+        //---------------------------------------------------------------------
         public static readonly DependencyProperty UseTextureProperty = DependencyProperty.Register(
             "UseTexture",
             typeof(bool),
@@ -174,7 +213,7 @@ namespace ZusiMeterGaugesLib.Editors
         {
             if (UseTexture)
             {
-                Brush = UseDefaultTexture ? BackgroundSetting.BurlwoodBackground : LayoutBackground.GetUserImage(Filename);
+                Brush = UseDefaultTexture ? (BackgroundSetting.TextureBackground(TextureMode) ?? BackgroundSetting.BurlwoodBackground) : LayoutBackground.GetUserImage(Filename); // 8.0.4
             }
             else
             {

@@ -86,25 +86,31 @@ namespace ZusiMeterGaugesLib.Editors
                 switch (_instance.BackgroundMode)
                 {
                     case BackgroundMode.Burlwood:
+                    case BackgroundMode.Carbon: // 8.0.4
+                    case BackgroundMode.NightBlue:
+                    case BackgroundMode.BrushedMetal:
+                    case BackgroundMode.Desk:
+                        dlg.TextureMode = _instance.BackgroundMode;
                         dlg.UseDefaultTexture = true;
                         dlg.UseTexture = true;
                         dlg.UseDefaultColor = false;
                         break;
                     case BackgroundMode.UserImage:
+                        dlg.TextureMode = BackgroundMode.UserImage; // 8.0.4
                         dlg.UseDefaultTexture = false;
                         dlg.UseTexture = true;
                         dlg.Filename = _instance.Filename;
                         dlg.UseDefaultColor = false;
                         break;
                     case BackgroundMode.Color:
-                        dlg.UseDefaultTexture = false;
+                        dlg.UseDefaultTexture = true; // 8.0.4: Texturauswahl steht auf Wurzelholz
                         dlg.UseTexture = false;
                         dlg.UseDefaultColor = _instance.Color is not null;
                         dlg.Color = _instance.Color;
                         break;
                     case BackgroundMode.Text:
                         dlg.IsTextMode = true;
-                        dlg.UseDefaultTexture = false;
+                        dlg.UseDefaultTexture = true; // 8.0.4
                         dlg.UseDefaultColor = true;
                         dlg.UseTexture = false;
                         break;
@@ -119,7 +125,7 @@ namespace ZusiMeterGaugesLib.Editors
                     {
                         if (dlg.UseDefaultTexture)
                         {
-                            _instance.BackgroundMode = BackgroundMode.Burlwood;
+                            _instance.BackgroundMode = dlg.TextureMode; // 8.0.4: Wurzelholz oder moderner Hintergrund
                         }
                         else
                         {

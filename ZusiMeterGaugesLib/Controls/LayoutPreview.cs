@@ -139,6 +139,8 @@ namespace ZusiMeterGaugesLib.Controls
                     _background.Initialize(BackgroundSettings.DefaultDialBackground);
                 }
             }
+            Managers.DesignManager.SetDesign(this, _background.Design); // 8.0.4: Design der Instrumente
+
             if (_background.BackgroundMode == BackgroundMode.Text)
             {
                 _colWidth = 75;

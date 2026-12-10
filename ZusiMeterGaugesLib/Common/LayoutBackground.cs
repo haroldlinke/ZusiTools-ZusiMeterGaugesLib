@@ -7,6 +7,8 @@ using System.Windows.Media.Imaging;
 using System.Xml;
 using System.Xml.Linq;
 using ZusiMeterGaugesLib.Editors;
+using ZusiMeterGaugesLib.Enumerations;
+using ZusiMeterGaugesLib.Managers;
 
 namespace ZusiMeterGaugesLib.Common
 {
@@ -16,7 +18,12 @@ namespace ZusiMeterGaugesLib.Common
         Burlwood,
         UserImage,
         Color,
-        Text
+        Text,
+        // 8.0.4: moderne Hintergruende (hinten angehaengt, Zahlenwerte der bisherigen bleiben gleich)
+        Carbon,
+        NightBlue,
+        BrushedMetal,
+        Desk
     }
 
     //=========================================================================
@@ -69,6 +76,21 @@ namespace ZusiMeterGaugesLib.Common
         }
 
         //---------------------------------------------------------------------
+        // 8.0.4: Design der Instrumente (Standard, A, B, C), wird im Element Background als Attribut "design" gespeichert
+        public static readonly DependencyProperty DesignProperty = DependencyProperty.Register(
+            "Design",
+            typeof(GaugeDesign),
+            typeof(LayoutBackground),
+            new PropertyMetadata(GaugeDesign.Standard, (d, e) => (d as LayoutBackground).DesignChanged?.Invoke(d, EventArgs.Empty)));
+        [DisplayName("Design")]
+        [Description("Aussehen der Instrumente: Standard (bisher) oder A (Führerstand, flach und dunkel)")]
+        public GaugeDesign Design
+        {
+            get => (GaugeDesign)GetValue(DesignProperty);
+            set => SetValue(DesignProperty, value);
+        }
+
+        //---------------------------------------------------------------------
         public Color? Color
         {
             get => _color;
@@ -102,6 +124,7 @@ namespace ZusiMeterGaugesLib.Common
 
         public event EventHandler BackgroundChanged;
         public event EventHandler BackgroundModeChanged;
+        public event EventHandler DesignChanged; // 8.0.4
 
         #endregion
 
@@ -182,6 +205,7 @@ namespace ZusiMeterGaugesLib.Common
         //---------------------------------------------------------------------
         public void Initialize(BackgroundSetting bs)
         {
+            Design = GaugeDesign.Standard; // 8.0.4
             _color = bs.Color;
             _filename = bs.Filename;
             BackgroundMode = bs.BackgroundMode;
@@ -193,6 +217,7 @@ namespace ZusiMeterGaugesLib.Common
             _locked = true;
             try
             {
+                Design = DesignManager.Parse(x.Attribute("design")?.Value); // 8.0.4
                 string mode = x.Attribute("mode").Value;
                 if (mode == "userimage")
                 {
@@ -205,6 +230,22 @@ namespace ZusiMeterGaugesLib.Common
                 else if (mode == "text")
                 {
                     BackgroundMode = BackgroundMode.Text;
+                }
+                else if (mode == "carbon") // 8.0.4
+                {
+                    BackgroundMode = BackgroundMode.Carbon;
+                }
+                else if (mode == "nightblue") // 8.0.4
+                {
+                    BackgroundMode = BackgroundMode.NightBlue;
+                }
+                else if (mode == "brushedmetal") // 8.0.4
+                {
+                    BackgroundMode = BackgroundMode.BrushedMetal;
+                }
+                else if (mode == "desk") // 8.0.4
+                {
+                    BackgroundMode = BackgroundMode.Desk;
                 }
                 else // if (mode == "burlwood")
                 {
@@ -247,7 +288,11 @@ namespace ZusiMeterGaugesLib.Common
         {
             writer.WriteStartElement("Background");
             writer.WriteAttributeString("mode", _backgroundMode.ToString().ToLower());
-            if (_backgroundMode != BackgroundMode.Burlwood)
+            if (Design != GaugeDesign.Standard) // 8.0.4
+            {
+                writer.WriteAttributeString("design", Design.ToString());
+            }
+            if (_backgroundMode == BackgroundMode.UserImage || _backgroundMode == BackgroundMode.Color || _backgroundMode == BackgroundMode.Text) // 8.0.4: eingebaute Texturen ohne Value
             {
                 writer.WriteStartElement("Value");
                 if (_backgroundMode == BackgroundMode.UserImage)
@@ -291,7 +336,11 @@ namespace ZusiMeterGaugesLib.Common
             switch (_backgroundMode)
             {
                 case BackgroundMode.Burlwood:
-                    Background = BackgroundSetting.BurlwoodBackground;
+                case BackgroundMode.Carbon: // 8.0.4
+                case BackgroundMode.NightBlue:
+                case BackgroundMode.BrushedMetal:
+                case BackgroundMode.Desk:
+                    Background = BackgroundSetting.TextureBackground(_backgroundMode);
                     break;
 
                 case BackgroundMode.UserImage:

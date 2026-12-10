@@ -6,6 +6,14 @@
         Tachometer
     }
 
+    // 8.0.4: Design der Instrumente (pro Layout waehlbar, Standard = bisheriges Aussehen)
+    // (weitere Designs B und C folgen)
+    public enum GaugeDesign
+    {
+        Standard,
+        A
+    }
+
     public enum GaugeTheme
     {
         Unset,

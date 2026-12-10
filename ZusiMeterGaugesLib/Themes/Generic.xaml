@@ -57,6 +57,24 @@
 
     <!-- Brushes -->
     <ImageBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=BurlwoodBrush}" Stretch="None" TileMode="Tile" Viewport="0,0,632,472" ViewportUnits="Absolute" ImageSource="/ZusiMeterGaugesLib;component/Images/Wurzelholz.png"/>
+    <!-- 8.0.4: moderne Hintergruende -->
+    <DrawingBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=CarbonBrush}" TileMode="Tile" Viewport="0,0,6,6" ViewportUnits="Absolute" Stretch="None">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#FF1C1F24" Geometry="M0,0 H6 V6 H0 Z"/>
+                <GeometryDrawing Brush="#FF22262C" Geometry="M0,0 H3 V3 H0 Z M3,3 H6 V6 H3 Z"/>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <RadialGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=NightBlueBrush}" Center="0.5,0" GradientOrigin="0.5,0" RadiusX="0.9" RadiusY="1.2">
+        <GradientStop Color="#FF1D2A3A" Offset="0"/>
+        <GradientStop Color="#FF0A0F16" Offset="0.75"/>
+    </RadialGradientBrush>
+    <ImageBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=BrushedMetalBrush}" Stretch="None" TileMode="Tile" Viewport="0,0,256,256" ViewportUnits="Absolute" ImageSource="/ZusiMeterGaugesLib;component/Images/MetallGebuerstet.png"/>
+    <LinearGradientBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DeskBrush}" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFB9BDC2" Offset="0"/>
+        <GradientStop Color="#FFA5AAB0" Offset="1"/>
+    </LinearGradientBrush>
     <ImageBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=TileBrush}" ImageSource="/ZusiMeterGaugesLib;component/Images/IntroTile.png" Stretch="None" TileMode="Tile" Viewport="0,0,200,200" ViewportUnits="Absolute"/>
 
     <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeThemeColors}, ResourceId=WhiteOnBlackBackgroundBrush}" Color="Black"/>
