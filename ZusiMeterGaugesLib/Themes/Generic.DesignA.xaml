@@ -13,6 +13,24 @@
         <ResourceDictionary Source="pack://application:,,,/ZusiMeterGaugesLib;component/Themes/Generic.UnitDisplay.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
+    <!-- 8.0.7: Farbpalette von Design A (B und C blendet DesignManager.ApplyPalette pro Steuerelement ein) -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalFace}" Color="#FF111317"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalRim}" Color="#FF2A2E35"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalText}" Color="#FFE9EDF2"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalNeedle}" Color="#FFE9EDF2"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}" Color="#FF8F98A5"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalDialText}" Color="#FFC9CED6"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTrack}" Color="#FF2B3037"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTick}" Color="#FF7D8591"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}" Color="#FF1B1E24"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLine}" Color="#FF3A3F47"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLine2}" Color="#FF5A616B"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalDisplay}" Color="#FF0B0D10"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalKnob}" Color="#FF23272E"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalHandle}" Color="#FFC9CED6"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalPanel}" Color="#FF15181D"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalSymbol}" Color="#FF9AA3AF"/>
+
     <cv:DesignArcConverter x:Key="DesignArcConverter"/>
     <cv:DesignAccentConverter x:Key="DesignAccentConverter"/>
     <cv:DesignValueTextConverter x:Key="DesignValueTextConverter"/>
@@ -22,11 +40,11 @@
         <Viewbox Stretch="Uniform">
             <Grid Width="200" Height="200">
                 <!-- Rand und Zifferblatt -->
-                <Ellipse Fill="#FF2A2E35"/>
-                <Ellipse Margin="4.5" Fill="#FF111317"/>
+                <Ellipse Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalRim}}"/>
+                <Ellipse Margin="4.5" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalFace}}"/>
 
                 <!-- Skalenbereich (Spur) -->
-                <Path Width="200" Height="200" Stroke="#FF2B3037" StrokeThickness="6.5">
+                <Path Width="200" Height="200" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTrack}}" StrokeThickness="6.5">
                     <Path.Data>
                         <MultiBinding Converter="{StaticResource DesignArcConverter}" ConverterParameter="100,100,82">
                             <Binding Path="DialStartAngle" RelativeSource="{RelativeSource TemplatedParent}"/>
@@ -41,6 +59,7 @@
                         <MultiBinding Converter="{StaticResource DesignAccentConverter}">
                             <Binding Path="(m:GaugeThemeManager.Theme)" RelativeSource="{RelativeSource TemplatedParent}"/>
                             <Binding Path="(m:GaugeThemeManager.DefaultTheme)" RelativeSource="{RelativeSource TemplatedParent}"/>
+                            <Binding RelativeSource="{RelativeSource Self}"/>
                         </MultiBinding>
                     </Path.Stroke>
                     <Path.Data>
@@ -57,8 +76,8 @@
 
                 <!-- Skala -->
                 <g:RoundDial x:Name="PART_Dial" Margin="24"
-                             Foreground="#FFE9EDF2"
-                             SmallTickBrush="#FF7D8591"
+                             Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalText}}"
+                             SmallTickBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTick}}"
                              SmallTickThickness="1.2"
                              StrokeThickness="2.2"
                              FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="11"
@@ -102,7 +121,7 @@
 
                 <!-- Zeiger -->
                 <Path x:Name="needle" Width="200" Height="200" Data="M100,74 L100,20"
-                      Stroke="White" StrokeThickness="3.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalNeedle}}" StrokeThickness="3.6" Effect="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalNeedleEffect}}" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                       RenderTransformOrigin="0.5,0.5"
                       Tag="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=NeedlePos, Mode=OneWay, UpdateSourceTrigger=PropertyChanged, NotifyOnTargetUpdated=True}">
                     <Path.RenderTransform>
@@ -124,9 +143,9 @@
                 </Path>
 
                 <!-- Nabe mit Digitalwert -->
-                <Ellipse x:Name="hub" Width="54" Height="54" Fill="#FF1B1E24" Stroke="#FF3A3F47" StrokeThickness="2"/>
+                <Ellipse x:Name="hub" Width="54" Height="54" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLine}}" StrokeThickness="2"/>
                 <Viewbox x:Name="digital" Width="46" Height="24" StretchDirection="DownOnly">
-                    <TextBlock Foreground="White" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21">
+                    <TextBlock Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalText}}" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21">
                         <TextBlock.Text>
                             <MultiBinding Converter="{StaticResource DesignValueTextConverter}">
                                 <Binding Path="Value" RelativeSource="{RelativeSource TemplatedParent}"/>
@@ -135,7 +154,7 @@
                         </TextBlock.Text>
                     </TextBlock>
                 </Viewbox>
-                <Ellipse x:Name="smallHub" Width="14" Height="14" Fill="#FF1B1E24" Stroke="#FFE9EDF2" StrokeThickness="2" Visibility="Collapsed"/>
+                <Ellipse x:Name="smallHub" Width="14" Height="14" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalNeedle}}" StrokeThickness="2" Visibility="Collapsed"/>
 
                 <!-- Ueberlauf-Warnung -->
                 <Ellipse x:Name="overflow" Width="8" Height="8" Fill="#FFE5484D" VerticalAlignment="Top" Margin="0,44,0,0" Visibility="Collapsed"/>
@@ -145,11 +164,11 @@
                     <TextBlock x:Name="PART_GaugeName" HorizontalAlignment="Center"
                                MaxWidth="50" MaxHeight="24" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
                                LineHeight="11" LineStackingStrategy="BlockLineHeight"
-                               Foreground="#FFC9D0D9" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="8.5"
+                               Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalDialText}}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="8.5"
                                Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource DesignNameConverter}}"
                                ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                     <g:UnitDisplay HorizontalAlignment="Center" Margin="0,2,0,0"
-                                   Foreground="#FF8F98A5" FontFamily="Segoe UI" FontSize="10.5"
+                                   Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}" FontFamily="Segoe UI" FontSize="10.5"
                                    Unit="{TemplateBinding Unit}"/>
                 </StackPanel>
             </Grid>

@@ -1,4 +1,4 @@
-﻿using log4net;
+using log4net;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -64,13 +64,19 @@ namespace ZusiMeterGaugesLib.Gauges
 
             if (ct is not null)
             {
-                if (!ReferenceEquals(Template, ct))
+                // 8.0.7: Farbpalette des Designs (B, C); bei Wechsel Vorlage neu aufbauen
+                bool paletteChanged = DesignManager.ApplyPalette(this, Design);
+                if (paletteChanged || !ReferenceEquals(Template, ct))
                 {
                     _designTemplateActive = true;
+                    if (paletteChanged && ReferenceEquals(Template, ct))
+                    {
+                        Template = null;
+                    }
                     Template = ct;
                 }
             }
-            else if (_designTemplateActive)
+            else if (_designTemplateActive | DesignManager.ApplyPalette(this, GaugeDesign.Standard))
             {
                 _designTemplateActive = false;
                 ClearValue(TemplateProperty);

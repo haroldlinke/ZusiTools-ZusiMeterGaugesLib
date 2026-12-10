@@ -11,7 +11,9 @@
     public enum GaugeDesign
     {
         Standard,
-        A
+        A,
+        B,
+        C
     }
 
     public enum GaugeTheme
