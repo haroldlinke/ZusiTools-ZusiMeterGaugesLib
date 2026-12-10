@@ -16,6 +16,7 @@
     <cv:DesignArcConverter x:Key="DesignArcConverter"/>
     <cv:DesignAccentConverter x:Key="DesignAccentConverter"/>
     <cv:DesignValueTextConverter x:Key="DesignValueTextConverter"/>
+    <cv:DesignNameConverter x:Key="DesignNameConverter"/>
 
     <ControlTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=RoundGaugeATemplate}" TargetType="{x:Type g:Gauge}">
         <Viewbox Stretch="Uniform">
@@ -139,14 +140,15 @@
                 <!-- Ueberlauf-Warnung -->
                 <Ellipse x:Name="overflow" Width="8" Height="8" Fill="#FFE5484D" VerticalAlignment="Top" Margin="0,44,0,0" Visibility="Collapsed"/>
 
-                <!-- Masseinheit und Name -->
-                <g:UnitDisplay VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,138,0,0"
+                <!-- Name direkt unter der Nabe (innerhalb des Beschriftungsrings, kollidiert so auch bei Skalen ueber den ganzen Kreis nicht), darunter die Masseinheit -->
+                <g:UnitDisplay VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,145,0,0"
                                Foreground="#FF8F98A5" FontFamily="Segoe UI" FontSize="10.5"
                                Unit="{TemplateBinding Unit}"/>
-                <TextBlock x:Name="PART_GaugeName" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,153,0,0"
-                           MaxWidth="96" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="28"
-                           Foreground="#FFC9D0D9" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="9.5"
-                           Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
+                <TextBlock x:Name="PART_GaugeName" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,130,0,0"
+                           MaxWidth="56" TextAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                           Foreground="#FFC9D0D9" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="9"
+                           Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource DesignNameConverter}}"
+                           ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
             </Grid>
         </Viewbox>
         <ControlTemplate.Triggers>

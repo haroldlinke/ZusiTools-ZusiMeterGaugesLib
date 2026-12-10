@@ -157,4 +157,24 @@ namespace ZusiMeterGaugesLib.Converter
 
         public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotSupportedException();
     }
+
+    //=========================================================================
+    /// <summary>
+    /// 8.0.4 (Design A): Instrumentenname kompakt (Leerzeichenfolgen zusammenfassen).
+    /// Der Urheberhinweis des Tachometers (enthaelt "©") passt nicht ins Zifferblatt und wird hier nicht angezeigt.
+    /// </summary>
+    public class DesignNameConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            string s = value as string;
+            if (string.IsNullOrWhiteSpace(s) || s.Contains("\u00A9"))
+            {
+                return "";
+            }
+            return System.Text.RegularExpressions.Regex.Replace(s.Trim(), @"\s+", " ");
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotSupportedException();
+    }
 }
