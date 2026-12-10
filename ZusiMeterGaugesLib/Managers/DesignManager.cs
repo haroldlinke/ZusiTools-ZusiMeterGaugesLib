@@ -248,9 +248,9 @@ namespace ZusiMeterGaugesLib.Managers
         private static uint[] PaletteValues(GaugeDesign d) => d switch
         {
             //                 Face        Rim         Text        Needle      TextDim     DialText    Track       Tick        Off         Line        Line2       Display     Knob        Handle      Panel       Symbol      Lit         LitText     Yellow      LampEdge
-            GaugeDesign.B => new[] { 0xEB0B1220, 0xFF1E2A3A, 0xFFF2F6FA, 0xFF4FD1FF, 0xFF7F93A8, 0xFFB8C7D6, 0xFF16202D, 0xFF4A5B6E, 0xFF121A26, 0xFF2A3A4E, 0xFF3E5268, 0xFF060A12, 0xFF141D2A, 0xFF4FD1FF, 0xFF0E1624, 0xFF7F93A8, 0xFFF2F4F7, 0xFF111317, 0xFFF5C400, 0x00000000 },
-            GaugeDesign.C => new[] { 0xFFF4F5F7, 0xFFC2C8D0, 0xFF1B1F24, 0xFFD7262E, 0xFF5F6873, 0xFF2B3037, 0xFFDDE1E6, 0xFF9AA3AF, 0xFFE6E9ED, 0xFFC2C8D0, 0xFF9AA3AF, 0xFFFFFFFF, 0xFFE6E9ED, 0xFF6B7480, 0xFFECEEF1, 0xFF5F6873, 0xFF2B3037, 0xFFF4F5F7, 0xFFC9A000, 0xFFB4BBC4 },
-            _ =>              new[] { 0xFF111317, 0xFF2A2E35, 0xFFE9EDF2, 0xFFE9EDF2, 0xFF8F98A5, 0xFFC9CED6, 0xFF2B3037, 0xFF7D8591, 0xFF1B1E24, 0xFF3A3F47, 0xFF5A616B, 0xFF0B0D10, 0xFF23272E, 0xFFC9CED6, 0xFF15181D, 0xFF9AA3AF, 0xFFF2F4F7, 0xFF111317, 0xFFF5C400, 0x00000000 },
+            GaugeDesign.B => new uint[] { 0xEB0B1220, 0xFF1E2A3A, 0xFFF2F6FA, 0xFF4FD1FF, 0xFF7F93A8, 0xFFB8C7D6, 0xFF16202D, 0xFF4A5B6E, 0xFF121A26, 0xFF2A3A4E, 0xFF3E5268, 0xFF060A12, 0xFF141D2A, 0xFF4FD1FF, 0xFF0E1624, 0xFF7F93A8, 0xFFF2F4F7, 0xFF111317, 0xFFF5C400, 0x00000000 },
+            GaugeDesign.C => new uint[] { 0xFFF4F5F7, 0xFFC2C8D0, 0xFF1B1F24, 0xFFD7262E, 0xFF5F6873, 0xFF2B3037, 0xFFDDE1E6, 0xFF9AA3AF, 0xFFE6E9ED, 0xFFC2C8D0, 0xFF9AA3AF, 0xFFFFFFFF, 0xFFE6E9ED, 0xFF6B7480, 0xFFECEEF1, 0xFF5F6873, 0xFF2B3037, 0xFFF4F5F7, 0xFFC9A000, 0xFFB4BBC4 },
+            _ =>              new uint[] { 0xFF111317, 0xFF2A2E35, 0xFFE9EDF2, 0xFFE9EDF2, 0xFF8F98A5, 0xFFC9CED6, 0xFF2B3037, 0xFF7D8591, 0xFF1B1E24, 0xFF3A3F47, 0xFF5A616B, 0xFF0B0D10, 0xFF23272E, 0xFFC9CED6, 0xFF15181D, 0xFF9AA3AF, 0xFFF2F4F7, 0xFF111317, 0xFFF5C400, 0x00000000 },
         };
 
         private static readonly Dictionary<GaugeDesign, ResourceDictionary> _palettes = new();
@@ -278,10 +278,7 @@ namespace ZusiMeterGaugesLib.Managers
                     glow.Freeze();
                     rd[PaletteKey("NeedleEffect")] = glow;
                 }
-                else
-                {
-                    rd[PaletteKey("NeedleEffect")] = null;
-                }
+
                 _palettes[d] = rd;
             }
             return rd;

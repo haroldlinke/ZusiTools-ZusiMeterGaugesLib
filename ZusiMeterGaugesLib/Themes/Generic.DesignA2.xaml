@@ -503,7 +503,8 @@
         <Grid UseLayoutRounding="True" SnapsToDevicePixels="True">
             <Border x:Name="ring" CornerRadius="4" Opacity="0.45"
                     Background="{Binding Color, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DesignLampColorConverter}}"/>
-            <Border x:Name="face" CornerRadius="3" Margin="1.5" BorderThickness="1" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLampEdge}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}"/>
+            <Border x:Name="face" CornerRadius="3" Margin="1.5" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}"/>
+            <Border x:Name="edge" CornerRadius="3" Margin="1.5" BorderThickness="1" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLampEdge}}"/>
             <ContentPresenter x:Name="cp" TextElement.Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}" TextElement.FontWeight="SemiBold"
                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                               Margin="{TemplateBinding Padding}"/>
@@ -515,6 +516,7 @@
             <Trigger Property="On" Value="True">
                 <Setter TargetName="ring" Property="Opacity" Value="1"/>
                 <Setter TargetName="face" Property="Visibility" Value="Hidden"/>
+                <Setter TargetName="edge" Property="Visibility" Value="Hidden"/>
                 <Setter TargetName="cp" Property="TextElement.Foreground" Value="#FF111317"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
@@ -528,7 +530,8 @@
         <Grid UseLayoutRounding="True" SnapsToDevicePixels="True">
             <Border x:Name="ring" CornerRadius="4" Opacity="0.45"
                     Background="{Binding Color, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DesignLampColorConverter}}"/>
-            <Border x:Name="face" CornerRadius="3" Margin="1.5" BorderThickness="1" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLampEdge}}" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}"/>
+            <Border x:Name="face" CornerRadius="3" Margin="1.5" Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}"/>
+            <Border x:Name="edge" CornerRadius="3" Margin="1.5" BorderThickness="1" BorderBrush="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLampEdge}}"/>
             <g:Inscription x:Name="txt" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="3" Panel.ZIndex="1" TextWrapping="Wrap"
                            Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}" FontWeight="SemiBold" TextAlignment="Center" FontStretch="Condensed"
                            Text="{Binding Caption, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
@@ -542,6 +545,7 @@
                 <MultiTrigger.Setters>
                     <Setter TargetName="ring" Property="Opacity" Value="1"/>
                     <Setter TargetName="face" Property="Visibility" Value="Hidden"/>
+                    <Setter TargetName="edge" Property="Visibility" Value="Hidden"/>
                     <Setter TargetName="txt" Property="Foreground" Value="#FF111317"/>
                 </MultiTrigger.Setters>
             </MultiTrigger>
@@ -553,7 +557,8 @@
         <Grid>
             <Ellipse x:Name="ring" Opacity="0.45"
                      Fill="{Binding Color, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DesignLampColorConverter}}"/>
-            <Ellipse x:Name="face" Margin="1.5" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLampEdge}}" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}"/>
+            <Ellipse x:Name="face" Margin="1.5" Fill="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalOff}}"/>
+            <Ellipse x:Name="edge" Margin="1.5" StrokeThickness="1" Stroke="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalLampEdge}}"/>
             <ContentPresenter x:Name="cp" Panel.ZIndex="1" TextElement.Foreground="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type m:DesignManager}, ResourceId=PalTextDim}}" TextElement.FontWeight="SemiBold"
                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
         </Grid>
@@ -566,6 +571,7 @@
                 <MultiTrigger.Setters>
                     <Setter TargetName="ring" Property="Opacity" Value="1"/>
                     <Setter TargetName="face" Property="Visibility" Value="Hidden"/>
+                    <Setter TargetName="edge" Property="Visibility" Value="Hidden"/>
                     <Setter TargetName="cp" Property="TextElement.Foreground" Value="#FF111317"/>
                 </MultiTrigger.Setters>
             </MultiTrigger>
