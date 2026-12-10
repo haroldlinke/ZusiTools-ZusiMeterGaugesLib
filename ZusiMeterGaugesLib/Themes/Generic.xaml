@@ -135,6 +135,11 @@
     <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DigitalDisplay_BackgroundBrush}" Color="#FFBBBBB3"/>
     <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DigitalDisplay_BorderBrush}" Color="#FF333333"/>
     <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DigitalDisplay_ForegroundNightBrush}" Color="#FF444444"/>
+    <!-- 8.0.6: von Design A ersetzbare Farben der Baugruppen -->
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DesignFrameBrush}" Color="Black"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DesignSymbolBrush}" Color="Black"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DesignPanelBrush}" Color="#FF444444"/>
+    <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=DesignPanelTextBrush}" Color="Black"/>
 
     <!-- Needle -->
     <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type common:GaugeColors}, ResourceId=Needle_RedBrush}" Color="#FFFF0005"/>

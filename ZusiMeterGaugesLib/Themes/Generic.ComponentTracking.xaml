@@ -23,13 +23,13 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type c:ComponentTracking}">
-          <Border BorderBrush="Black" CornerRadius="6" BorderThickness="3" UseLayoutRounding="True" SnapsToDevicePixels="True">
+          <Border BorderBrush="{DynamicResource {x:Static common:GaugeColors.DesignFrameBrushKey}}" CornerRadius="6" BorderThickness="3" UseLayoutRounding="True" SnapsToDevicePixels="True">
             <Border x:Name="brd1" BorderBrush="{DynamicResource {x:Static common:GaugeColors.MiddleBorderBrushKey}}" BorderThickness="1" CornerRadius="3">
               <Border BorderBrush="{DynamicResource {x:Static common:GaugeColors.InnerBorderBrushKey}}" BorderThickness="1" CornerRadius="2" 
-                Background="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}" Padding="3,0">
+                Background="{DynamicResource {x:Static common:GaugeColors.DesignPanelBrushKey}}" Padding="3,0">
                 <Grid>
                   <!-- Extra -->
-                  <TextBlock Text="Tracking" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="14" Foreground="Black"/>
+                  <TextBlock Text="Tracking" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="14" Foreground="{DynamicResource {x:Static common:GaugeColors.DesignPanelTextBrushKey}}"/>
                   <!--<TextBlock VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,2,0,0"
                            Foreground="{TemplateBinding Foreground}"
                            Visibility="{Binding WatchDisplay, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource WatchDisplay2VisibilityConverter}}"

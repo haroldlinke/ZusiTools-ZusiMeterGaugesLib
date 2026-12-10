@@ -264,6 +264,10 @@ namespace ZusiMeterGaugesLib.Managers
                 rd[GaugeColors.MiddleBorderOnBrushKey] = Frozen(0xFF5B9BFF);
                 rd[GaugeColors.InnerBorderBrushKey] = Brushes.Transparent;
                 rd[GaugeColors.ControlLamp_BkgndOffBrushKey] = Frozen(0xFF1B1E24);
+                rd[GaugeColors.DesignFrameBrushKey] = Frozen(0xFF2A2E35);
+                rd[GaugeColors.DesignSymbolBrushKey] = Frozen(0xFF9AA3AF);
+                rd[GaugeColors.DesignPanelBrushKey] = Frozen(0xFF1B1E24);
+                rd[GaugeColors.DesignPanelTextBrushKey] = Frozen(0xFFE9EDF2);
                 _componentResourcesA = rd;
             }
             return _componentResourcesA;

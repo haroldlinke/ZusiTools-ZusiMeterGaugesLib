@@ -40,10 +40,10 @@
                             </UniformGrid>
                             <!-- Zähler -->
                             <UniformGrid Grid.Row="2" Grid.ColumnSpan="2" Columns="2" Margin="3,0,3,3">
-                                <Border Width="Auto" Height="32" BorderThickness="3" BorderBrush="Black" Background="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}" Padding="10,0" CornerRadius="6">
+                                <Border Width="Auto" Height="32" BorderThickness="3" BorderBrush="{DynamicResource {x:Static common:GaugeColors.DesignFrameBrushKey}}" Background="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}" Padding="10,0" CornerRadius="6">
                                     <TextBlock Text="{Binding RunningData.CounterIntentionalPassing, Mode=OneWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                 </Border>
-                                <Border Width="Auto" Height="32" BorderThickness="3" BorderBrush="Black" Background="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}" Padding="10,3" CornerRadius="6">
+                                <Border Width="Auto" Height="32" BorderThickness="3" BorderBrush="{DynamicResource {x:Static common:GaugeColors.DesignFrameBrushKey}}" Background="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}" Padding="10,3" CornerRadius="6">
                                     <TextBlock Text="{Binding RunningData.CounterUnintentionalPassing, Mode=OneWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                 </Border>
                             </UniformGrid>

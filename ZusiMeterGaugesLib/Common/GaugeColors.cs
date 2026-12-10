@@ -6,6 +6,11 @@ namespace ZusiMeterGaugesLib.Common
     {
         public static ComponentResourceKey BurlwoodBrushKey => new ComponentResourceKey(typeof(GaugeColors), "BurlwoodBrush");
         // 8.0.4: moderne Hintergruende
+        // 8.0.6: in den Baugruppen-Vorlagen statt fester Farben, damit Design A sie ersetzen kann
+        public static ComponentResourceKey DesignFrameBrushKey => new ComponentResourceKey(typeof(GaugeColors), "DesignFrameBrush");
+        public static ComponentResourceKey DesignSymbolBrushKey => new ComponentResourceKey(typeof(GaugeColors), "DesignSymbolBrush");
+        public static ComponentResourceKey DesignPanelBrushKey => new ComponentResourceKey(typeof(GaugeColors), "DesignPanelBrush");
+        public static ComponentResourceKey DesignPanelTextBrushKey => new ComponentResourceKey(typeof(GaugeColors), "DesignPanelTextBrush");
         public static ComponentResourceKey CarbonBrushKey => new ComponentResourceKey(typeof(GaugeColors), "CarbonBrush");
         public static ComponentResourceKey NightBlueBrushKey => new ComponentResourceKey(typeof(GaugeColors), "NightBlueBrush");
         public static ComponentResourceKey BrushedMetalBrushKey => new ComponentResourceKey(typeof(GaugeColors), "BrushedMetalBrush");
