@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
+using ZusiMeterGaugesLib.Components;
 using ZusiMeterGaugesLib.Common;
 using ZusiMeterGaugesLib.Enumerations;
 using ZusiMeterGaugesLib.Gauges;
@@ -16,6 +18,7 @@ namespace ZusiMeterGaugesLib.Managers
     /// an alle Instrumente darin. Instrumente, fuer die es eine Vorlage im gewaehlten Design gibt,
     /// tauschen dann ihre Vorlage aus.
     ///
+    /// 8.0.6: Baugruppen behalten ihre Vorlage, Rahmen/Farben/Schrift kommen vom Design (ApplyComponentLook).
     /// 8.0.5: allgemeiner Vorlagentausch fuer alle Steuerelemente. Der Name der Vorlage ergibt sich aus
     /// dem verwendeten Stil: impliziter Stil = Typname (z.B. "ControlLamp"), benannter Stil aus Styles =
     /// Name des Schluessels ohne "StyleKey" (z.B. "ControlLampRound", "DigitalGauge").
@@ -197,6 +200,13 @@ namespace ZusiMeterGaugesLib.Managers
         /// <summary>Vorlage eines Steuerelements passend zum geerbten Design setzen bzw. zuruecksetzen.</summary>
         public static void Apply(Control c)
         {
+            // 8.0.6: Baugruppen (PZB, LZB, ETCS, Tueren, Sifa, ...) behalten ihre Vorlage und bekommen Rahmen, Farben und Schrift des Designs
+            if (c is ComponentControl)
+            {
+                ApplyComponentLook(c, GetDesign(c));
+                return;
+            }
+
             ControlTemplate ct = FindTemplate(c, GetDesign(c));
             if (ct is not null)
             {
@@ -210,6 +220,96 @@ namespace ZusiMeterGaugesLib.Managers
             {
                 c.SetValue(DesignTemplateActiveProperty, false);
                 c.ClearValue(Control.TemplateProperty);
+            }
+        }
+
+        //---------------------------------------------------------------------
+        // 8.0.6: Aussehen der Baugruppen im Design A
+        private sealed class SavedLook
+        {
+            public readonly Dictionary<DependencyProperty, object> Values = new();
+            public ResourceDictionary Resources;
+        }
+
+        private static readonly DependencyProperty SavedLookProperty = DependencyProperty.RegisterAttached(
+            "SavedLook",
+            typeof(SavedLook),
+            typeof(DesignManager),
+            new PropertyMetadata(null));
+
+        private static SolidColorBrush Frozen(uint argb)
+        {
+            SolidColorBrush b = new(Color.FromArgb((byte)(argb >> 24), (byte)(argb >> 16), (byte)(argb >> 8), (byte)argb));
+            b.Freeze();
+            return b;
+        }
+
+        private static readonly Brush _compBackground = Frozen(0xFF111317);
+        private static readonly Brush _compBorder = Frozen(0xFF2A2E35);
+        private static readonly Brush _compText = Frozen(0xFFE9EDF2);
+        private static readonly FontFamily _compFont = new("Segoe UI");
+
+        private static ResourceDictionary _componentResourcesA;
+
+        // Farben, die die Baugruppen-Vorlagen ueber DynamicResource beziehen, fuer Design A ersetzt
+        private static ResourceDictionary ComponentResourcesA()
+        {
+            if (_componentResourcesA is null)
+            {
+                ResourceDictionary rd = new();
+                rd[GaugeColors.DigitalDisplay_BackgroundBrushKey] = Frozen(0xFF1B1E24);     // Kopfzeile/Felder
+                rd[GaugeColors.DigitalDisplay_BorderBrushKey] = Frozen(0xFF15181D);         // Hintergrund PZB/LZB
+                rd[GaugeColors.DigitalDisplay_ForegroundNightBrushKey] = Frozen(0xFFE9EDF2); // Schrift, Skalen
+                rd[GaugeColors.MiddleBorderBrushKey] = Frozen(0xFF2A2E35);
+                rd[GaugeColors.MiddleBorderOnBrushKey] = Frozen(0xFF5B9BFF);
+                rd[GaugeColors.InnerBorderBrushKey] = Brushes.Transparent;
+                rd[GaugeColors.ControlLamp_BkgndOffBrushKey] = Frozen(0xFF1B1E24);
+                rd[GaugeColors.DesignFrameBrushKey] = Frozen(0xFF2A2E35);
+                rd[GaugeColors.DesignSymbolBrushKey] = Frozen(0xFF9AA3AF);
+                rd[GaugeColors.DesignPanelBrushKey] = Frozen(0xFF1B1E24);
+                rd[GaugeColors.DesignPanelTextBrushKey] = Frozen(0xFFE9EDF2);
+                _componentResourcesA = rd;
+            }
+            return _componentResourcesA;
+        }
+
+        private static void ApplyComponentLook(Control c, GaugeDesign design)
+        {
+            SavedLook saved = (SavedLook)c.GetValue(SavedLookProperty);
+            // nur das grafische Aussehen (impliziter Stil), nicht die Text-Stile
+            bool active = design != GaugeDesign.Standard && TemplateName(c) == c.GetType().Name;
+            if (active && saved is null)
+            {
+                saved = new SavedLook();
+                void Set(DependencyProperty dp, object value)
+                {
+                    saved.Values[dp] = c.ReadLocalValue(dp);
+                    c.SetValue(dp, value);
+                }
+                Set(Control.BackgroundProperty, _compBackground);
+                Set(Control.BorderBrushProperty, _compBorder);
+                Set(Control.BorderThicknessProperty, new Thickness(1.5));
+                Set(Control.ForegroundProperty, _compText);
+                Set(Control.FontFamilyProperty, _compFont);
+                saved.Resources = ComponentResourcesA();
+                c.Resources.MergedDictionaries.Add(saved.Resources);
+                c.SetValue(SavedLookProperty, saved);
+            }
+            else if (!active && saved is not null)
+            {
+                foreach (KeyValuePair<DependencyProperty, object> kv in saved.Values)
+                {
+                    if (kv.Value == DependencyProperty.UnsetValue)
+                    {
+                        c.ClearValue(kv.Key);
+                    }
+                    else
+                    {
+                        c.SetValue(kv.Key, kv.Value);
+                    }
+                }
+                c.Resources.MergedDictionaries.Remove(saved.Resources);
+                c.ClearValue(SavedLookProperty);
             }
         }
     }

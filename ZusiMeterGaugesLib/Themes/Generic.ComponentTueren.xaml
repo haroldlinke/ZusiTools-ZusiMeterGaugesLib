@@ -11,7 +11,7 @@
 
     <Style x:Key="DoorButtonStyle" TargetType="{x:Type g:PushButton}">
         <Setter Property="Background" Value="Black"/>
-        <Setter Property="BorderBrush" Value="Black"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource {x:Static common:GaugeColors.DesignFrameBrushKey}}"/>
         <Setter Property="BorderThickness" Value="3"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -87,14 +87,14 @@
                                 <TextBlock Text="{Binding Bauart}" HorizontalAlignment="Center" TextAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_ForegroundNightBrushKey}}"/>
                             </Border>
                             <!-- Türstatus links -->
-                            <Border Grid.Row="4" Margin="3,0,0,0" BorderThickness="2" BorderBrush="Black" CornerRadius="4" Padding="3,0" 
+                            <Border Grid.Row="4" Margin="3,0,0,0" BorderThickness="2" BorderBrush="{DynamicResource {x:Static common:GaugeColors.DesignFrameBrushKey}}" CornerRadius="4" Padding="3,0" 
                                     Background="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}">
                                 <TextBlock Text="{Binding StatusLinks, Converter={StaticResource StatusTuer2StringConverter}}" 
                                            Foreground="{TemplateBinding TextColor}"
                                            HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <!-- Türstatus rechts -->
-                            <Border Grid.Row="4" Grid.Column="1" BorderThickness="2" BorderBrush="Black" Margin="0,0,3,0" CornerRadius="4" Padding="3,1" 
+                            <Border Grid.Row="4" Grid.Column="1" BorderThickness="2" BorderBrush="{DynamicResource {x:Static common:GaugeColors.DesignFrameBrushKey}}" Margin="0,0,3,0" CornerRadius="4" Padding="3,1" 
                                     Background="{DynamicResource {x:Static common:GaugeColors.DigitalDisplay_BackgroundBrushKey}}">
                                 <TextBlock Text="{Binding StatusRechts, Converter={StaticResource StatusTuer2StringConverter}}" 
                                            Foreground="{TemplateBinding TextColor}"
@@ -111,15 +111,15 @@
                                 <g:ControlLamp x:Name="clamp4" Width="Auto" Height="30" Color="Red"
                                                On="{Binding TraktionsSperre}">
                                     <Grid>
-                                        <Path Stroke="Black" Stretch="Uniform" Margin="2" StrokeThickness="3"
+                                        <Path Stroke="{DynamicResource {x:Static common:GaugeColors.DesignSymbolBrushKey}}" Stretch="Uniform" Margin="2" StrokeThickness="3"
                                               Data="M1,5 A4,4 0 0 1 5,1 A4,4 0 0 1 9,5 A4,4 0 0 1 5,9 A4,4 0 0 1 1,5"/>
-                                        <Path Stroke="Black" Stretch="Fill" Margin="2" StrokeThickness="1"
+                                        <Path Stroke="{DynamicResource {x:Static common:GaugeColors.DesignSymbolBrushKey}}" Stretch="Fill" Margin="2" StrokeThickness="1"
                                               Data="M1,9 L9,1"/>
                                     </Grid>
                                 </g:ControlLamp>
                                 <g:ControlLamp x:Name="clamp5" Width="Auto" Height="30" Color="White" 
                                                On="{Binding LMSchliessen}">
-                                    <Path Stroke="Black" Stretch="Uniform" Margin="2"
+                                    <Path Stroke="{DynamicResource {x:Static common:GaugeColors.DesignSymbolBrushKey}}" Stretch="Uniform" Margin="2"
                                               Data="M3,2 L7,2 L7,8 L3,8 Z M4,3 L6,3 L6,5 L4,5 Z"/>
                                 </g:ControlLamp>
                             </UniformGrid>
