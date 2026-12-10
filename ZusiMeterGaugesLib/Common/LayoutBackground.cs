@@ -83,7 +83,7 @@ namespace ZusiMeterGaugesLib.Common
             typeof(LayoutBackground),
             new PropertyMetadata(GaugeDesign.Standard, (d, e) => (d as LayoutBackground).DesignChanged?.Invoke(d, EventArgs.Empty)));
         [DisplayName("Design")]
-        [Description("Aussehen der Instrumente: Standard (bisher) oder A (Führerstand, flach und dunkel)")]
+        [Description("Aussehen der Instrumente: Standard (bisher), A (Führerstand, flach und dunkel), B (Glas, dunkelblau mit leuchtendem Zeiger) oder C (Hell, helles Zifferblatt mit rotem Zeiger)")]
         public GaugeDesign Design
         {
             get => (GaugeDesign)GetValue(DesignProperty);

@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media;
 using ZusiMeterGaugesLib.Enumerations;
+using ZusiMeterGaugesLib.Managers;
 
 namespace ZusiMeterGaugesLib.Converter
 {
@@ -120,7 +121,14 @@ namespace ZusiMeterGaugesLib.Converter
             {
                 t = t1;
             }
-            return AccentFor(t);
+            Brush accent = AccentFor(t);
+            // 8.0.7: Instrumente ohne eigene Akzentfarbe nehmen die Zeigerfarbe der Palette (values[2] = Element)
+            if (ReferenceEquals(accent, _white) && values is not null && values.Length > 2 && values[2] is FrameworkElement fe
+                && fe.TryFindResource(DesignManager.PaletteKey("Needle")) is Brush needle)
+            {
+                return needle;
+            }
+            return accent;
         }
 
         public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotSupportedException();
