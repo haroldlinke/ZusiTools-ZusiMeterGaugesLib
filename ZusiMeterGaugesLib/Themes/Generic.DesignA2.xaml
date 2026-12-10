@@ -344,17 +344,8 @@
                                Text="{Binding GaugeName, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
                     <g:UnitDisplay VerticalAlignment="Bottom" Foreground="#FF8F98A5" Margin="0,0,0,3" Unit="{TemplateBinding Unit}" HorizontalAlignment="Left"/>
                 </DockPanel>
-                <!-- Akzentstrich -->
-                <Rectangle Width="3" Height="16" RadiusX="1.5" RadiusY="1.5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,6">
-                    <Rectangle.Fill>
-                        <MultiBinding Converter="{StaticResource DesignAccentConverter}">
-                            <Binding Path="(m:GaugeThemeManager.Theme)" RelativeSource="{RelativeSource TemplatedParent}"/>
-                            <Binding Path="(m:GaugeThemeManager.DefaultTheme)" RelativeSource="{RelativeSource TemplatedParent}"/>
-                        </MultiBinding>
-                    </Rectangle.Fill>
-                </Rectangle>
                 <!-- Wert -->
-                <TextBlock VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,8,0" Foreground="#FFE9EDF2" FontWeight="SemiBold" FontSize="22">
+                <TextBlock VerticalAlignment="Bottom" HorizontalAlignment="Right" Foreground="#FFE9EDF2" FontWeight="SemiBold" FontSize="22">
                     <TextBlock.Text>
                         <MultiBinding Converter="{StaticResource DigitalGaugeValueConverter}">
                             <Binding Path="Value" RelativeSource="{RelativeSource TemplatedParent}"/>
@@ -912,9 +903,9 @@
                 <!-- Nabe -->
                 <Ellipse Panel.ZIndex="5" Width="16" Height="16" Fill="#FF2A2E35" Stroke="#FF3A3F47" StrokeThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 <!-- Namen -->
-                <TextBlock x:Name="PART_GaugeName" Panel.ZIndex="2" Width="60" Margin="40,0,0,30" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                <TextBlock x:Name="PART_GaugeName" Panel.ZIndex="2" Width="50" Margin="52,0,0,16" HorizontalAlignment="Left" VerticalAlignment="Bottom"
                            Foreground="#FFE5484D" FontWeight="SemiBold" TextAlignment="Center" FontSize="13" Text="HBL"/>
-                <TextBlock Panel.ZIndex="2" Width="60" Margin="0,0,40,30" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                <TextBlock Panel.ZIndex="2" Width="50" Margin="0,0,52,16" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                            Foreground="#FFF5C400" FontWeight="SemiBold" TextAlignment="Center" FontSize="13" Text="HLL"/>
                 <!-- Masseinheit -->
                 <g:UnitDisplay HorizontalAlignment="Center" Panel.ZIndex="2" VerticalAlignment="Bottom" Margin="0,0,0,62" Foreground="#FF8F98A5" Unit="{TemplateBinding Unit}"/>
