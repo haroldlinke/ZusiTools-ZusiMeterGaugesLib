@@ -177,4 +177,64 @@ namespace ZusiMeterGaugesLib.Converter
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotSupportedException();
     }
+
+    //=========================================================================
+    /// <summary>8.0.5 (Design A): Wert plus Parameter, mindestens 0 (z.B. Breite des Wertebalkens aus der Zeigerposition).</summary>
+    public class DesignOffsetConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            double v = value is double d && !double.IsNaN(d) ? d : 0;
+            double p = parameter is string s ? double.Parse(s, CultureInfo.InvariantCulture) : 0;
+            return Math.Max(0, v + p);
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotSupportedException();
+    }
+
+    //=========================================================================
+    /// <summary>8.0.5 (Design A): values[0] - values[1] - Parameter, mindestens 0 (z.B. Hoehe des Wertebalkens bei senkrechten Anzeigen).</summary>
+    public class DesignSubtractConverter : IMultiValueConverter
+    {
+        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        {
+            double a = values is not null && values.Length > 0 && values[0] is double d0 && !double.IsNaN(d0) ? d0 : 0;
+            double b = values is not null && values.Length > 1 && values[1] is double d1 && !double.IsNaN(d1) ? d1 : 0;
+            double p = parameter is string s ? double.Parse(s, CultureInfo.InvariantCulture) : 0;
+            return Math.Max(0, a - b - p);
+        }
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotSupportedException();
+    }
+
+    //=========================================================================
+    /// <summary>8.0.5 (Design A): Farbe einer Meldeleuchte (ControlLampColor) als Pinsel, ausgeschaltet gedaempft.</summary>
+    public class DesignLampColorConverter : IValueConverter
+    {
+        private static SolidColorBrush B(string c)
+        {
+            SolidColorBrush b = new((Color)ColorConverter.ConvertFromString(c));
+            b.Freeze();
+            return b;
+        }
+
+        // Reihenfolge wie ControlLampColor: Red, Yellow, Green, Blue, White
+        private static readonly Brush[] _brushes = { B("#FFE5484D"), B("#FFF5C400"), B("#FF46C46A"), B("#FF5B9BFF"), B("#FFF2F4F7") };
+        private static readonly Brush _off = B("#FF3A3F47");
+
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value is Enum e)
+            {
+                int i = System.Convert.ToInt32(e, CultureInfo.InvariantCulture);
+                if (i >= 0 && i < _brushes.Length)
+                {
+                    return _brushes[i];
+                }
+            }
+            return _off;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotSupportedException();
+    }
 }
