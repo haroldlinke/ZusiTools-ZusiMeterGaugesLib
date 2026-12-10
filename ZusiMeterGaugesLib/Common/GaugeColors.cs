@@ -5,6 +5,11 @@ namespace ZusiMeterGaugesLib.Common
     public class GaugeColors
     {
         public static ComponentResourceKey BurlwoodBrushKey => new ComponentResourceKey(typeof(GaugeColors), "BurlwoodBrush");
+        // 8.0.4: moderne Hintergruende
+        public static ComponentResourceKey CarbonBrushKey => new ComponentResourceKey(typeof(GaugeColors), "CarbonBrush");
+        public static ComponentResourceKey NightBlueBrushKey => new ComponentResourceKey(typeof(GaugeColors), "NightBlueBrush");
+        public static ComponentResourceKey BrushedMetalBrushKey => new ComponentResourceKey(typeof(GaugeColors), "BrushedMetalBrush");
+        public static ComponentResourceKey DeskBrushKey => new ComponentResourceKey(typeof(GaugeColors), "DeskBrush");
         public static ComponentResourceKey TileBrushKey => new ComponentResourceKey(typeof(GaugeColors), "TileBrush");
 
         public static ComponentResourceKey BorderBrushKey => new ComponentResourceKey(typeof(GaugeColors), "BorderBrush");

@@ -48,9 +48,17 @@
                          Visibility="{Binding IsTextMode, ElementName=window, Converter={StaticResource ReverseBoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}"/>
             <Border BorderBrush="{DynamicResource {x:Static common:EditorDialog.StaticBorderBrushKey}}" BorderThickness="1" Grid.Column="2" Grid.Row="1" CornerRadius="3" Background="{Binding Brush, ElementName=window, Mode=OneWay}"
                     Visibility="{Binding IsTextMode, ElementName=window, Converter={StaticResource ReverseBoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}"/>
-            <CheckBox x:Name="checkBox" Content="Vorgabe" HorizontalAlignment="Left" Grid.Row="1" VerticalAlignment="Top" Grid.Column="1" Margin="0,6,0,0" 
-                      IsEnabled="{Binding IsChecked, ElementName=rbtnTexture, Mode=OneWay}" IsChecked="{Binding UseDefaultTexture, ElementName=window}"
-                      Visibility="{Binding IsTextMode, ElementName=window, Converter={StaticResource ReverseBoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}"/>
+            <!-- 8.0.4: Auswahl der Textur (Wurzelholz, moderne Hintergruende oder eigenes Bild) statt Kontrollkaestchen "Vorgabe" -->
+            <ComboBox x:Name="cbTexture" HorizontalAlignment="Stretch" Grid.Row="1" VerticalAlignment="Top" Grid.Column="1" Margin="0,6,6,0"
+                      IsEnabled="{Binding IsChecked, ElementName=rbtnTexture, Mode=OneWay}" SelectedIndex="{Binding TextureIndex, ElementName=window}"
+                      Visibility="{Binding IsTextMode, ElementName=window, Converter={StaticResource ReverseBoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}">
+                <ComboBoxItem Content="Wurzelholz (Vorgabe)"/>
+                <ComboBoxItem Content="Anthrazit Karbon"/>
+                <ComboBoxItem Content="Nachtblau Verlauf"/>
+                <ComboBoxItem Content="Gebürstetes Metall"/>
+                <ComboBoxItem Content="Pult hellgrau"/>
+                <ComboBoxItem Content="Eigenes Bild"/>
+            </ComboBox>
             <Label Content="Dateiname" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="2" Margin="24,0,0,0"
                    Visibility="{Binding IsTextMode, ElementName=window, Converter={StaticResource ReverseBoolToVisibilityConverter}, ConverterParameter={x:Static Visibility.Collapsed}}"/>
 
@@ -59,7 +67,7 @@
                 <sck:FileSelector.IsEnabled>
                     <MultiBinding Converter="{StaticResource LogicAndConverter}" Mode="OneWay">
                         <Binding Path="IsChecked" ElementName="rbtnTexture"/>
-                        <Binding Path="IsChecked" ElementName="checkBox" Converter="{StaticResource ReverseBoolConverter}"/>
+                        <Binding Path="UseDefaultTexture" ElementName="window" Converter="{StaticResource ReverseBoolConverter}"/>
                     </MultiBinding>
                 </sck:FileSelector.IsEnabled>
             </sck:FileSelector>

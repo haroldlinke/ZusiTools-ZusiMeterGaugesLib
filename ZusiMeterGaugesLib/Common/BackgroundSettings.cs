@@ -26,6 +26,24 @@ namespace ZusiMeterGaugesLib.Common
         private static Brush _theBackground = (Brush)Application.Current.FindResource(GaugeColors.TileBrushKey);  // Brushes.Transparent;// **HLI
 
         public static readonly Brush BurlwoodBackground = (Brush)Application.Current.FindResource(GaugeColors.BurlwoodBrushKey);
+
+        //---------------------------------------------------------------------
+        /// <summary>8.0.4: Pinsel der eingebauten Texturen (Wurzelholz und moderne Hintergruende), sonst null.</summary>
+        public static Brush TextureBackground(BackgroundMode mode)
+        {
+            return mode switch
+            {
+                BackgroundMode.Burlwood => BurlwoodBackground,
+                BackgroundMode.Carbon => (Brush)Application.Current.TryFindResource(GaugeColors.CarbonBrushKey),
+                BackgroundMode.NightBlue => (Brush)Application.Current.TryFindResource(GaugeColors.NightBlueBrushKey),
+                BackgroundMode.BrushedMetal => (Brush)Application.Current.TryFindResource(GaugeColors.BrushedMetalBrushKey),
+                BackgroundMode.Desk => (Brush)Application.Current.TryFindResource(GaugeColors.DeskBrushKey),
+                _ => null
+            };
+        }
+
+        /// <summary>8.0.4: true fuer eingebaute Texturen (kein Dateiname, keine Farbe).</summary>
+        public static bool IsBuiltinTexture(BackgroundMode mode) => TextureBackground(mode) is not null;
         public static Brush DefaultDialBackground => _theBackground;
         public static readonly Brush DefaultTextBackground = (Brush)Application.Current.FindResource(GaugeColors.DigitalDisplay_BackgroundBrushKey);
 
