@@ -139,6 +139,12 @@ namespace ZusiMeterGaugesLib.TheRailRunner
             if (Template is not null)
             {
                 _volDial = Template.FindName("PART_VolumeDial", this) as VolumeDial;
+                // 8.0.8: Probeton nur, wenn der Anwender die Lautstaerke am Regler aendert
+                _volDial.UserValueChanged += (s, e) =>
+                {
+                    _volTestTimer.Stop();
+                    _volTestTimer.Start();
+                };
                 _volDial.PushedChanged += (s, e) =>
                 {
                     if (e.Pushed)
@@ -266,10 +272,10 @@ namespace ZusiMeterGaugesLib.TheRailRunner
         {
             _volume = (Math.Exp(value) - 1.0) / VolumeDial.SoundK;
 
+            // 8.0.8: kein Probeton mehr hier: die Lautstaerke wird auch beim Laden des Layouts,
+            // in der Layoutvorschau und aus den Einstellungen gesetzt (Ton beim Programmstart)
             if (_loaded)
             {
-                _volTestTimer.Stop();
-                _volTestTimer.Start();
                 VolumeChanged?.Invoke(this, EventArgs.Empty);
                 OnDirty();
             }

@@ -155,6 +155,22 @@ namespace ZusiMeterGaugesLib.DigitalGauges
         }
 
         //---------------------------------------------------------------------
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+
+            // 8.0.8: Probeton nur, wenn der Anwender die Lautstaerke am Regler aendert
+            if (Template?.FindName("PART_VolumeDial", this) is VolumeDial volDial)
+            {
+                volDial.UserValueChanged += (s, e) =>
+                {
+                    _volTestTimer.Stop();
+                    _volTestTimer.Start();
+                };
+            }
+        }
+
+        //---------------------------------------------------------------------
         public override IEnumerable<ZFtdID> GetAdditionalIDs()
         {
             return new ZFtdID[] { ZFtdID.StatusZugverband };
@@ -220,10 +236,9 @@ namespace ZusiMeterGaugesLib.DigitalGauges
         {
             _volume = (Math.Exp(value) - 1.0) / VolumeDial.SoundK;
 
+            // 8.0.8: kein Probeton mehr hier (Lautstaerke wird auch beim Laden/aus den Einstellungen gesetzt)
             if (_loaded)
             {
-                _volTestTimer.Stop();
-                _volTestTimer.Start();
                 VolumeChanged?.Invoke(this, EventArgs.Empty);
                 OnDirty();
             }

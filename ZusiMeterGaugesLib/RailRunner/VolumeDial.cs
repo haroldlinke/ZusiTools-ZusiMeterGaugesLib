@@ -125,6 +125,8 @@ namespace ZusiMeterGaugesLib.TheRailRunner
 
         public event PushedChangedEventHandler PushedChanged;
         public event EventHandler ValueChanged;
+        // 8.0.8: nur bei Aenderung durch den Anwender (Mausrad), nicht beim Laden/Setzen per Programm
+        public event EventHandler UserValueChanged;
 
         //---------------------------------------------------------------------
         static VolumeDial()
@@ -156,6 +158,7 @@ namespace ZusiMeterGaugesLib.TheRailRunner
         //---------------------------------------------------------------------
         private void VolumeDial_MouseWheel(object sender, MouseWheelEventArgs e)
         {
+            double alt = Value;
             if (e.Delta < 0)
             {
                 Value -= Step;
@@ -165,6 +168,10 @@ namespace ZusiMeterGaugesLib.TheRailRunner
                 Value += Step;
             }
             e.Handled = true;
+            if (Value != alt) // 8.0.8
+            {
+                UserValueChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
 
         //---------------------------------------------------------------------
